@@ -1,0 +1,14 @@
+{
+    "name": "iesrodeira/ejemplo-jaxon4",
+    "description": "Si encuentras código de Jaxon 4: el hola mundo escrito con la versión anterior de Jaxon",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "authors": [{"name": "IES de Rodeira - MP0613"}],
+    "require": {
+        "php": ">=8.2",
+        "jaxon-php/jaxon-core": "^4.0"
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}

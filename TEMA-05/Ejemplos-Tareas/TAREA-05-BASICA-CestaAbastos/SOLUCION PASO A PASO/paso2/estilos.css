@@ -1,0 +1,173 @@
+/* estilos.css — Froitería Rosa (Praza de Abastos de Cangas) */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, "Segoe UI", Arial, sans-serif;
+    line-height: 1.5;
+    color: #23301f;
+    background: #f6f4ec;
+}
+
+/* ---- cabecera común ---- */
+.cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    color: #fff;
+    background: #4f7a28;
+}
+
+.cabecera h1 {
+    margin: 0;
+    font-size: 1.7rem;
+}
+
+.cabecera p {
+    margin: 0;
+    opacity: 0.9;
+}
+
+.cabecera nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    align-items: center;
+}
+
+.cabecera a {
+    color: #fff;
+    font-weight: 600;
+}
+
+.resumen {
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    color: #4f7a28;
+    background: #fff;
+    font-weight: 600;
+}
+
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+h2 {
+    margin: 1rem 0 0.5rem;
+    color: #4f7a28;
+}
+
+/* ---- mensajes flash ---- */
+.flash {
+    width: calc(100% - 2rem);               /* alineado con el contenido de <main> (900px con 1rem de relleno) */
+    max-width: calc(900px - 2rem);
+    margin: 0.8rem auto 0;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.exito {
+    color: #1d5b2a;
+    background: #dcf1d5;
+    border: 1px solid #a5d394;
+}
+
+.error {
+    color: #842029;
+    background: #f8d7da;
+    border: 1px solid #f1aeb5;
+}
+
+.aviso {
+    color: #664d03;
+    background: #fff3cd;
+    border: 1px solid #ffe08a;
+}
+
+/* ---- tablas ---- */
+.tabla,
+.totales {
+    border-collapse: collapse;
+    background: #fff;
+}
+
+.tabla {
+    width: 100%;
+}
+
+.tabla th,
+.tabla td,
+.totales th,
+.totales td {
+    padding: 0.45rem 0.7rem;
+    border-bottom: 1px solid #dfe6d6;
+    text-align: left;
+}
+
+.tabla thead th {
+    color: #fff;
+    background: #6b8f3e;
+}
+
+.totales {
+    margin: 1rem 0 0 auto;
+    min-width: 320px;
+}
+
+.num,
+.tabla th.num,
+.totales td {
+    text-align: right;
+}
+
+.vacia {
+    padding: 1rem;
+    background: #fff;
+    border: 1px dashed #b9c7a8;
+}
+
+/* ---- formularios ---- */
+.en-linea {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    margin: 0;
+}
+
+input[type="number"] {
+    width: 5.5rem;
+    padding: 0.25rem;
+}
+
+button {
+    padding: 0.3rem 0.8rem;
+    border: 0;
+    border-radius: 4px;
+    color: #fff;
+    background: #4f7a28;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #3c5f1d;
+}
+
+button.secundario {
+    background: #8a6d3b;
+}
+
+.acciones {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: flex-end;
+    margin-top: 1rem;
+}

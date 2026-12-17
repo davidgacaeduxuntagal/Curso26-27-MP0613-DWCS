@@ -1,0 +1,199 @@
+/* estilos.css — Buzón de sugerencias del IES de Rodeira */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, "Segoe UI", Arial, sans-serif;
+    line-height: 1.5;
+    color: #1f2933;
+    background: #f3f6f4;
+}
+
+.cabecera {
+    padding: 1.2rem 1rem;
+    text-align: center;
+    color: #fff;
+    background: #2f6f4f;
+}
+
+.cabecera h1 {
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.cabecera p {
+    margin: 0.2rem 0 0;
+    opacity: 0.9;
+}
+
+main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+h2 {
+    margin: 1.2rem 0 0.6rem;
+    font-size: 1.3rem;
+    color: #2f6f4f;
+}
+
+/* ---- mensajes ---- */
+.exito,
+.aviso {
+    padding: 0.7rem 1rem;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.exito {
+    color: #1d5b3a;
+    background: #d6f0e0;
+    border: 1px solid #9bd3b2;
+}
+
+.aviso {
+    color: #842029;
+    background: #f8d7da;
+    border: 1px solid #f1aeb5;
+}
+
+/* ---- formulario ---- */
+.caja {
+    padding: 0.2rem 1.2rem 1.2rem;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+label {
+    display: block;
+    margin-top: 0.8rem;
+    font-weight: 600;
+}
+
+label small {
+    font-weight: normal;
+    color: #6b7680;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 0.45rem;
+    font: inherit;
+    border: 1px solid #b8c2cc;
+    border-radius: 5px;
+}
+
+fieldset.valoracion {
+    margin: 0.8rem 0 0;
+    padding: 0.3rem 0.8rem 0.6rem;
+    border: 1px solid #b8c2cc;
+    border-radius: 5px;
+}
+
+fieldset.valoracion legend {
+    font-weight: 600;
+}
+
+fieldset.valoracion label {
+    display: inline-block;
+    margin: 0.2rem 1rem 0 0;
+    font-weight: normal;
+    color: #d18b00;
+    white-space: nowrap;
+}
+
+fieldset.valoracion input {
+    width: auto;
+}
+
+.error {
+    margin: 0.2rem 0 0;
+    font-size: 0.9rem;
+    color: #b02a37;
+}
+
+button {
+    margin-top: 1rem;
+    padding: 0.5rem 1.2rem;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: #2f6f4f;
+    border: 0;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #24573d;
+}
+
+/* ---- listado ---- */
+.total {
+    color: #6b7680;
+}
+
+.sugerencia {
+    margin-bottom: 0.8rem;
+    padding: 0.8rem 1rem;
+    background: #fff;
+    border-left: 5px solid #9bb8a8;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* la sugerencia que se acaba de registrar */
+.sugerencia.nueva {
+    background: #fff8db;
+    border-left-color: #e0a800;
+}
+
+.sugerencia header {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.estrellas {
+    color: #d18b00;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.sugerencia .texto {
+    margin: 0.4rem 0;
+}
+
+.sugerencia footer {
+    font-size: 0.9rem;
+    color: #6b7680;
+}
+
+.votos {
+    font-weight: 600;
+    color: #2f6f4f;
+}
+
+form.votar {
+    display: inline;
+}
+
+form.votar button {
+    margin: 0 0 0 0.5rem;
+    padding: 0.1rem 0.6rem;
+    font-size: 0.85rem;
+}
+
+.pie {
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #6b7680;
+}

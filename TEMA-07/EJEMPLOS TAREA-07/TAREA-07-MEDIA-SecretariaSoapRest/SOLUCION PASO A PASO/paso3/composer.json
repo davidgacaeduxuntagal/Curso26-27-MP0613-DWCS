@@ -1,0 +1,20 @@
+{
+    "name": "iesrodeira/secretaria-notas",
+    "description": "Notas para las familias: el mismo servicio de la secretaría publicado por SOAP (WSDL) y por REST, y una web cliente",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "php": ">=8.2",
+        "ext-curl": "*",
+        "ext-pdo": "*",
+        "ext-soap": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Secretaria\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}

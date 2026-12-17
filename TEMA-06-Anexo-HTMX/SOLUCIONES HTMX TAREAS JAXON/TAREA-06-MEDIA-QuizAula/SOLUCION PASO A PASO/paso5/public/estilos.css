@@ -1,0 +1,206 @@
+/* QuizAula: estilos propios y sencillos (sin CDN ni librerías) */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+    background: #f3f5f9;
+    color: #1f2933;
+    line-height: 1.4;
+}
+
+main {
+    max-width: 60rem;
+    margin: 1rem auto;
+    padding: 0 1rem;
+}
+
+main.estrecho {
+    max-width: 34rem;
+}
+
+h1 {
+    margin: 0.5rem 0;
+    font-size: 1.6rem;
+}
+
+h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.2rem;
+}
+
+.cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    background: #3949ab;
+    color: #fff;
+}
+
+.cabecera p {
+    margin: 0;
+}
+
+.caja {
+    background: #fff;
+    border: 1px solid #d5dae3;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.75rem;
+}
+
+input {
+    display: block;
+    width: 100%;
+    padding: 0.4rem;
+    font-size: 1rem;
+}
+
+button {
+    padding: 0.45rem 0.9rem;
+    font-size: 1rem;
+    border: 0;
+    border-radius: 6px;
+    background: #3949ab;
+    color: #fff;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+button.secundario {
+    background: #e3e7ef;
+    color: #1f2933;
+}
+
+.error {
+    color: #b00020;
+    min-height: 1.4em;
+}
+
+.aviso {
+    background: #fff6d5;
+    padding: 0.5rem;
+    border-radius: 6px;
+}
+
+/* la caja #aviso (lo que con Jaxon era un alert): la llena el servidor fuera de banda; vacía, no se ve */
+#aviso {
+    background: #ffe3e3;
+    color: #8a0018;
+    border: 1px solid #f1b0b0;
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    margin-bottom: 1rem;
+    font-weight: bold;
+}
+
+#aviso:empty {
+    display: none;
+}
+
+.bien {
+    color: #1b7f3b;
+    font-weight: bold;
+}
+
+.mal {
+    color: #b00020;
+    font-weight: bold;
+}
+
+/* el código de la partida, grande para el proyector */
+.codigo strong {
+    font-size: 2.4rem;
+    letter-spacing: 0.3rem;
+    color: #3949ab;
+}
+
+.enunciado {
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.estado {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 1rem;
+    background: #e3e7ef;
+}
+
+.estado-abierta {
+    background: #c8f2d4;
+}
+
+.estado-cerrada {
+    background: #ffd9d9;
+}
+
+.opciones li.correcta,
+.recuento tr.correcta {
+    font-weight: bold;
+    color: #1b7f3b;
+}
+
+.opciones li.correcta::after {
+    content: " ✔";
+}
+
+.cuestionarios li {
+    margin-bottom: 0.5rem;
+}
+
+/* los cuatro botones de respuesta, con un color por opción */
+.respuestas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+}
+
+.respuestas button {
+    min-height: 4rem;
+    font-size: 1.1rem;
+}
+
+.opcion-a { --color: #c62828; }
+.opcion-b { --color: #1565c0; }
+.opcion-c { --color: #ef8f00; }
+.opcion-d { --color: #2e7d32; }
+
+.respuestas button {
+    background: var(--color);
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 0.3rem 0.5rem;
+    border-bottom: 1px solid #e3e7ef;
+}
+
+progress {
+    width: 100%;
+    accent-color: var(--color, #3949ab);
+}
+
+tr.yo {
+    background: #fff6d5;
+    font-weight: bold;
+}

@@ -1,0 +1,22 @@
+[
+    {
+        "id": 1,
+        "autor": "Uxía",
+        "texto": "Moi bo o polbo do Bar Baio. <b>Recomendado</b>."
+    },
+    {
+        "id": 2,
+        "autor": "Anónimo",
+        "texto": "<img src=x onerror=\"alert('XSS: podería ler as túas cookies')\">"
+    },
+    {
+        "id": 3,
+        "autor": "Bromista",
+        "texto": "<b onmouseover=\"alert('XSS con strip_tags')\">Pasa o rato por aquí</b>"
+    },
+    {
+        "id": 4,
+        "autor": "Atacante",
+        "texto": "<div hx-get=\"secreto-mal.php\" hx-trigger=\"load\">Este div pediría secreto-mal.php con htmx</div>"
+    }
+]

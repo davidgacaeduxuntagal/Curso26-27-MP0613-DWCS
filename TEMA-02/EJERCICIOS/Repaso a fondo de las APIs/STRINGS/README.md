@@ -25,7 +25,7 @@ La función `ver()` de [`utilidades.php`](utilidades.php) muestra cada resultado
 
 | Fichero | Funciones |
 |---|---|
-| `01_strings_basicas_01.php` | strlen, strtolower, strtoupper, ucfirst, lcfirst, ucwords, strrev, str_repeat |
+|`01_strings_basicas_01.php` | strlen, strtolower, strtoupper, ucfirst, lcfirst, ucwords, strrev, str_repeat |
 | `02_strings_basicas_02.php` | trim, ltrim, rtrim / chop, str_pad, substr, chunk_split, str_shuffle |
 | `03_strings_basicas_03.php` | explode, implode / join, str_split, strtok, parse_str, str_word_count, count_chars |
 | `04_strings_basicas_04.php` | ord, chr, quotemeta, echo, print |

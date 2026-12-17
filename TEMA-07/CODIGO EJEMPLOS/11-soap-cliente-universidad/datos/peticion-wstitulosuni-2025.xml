@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SOAP-ENV:Envelope xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ns1="http://UASI/WS_GESTDOCENTE.wsdl">
+  <SOAP-ENV:Body>
+    <ns1:wstitulosuni>
+      <ns1:plengua>es</ns1:plengua>
+      <ns1:pcurso>2025</ns1:pcurso>
+    </ns1:wstitulosuni>
+  </SOAP-ENV:Body>
+</SOAP-ENV:Envelope>

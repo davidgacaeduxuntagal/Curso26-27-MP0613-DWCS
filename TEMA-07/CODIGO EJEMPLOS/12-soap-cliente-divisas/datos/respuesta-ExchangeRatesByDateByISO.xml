@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <soap:Body>
+    <ExchangeRatesByDateByISOResponse xmlns="http://www.cba.am/">
+      <ExchangeRatesByDateByISOResult>
+        <CurrentDate>2026-12-11T00:00:00</CurrentDate>
+        <NextAvailableDate>2026-12-14T00:00:00</NextAvailableDate>
+        <PreviousAvailableDate>2026-12-10T00:00:00</PreviousAvailableDate>
+        <Rates>
+          <ExchangeRate>
+            <ISO>EUR</ISO>
+            <Amount>1</Amount>
+            <Rate>389.12</Rate>
+            <Difference>-1.35</Difference>
+          </ExchangeRate>
+        </Rates>
+      </ExchangeRatesByDateByISOResult>
+    </ExchangeRatesByDateByISOResponse>
+  </soap:Body>
+</soap:Envelope>

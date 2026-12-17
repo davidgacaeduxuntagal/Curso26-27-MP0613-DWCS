@@ -1,0 +1,30 @@
+{
+    "name": "mp0613/ejercicio-divisas",
+    "description": "Ejercicio resuelto: conversor de divisas con un servicio SOAP y clases generadas a partir del WSDL",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "IES de Rodeira - MP0613"
+        }
+    ],
+    "require": {
+        "php": ">=8.2",
+        "ext-soap": "*",
+        "wsdltophp/packagebase": "^5.0"
+    },
+    "require-dev": {
+        "wsdltophp/packagegenerator": "^4.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Clases\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "platform": {
+            "php": "8.2.12"
+        }
+    }
+}

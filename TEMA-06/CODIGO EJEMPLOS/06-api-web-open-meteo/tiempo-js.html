@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!--
+  06-api-web-open-meteo/tiempo-js.html
+  Una primera mirada a una API web, desde JavaScript: el NAVEGADOR pide el tiempo directamente a Open-Meteo con
+  fetch(), sin pasar por nuestro servidor PHP.
+
+  - La URL lleva los parámetros que entiende la API (latitude, longitude, current, daily...): URLSearchParams
+    los codifica.
+  - La respuesta es JSON: respuesta.json() la convierte en un objeto de JavaScript.
+  - Funciona porque Open-Meteo permite que la llamen páginas de otros dominios (cabecera CORS
+    Access-Control-Allow-Origin: *). Muchas APIs no lo permiten, o exigen una clave que no se puede dejar a la
+    vista en el JavaScript: entonces la llamada se hace desde PHP (tiempo-php.php).
+  - Sin red, fetch lanza una excepción: se muestra un mensaje y un botón para ver la respuesta real guardada en
+    ../datos/open-meteo-santiago.json.
+
+  Cómo probarlo: en la carpeta CODIGO EJEMPLOS, php -S localhost:8000
+  y abre http://localhost:8000/06-api-web-open-meteo/tiempo-js.html  (F12 > Red: verás la petición a Open-Meteo).
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El tiempo (API web desde JavaScript)</title>
+</head>
+<body>
+<h1>El tiempo en Galicia (JavaScript + Open-Meteo)</h1>
+
+<select id="ciudad">
+    <option value="42.88,-8.54">Santiago de Compostela</option>
+    <option value="43.37,-8.40">A Coruña</option>
+    <option value="43.01,-7.56">Lugo</option>
+    <option value="42.34,-7.86">Ourense</option>
+    <option value="42.43,-8.65">Pontevedra</option>
+    <option value="42.24,-8.72">Vigo</option>
+</select>
+<button type="button" id="consultar">Consultar</button>
+<button type="button" id="guardada" hidden>Ver la respuesta guardada</button>
+
+<p id="resultado"></p>
+<details>
+    <summary>Respuesta JSON completa</summary>
+    <pre id="json"></pre>
+</details>
+<p><small>Datos: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0)</small></p>
+
+<script>
+    const resultado = document.getElementById('resultado');
+    const botonGuardada = document.getElementById('guardada');
+
+    async function consultar() {
+        const [latitud, longitud] = document.getElementById('ciudad').value.split(',');
+        const parametros = new URLSearchParams({
+            latitude: latitud,
+            longitude: longitud,
+            current: 'temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code',
+            daily: 'weather_code,temperature_2m_max,temperature_2m_min',
+            timezone: 'Europe/Madrid',
+            forecast_days: 3
+        });
+        resultado.textContent = 'Consultando...';
+        try {
+            const respuesta = await fetch('https://api.open-meteo.com/v1/forecast?' + parametros);
+            const datos = await respuesta.json();
+            if (!respuesta.ok) {                      // la API explica el error en {"error": true, "reason": "..."}
+                resultado.textContent = 'Error de la API: ' + datos.reason;
+                return;
+            }
+            mostrar(datos);
+        } catch (error) {
+            resultado.textContent = 'No se ha podido conectar con Open-Meteo (¿hay conexión a Internet?).';
+            botonGuardada.hidden = false;
+        }
+    }
+
+    async function verGuardada() {
+        const respuesta = await fetch('../datos/open-meteo-santiago.json');
+        mostrar(await respuesta.json());
+        resultado.textContent += ' (respuesta guardada, no datos actuales)';
+    }
+
+    function mostrar(datos) {
+        const actual = datos.current;
+        const u = datos.current_units;
+        resultado.textContent = `${actual.time}: ${actual.temperature_2m} ${u.temperature_2m}, ` +
+            `humedad ${actual.relative_humidity_2m} ${u.relative_humidity_2m}, ` +
+            `viento ${actual.wind_speed_10m} ${u.wind_speed_10m} (código de tiempo ${actual.weather_code})`;
+        document.getElementById('json').textContent = JSON.stringify(datos, null, 2);
+    }
+
+    document.getElementById('consultar').addEventListener('click', consultar);
+    botonGuardada.addEventListener('click', verGuardada);
+</script>
+</body>
+</html>

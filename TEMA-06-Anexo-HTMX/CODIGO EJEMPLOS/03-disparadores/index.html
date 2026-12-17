@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<!--
+  03-disparadores/index.html
+  CUÁNDO se hace la petición: hx-trigger (eventos, modificadores changed / delay / once / from, filtros entre
+  corchetes, load, revealed, every), varios disparadores a la vez, hx-sync para las peticiones que se solapan y
+  el indicador de carga (hx-indicator, clase htmx-request, hx-disabled-elt) con un PHP que tarda.
+
+  Disparador por defecto si no hay hx-trigger: "submit" en un <form>, "change" en <input>, <select> y <textarea>,
+  y "click" en todo lo demás (botones, enlaces, <div>...).
+
+  Cómo probarlo: en la carpeta CODIGO EJEMPLOS, php -S localhost:8000
+  y abre http://localhost:8000/03-disparadores/
+  F12 > Red: cuenta las peticiones mientras escribes en el buscador (una por pausa, no una por tecla), mira el
+  sondeo cada 5 s y las peticiones "canceladas" del buscador lento con hx-sync.
+
+  Con Jaxon: el evento lo ponías tú en JavaScript (onclick="jaxon_...", onchange, setInterval para el chat...).
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disparadores de htmx</title>
+    <link rel="stylesheet" href="estilos.css">
+    <!-- htmx 2.0.11 (https://htmx.org, licencia 0BSD) -->
+    <script src="js/htmx.min.js"></script>
+</head>
+<body>
+<header class="cabecera"><strong>Disparadores (hx-trigger)</strong><span>Bar Baio</span></header>
+<main>
+    <h1>¿Cuándo se hace la petición?</h1>
+
+    <h2>1. click y once</h2>
+    <section>
+        <button id="btn-click" hx-get="eco.php?evento=click" hx-trigger="click" hx-target="#eco-click">click (cada vez)</button>
+        <!-- once: solo la primera vez -->
+        <button id="btn-once" hx-get="eco.php?evento=once" hx-trigger="click once" hx-target="#eco-click">click once (solo una vez)</button>
+        <div id="eco-click" class="resultado"></div>
+    </section>
+
+    <h2>2. change</h2>
+    <section>
+        <!-- En un <select> el disparador por defecto ya es change. En un GET se envía el propio campo (bebida=...) -->
+        <label for="bebida">Bebida:</label>
+        <select id="bebida" name="bebida" hx-get="eco.php?evento=change" hx-target="#eco-change">
+            <option>Auga</option><option>Viño do Ribeiro</option><option>Estrella Galicia</option>
+        </select>
+        <label><input type="checkbox" id="terraza" name="terraza" value="si"
+                      hx-get="eco.php?evento=change" hx-trigger="change" hx-target="#eco-change"> En la terraza</label>
+        <div id="eco-change" class="resultado"></div>
+    </section>
+
+    <h2>3. Buscar mientras se escribe: keyup changed delay:500ms</h2>
+    <section>
+        <!-- keyup: al soltar cada tecla; changed: solo si el valor ha cambiado (las flechas o Mayús no cuentan);
+             delay:500ms: espera medio segundo sin teclear y, si llega otra tecla antes, vuelve a empezar a contar -->
+        <label for="q">Plato:</label>
+        <input type="search" id="q" name="q" placeholder="pulpo, empanada..." autocomplete="off"
+               hx-get="buscar.php" hx-trigger="keyup changed delay:500ms" hx-target="#resultados-busqueda">
+        <div id="resultados-busqueda" class="resultado"></div>
+    </section>
+
+    <h2>4. Filtros: keyup[key=='Enter']</h2>
+    <section>
+        <!-- Entre corchetes, una condición de JavaScript sobre el evento: solo al pulsar Intro.
+             Los filtros se ejecutan como JavaScript (con Function, como eval): con htmx.config.allowEval = false
+             htmx no puede evaluarlos y el filtro se IGNORA (la petición se haría con cualquier tecla). -->
+        <label for="frase">Escribe y pulsa Intro:</label>
+        <input type="text" id="frase" name="frase" hx-get="eco.php?evento=intro" hx-trigger="keyup[key=='Enter']"
+               hx-target="#eco-intro">
+        <div id="eco-intro" class="resultado"></div>
+    </section>
+
+    <h2>5. load: cargar al abrir la página</h2>
+    <section>
+        <!-- load: en cuanto htmx procesa el elemento (útil para cargar partes lentas después de la página) -->
+        <div id="carga-inicial" hx-get="eco.php?evento=load" hx-trigger="load" class="resultado">Cargando…</div>
+    </section>
+
+    <h2>6. every 5s: sondeo (polling)</h2>
+    <section>
+        <!-- every 5s: una petición cada 5 segundos (como el setInterval del chat de Jaxon). Si el servidor
+             respondiera con el código 286, htmx dejaría de sondear. -->
+        <div id="reloj" hx-get="reloj.php" hx-trigger="every 5s" class="resultado">Esperando al primer sondeo…</div>
+    </section>
+
+    <h2>7. Varios disparadores: load, click, every 30s</h2>
+    <section>
+        <!-- Separados por comas: al cargar, al hacer clic en el recuadro y cada 30 s -->
+        <div id="reloj-varios" class="caja" hx-get="reloj.php" hx-trigger="load, click, every 30s">…</div>
+    </section>
+
+    <h2>8. from: escuchar el evento en otro elemento</h2>
+    <section>
+        <!-- click from:#boton-lejano: este <div> hace la petición cuando se pulsa OTRO elemento -->
+        <div id="eco-from" class="resultado" hx-get="eco.php?evento=from" hx-trigger="click from:#boton-lejano">
+            Se actualiza al pulsar el botón de abajo.</div>
+        <p>…</p>
+        <button id="boton-lejano" class="secundario">Botón sin atributos hx-</button>
+    </section>
+
+    <h2>9. Indicador de carga: hx-indicator, htmx-request y hx-disabled-elt</h2>
+    <section>
+        <!-- Mientras espera, htmx pone la clase htmx-request en el elemento de hx-indicator; el CSS que añade htmx
+             hace visible lo que tenga la clase htmx-indicator. hx-disabled-elt="this" desactiva el botón para que
+             no se pulse dos veces. -->
+        <button hx-get="lento.php?ms=2000" hx-target="#lento" hx-indicator="#cargando" hx-disabled-elt="this">
+            Pedir algo lento (2 s)</button>
+        <span id="cargando" class="htmx-indicator cargando">Cargando…</span>
+        <!-- Sin hx-indicator, la clase htmx-request va al propio botón y se ve el .htmx-indicator de dentro -->
+        <button class="secundario" hx-get="lento.php?ms=1500" hx-target="#lento">
+            Otro (1,5 s) <span class="htmx-indicator">(esperando…)</span></button>
+        <div id="lento" class="resultado"></div>
+    </section>
+
+    <h2>10. hx-sync: peticiones que se solapan</h2>
+    <section>
+        <!-- Sin hx-sync: si llega otra petición del mismo elemento mientras la anterior no ha terminado, htmx
+             guarda la ÚLTIMA y la envía cuando acaba la que está en curso (cola "last"). -->
+        <label for="lenta1">Sin hx-sync:</label>
+        <input type="search" id="lenta1" name="q" hx-get="lento.php?ms=1500" hx-trigger="input changed"
+               hx-target="#sync1">
+        <div id="sync1" class="resultado"></div>
+        <!-- hx-sync="this:replace": cada petición nueva CANCELA la que está en curso (en F12 > Red, "cancelada") -->
+        <label for="lenta2">Con hx-sync="this:replace":</label>
+        <input type="search" id="lenta2" name="q" hx-get="lento.php?ms=1500" hx-trigger="input changed"
+               hx-sync="this:replace" hx-target="#sync2">
+        <div id="sync2" class="resultado"></div>
+    </section>
+
+    <h2>11. revealed: cargar al aparecer en pantalla</h2>
+    <section>
+        <p>Baja hasta el final de la página…</p>
+        <div style="height: 70vh;"></div>
+        <!-- revealed: cuando el elemento entra en la parte visible de la ventana (al hacer scroll) -->
+        <div id="al-final" hx-get="eco.php?evento=revealed" hx-trigger="revealed" class="resultado">
+            Aún no se ha visto.</div>
+    </section>
+</main>
+</body>
+</html>

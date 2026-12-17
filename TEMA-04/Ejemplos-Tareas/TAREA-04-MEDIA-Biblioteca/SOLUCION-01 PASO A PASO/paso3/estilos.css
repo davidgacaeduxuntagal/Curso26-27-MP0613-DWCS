@@ -1,0 +1,10 @@
+/* estilos.css — Lo que Bootstrap no trae */
+body {
+    background: #f4f1ea;
+}
+
+table {
+    background: #fff;
+}
+
+/* TODO: préstamos retrasados en rojo */

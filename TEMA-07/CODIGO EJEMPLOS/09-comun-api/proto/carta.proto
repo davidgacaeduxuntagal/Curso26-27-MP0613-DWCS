@@ -1,0 +1,42 @@
+// carta.proto — El CONTRATO del servicio gRPC de la carta del Bar Baio (Protocol Buffers, versión 3).
+// A partir de este fichero, protoc genera las clases de cada mensaje en el lenguaje que se quiera:
+//    protoc --proto_path=proto --php_out=src proto/carta.proto
+// (las clases generadas ya están en src/Baio/Grpc: no hace falta instalar protoc para los ejemplos).
+syntax = "proto3";
+
+package baio.carta.v1;                              // nombre completo de los mensajes: baio.carta.v1.Plato
+
+option php_namespace = "Baio\\Grpc";                // espacio de nombres de las clases PHP generadas
+option php_metadata_namespace = "Baio\\Grpc\\Metadata";
+
+// Un plato de la carta. El número de cada campo (= 1, = 2...) es lo que viaja por la red, NO el nombre:
+// nunca se cambia ni se reutiliza el número de un campo una vez publicado el contrato.
+message Plato {
+  int32 id = 1;
+  string nombre = 2;
+  string categoria = 3;
+  double precio = 4;
+  bool vegetariano = 5;
+  repeated string alergenos = 6;                    // repeated = lista
+}
+
+message PedirPlato {
+  int32 id = 1;
+}
+
+message FiltroPlatos {
+  string categoria = 1;                             // "" = todas
+  bool solo_vegetarianos = 2;
+  double precio_max = 3;                            // 0 = sin límite
+}
+
+message ListaPlatos {
+  repeated Plato platos = 1;
+}
+
+// El servicio: los métodos que se pueden llamar "como si fueran funciones locales" (RPC)
+service Carta {
+  rpc ObtenerPlato (PedirPlato) returns (Plato);            // unario: una petición, una respuesta
+  rpc ListarPlatos (FiltroPlatos) returns (ListaPlatos);    // unario con una lista dentro
+  rpc SeguirPlatos (FiltroPlatos) returns (stream Plato);   // "server streaming": va enviando platos
+}

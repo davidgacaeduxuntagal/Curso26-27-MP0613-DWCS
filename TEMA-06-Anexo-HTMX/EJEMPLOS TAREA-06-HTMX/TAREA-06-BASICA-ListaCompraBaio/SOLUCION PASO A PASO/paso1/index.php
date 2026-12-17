@@ -1,0 +1,67 @@
+<?php
+/*
+ * >>> PASO 1 de 4: descomposición del problema (solo TODOs y el esqueleto HTML, sin código PHP) <<<
+ *
+ * TAREA-06 BÁSICA (htmx): Lista de la compra del Bar Baio
+ *  - index.php dibuja la página ENTERA con la lista de datos/lista.json (cada fila con htmlFila());
+ *  - el formulario y los botones llevan atributos hx-*: htmx hace la petición a acciones.php sin recargar la
+ *    página y mete el FRAGMENTO de HTML que devuelve el servidor donde dicen hx-target y hx-swap
+ *    (con Jaxon, el servidor devolvía órdenes en JSON: assign, append...; con htmx devuelve directamente el HTML).
+ */
+
+// TODO: la sesión y su token CSRF (va en hx-headers del <body>: htmx lo manda en la cabecera X-CSRF-Token de cada petición)
+
+// TODO: leer la lista compartida (si todavía no existe datos/lista.json, la de datos/lista-inicial.json)
+?>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lista de la compra · Bar Baio</title>
+    <!-- TODO: configuración de htmx (responseHandling): las respuestas 422 (errores de validación) también se intercambian, pero cuentan como fallidas -->
+    <link rel="stylesheet" href="estilos.css">
+    <!-- htmx 2.0.11 (https://htmx.org, licencia 0BSD) -->
+    <script src="js/htmx.min.js"></script>
+</head>
+<!-- TODO: el token CSRF en hx-headers del <body>: todos los elementos de la página lo heredan y lo mandan en cada petición -->
+<body>
+<header>
+    <h1>Lista de la compra</h1>
+    <p>Bar Baio · la comparten la cocina y la barra: lo que apuntes aquí lo ven todos al abrir la página.</p>
+</header>
+<main>
+    <noscript><p class="aviso">Esta página necesita JavaScript (htmx) para añadir, marcar y borrar productos.</p></noscript>
+
+    <!-- TODO: el formulario hace un POST con htmx (hx-post); la fila que devuelve el servidor se añade al final de #lista (hx-target + hx-swap="beforeend") y, si ha ido bien, se vacía (hx-on) -->
+    <form id="alta">
+        <label>Producto <input name="producto" required maxlength="40" autocomplete="off" placeholder="Grelos"></label>
+        <label>Cantidad <input name="cantidad" required inputmode="decimal" value="1" size="5"></label>
+        <label>Unidad
+            <select name="unidad">
+            <!-- TODO: una opción por cada unidad de la constante UNIDADES -->
+                <option>kg</option>
+                <option>l</option>
+                <option>unidades</option>
+                <option>cajas</option>
+            </select>
+        </label>
+        <button>Añadir</button>
+    </form>
+
+    <!-- TODO: la caja de los errores: aquí pone htmx los mensajes de las respuestas 422 (HX-Retarget: #errores) -->
+    <!-- TODO: el contador, con htmlContador(): las respuestas traen otro igual con hx-swap-oob, que sustituye a este -->
+    <ul id="lista">
+    <!-- TODO: una fila por producto, cada una con htmlFila() (la misma función que usa acciones.php para responder) -->
+        <li>Pan de Cea · 4 unidades <button>Comprado</button> <button>Borrar</button></li>
+        <li class="comprado">Polbo · 1,5 kg <button>Borrar</button></li>
+    </ul>
+
+    <!-- TODO: «Quitar los comprados»: POST con confirmación; la respuesta (todas las filas que quedan) sustituye el contenido de #lista (innerHTML) -->
+    <button id="quitar">Quitar los comprados</button>
+</main>
+<footer>
+    <p>Los datos están en <code>datos/lista.json</code>. Abre la página en dos navegadores para ver que la lista es la misma.</p>
+</footer>
+</body>
+</html>

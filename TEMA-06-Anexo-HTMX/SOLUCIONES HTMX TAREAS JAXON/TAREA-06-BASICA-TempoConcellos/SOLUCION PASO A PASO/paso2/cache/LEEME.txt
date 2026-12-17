@@ -1,0 +1,3 @@
+Carpeta de la caché: la aplicación guarda aquí la última respuesta de Open-Meteo de cada concello
+(tempo-ID.json) y la reutiliza durante 30 minutos. Se puede borrar su contenido cuando se quiera.
+Si la carpeta no existe, la aplicación la crea.

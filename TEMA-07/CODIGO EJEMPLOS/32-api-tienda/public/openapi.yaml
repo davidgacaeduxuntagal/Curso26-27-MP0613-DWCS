@@ -1,0 +1,458 @@
+# OpenAPI 3: la descripción de la API REST de la tienda, legible por personas y por programas.
+# Ábrela con docs.html (Swagger UI) o en https://editor.swagger.io. La comprueban las pruebas de
+# 40-rest-documentar-probar (que las rutas y las respuestas coinciden con el código).
+openapi: 3.0.3
+info:
+  title: API REST de la tienda
+  version: "1.0"
+  description: |
+    Familias, productos, tiendas y stock de la base de datos "proyecto". Ofrece lo mismo que el servicio
+    SOAP de la tienda (getPVP, getStock, getFamilias, getProductosFamilia) y además la gestión de productos.
+    Los errores siguen el formato Problem Details (RFC 9457): application/problem+json.
+    Usuarios de prueba: admin / secreto (rol admin) y gestor / pass (rol gestor).
+servers:
+  - url: http://127.0.0.1:8032/api/v1
+tags:
+  - name: catálogo
+    description: Lectura pública
+  - name: stock
+    description: Clave de API (X-Api-Key) o token
+  - name: gestión
+    description: Exige token (Bearer)
+paths:
+  /familias:
+    get:
+      tags: [catálogo]
+      summary: Lista de familias (getFamilias)
+      responses:
+        "200":
+          description: Las familias, con enlaces
+          headers:
+            ETag: { $ref: "#/components/headers/ETag" }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [datos]
+                properties:
+                  datos: { type: array, items: { $ref: "#/components/schemas/Familia" } }
+        "304": { description: No ha cambiado (If-None-Match) }
+  /familias/{cod}:
+    parameters:
+      - { $ref: "#/components/parameters/cod" }
+    get:
+      tags: [catálogo]
+      summary: Una familia y cuántos productos tiene
+      responses:
+        "200":
+          description: La familia
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Familia"
+                  - type: object
+                    properties:
+                      productos: { type: integer, minimum: 0 }
+        "304": { description: No ha cambiado (If-None-Match) }
+        "404": { $ref: "#/components/responses/NoEncontrado" }
+  /familias/{cod}/productos:
+    parameters:
+      - { $ref: "#/components/parameters/cod" }
+    get:
+      tags: [catálogo]
+      summary: Productos de una familia, paginados (getProductosFamilia)
+      parameters:
+        - { $ref: "#/components/parameters/orden" }
+        - { $ref: "#/components/parameters/pagina" }
+        - { $ref: "#/components/parameters/por_pagina" }
+        - { $ref: "#/components/parameters/campos" }
+      responses:
+        "200": { $ref: "#/components/responses/PaginaProductos" }
+        "400": { $ref: "#/components/responses/ParametrosMal" }
+        "404": { $ref: "#/components/responses/NoEncontrado" }
+  /productos:
+    get:
+      tags: [catálogo]
+      summary: Lista de productos filtrada, ordenada y paginada
+      parameters:
+        - { name: familia, in: query, schema: { type: string }, example: CONSOL }
+        - { name: pvp_min, in: query, schema: { type: number, minimum: 0 } }
+        - { name: pvp_max, in: query, schema: { type: number, minimum: 0 } }
+        - { name: q, in: query, description: Texto que contiene el nombre o el nombre corto, schema: { type: string, maxLength: 100 } }
+        - { $ref: "#/components/parameters/orden" }
+        - { $ref: "#/components/parameters/pagina" }
+        - { $ref: "#/components/parameters/por_pagina" }
+        - { $ref: "#/components/parameters/campos" }
+      responses:
+        "200": { $ref: "#/components/responses/PaginaProductos" }
+        "400": { $ref: "#/components/responses/ParametrosMal" }
+    post:
+      tags: [gestión]
+      summary: Crear un producto (rol admin)
+      security: [{ bearer: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProductoNuevo" }
+      responses:
+        "201":
+          description: Creado
+          headers:
+            Location: { description: URL del producto creado, schema: { type: string } }
+            ETag: { $ref: "#/components/headers/ETag" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Producto" }
+        "401": { $ref: "#/components/responses/SinAutenticar" }
+        "403": { $ref: "#/components/responses/SinPermiso" }
+        "409": { $ref: "#/components/responses/Conflicto" }
+        "415": { $ref: "#/components/responses/NoEsJson" }
+        "422": { $ref: "#/components/responses/DatosMal" }
+  /productos/{id}:
+    parameters:
+      - { $ref: "#/components/parameters/id" }
+    get:
+      tags: [catálogo]
+      summary: Un producto con su precio (getPVP)
+      responses:
+        "200":
+          description: El producto
+          headers:
+            ETag: { $ref: "#/components/headers/ETag" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Producto" }
+        "304": { description: No ha cambiado (If-None-Match) }
+        "404": { $ref: "#/components/responses/NoEncontrado" }
+    put:
+      tags: [gestión]
+      summary: Sustituir el producto entero (rol admin)
+      security: [{ bearer: [] }]
+      parameters:
+        - { $ref: "#/components/parameters/IfMatch" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProductoNuevo" }
+      responses:
+        "200": { $ref: "#/components/responses/ProductoGuardado" }
+        "401": { $ref: "#/components/responses/SinAutenticar" }
+        "403": { $ref: "#/components/responses/SinPermiso" }
+        "404": { $ref: "#/components/responses/NoEncontrado" }
+        "409": { $ref: "#/components/responses/Conflicto" }
+        "412": { $ref: "#/components/responses/HaCambiado" }
+        "422": { $ref: "#/components/responses/DatosMal" }
+    patch:
+      tags: [gestión]
+      summary: Cambiar algunos campos (JSON Merge Patch; roles admin y gestor)
+      security: [{ bearer: [] }]
+      parameters:
+        - { $ref: "#/components/parameters/IfMatch" }
+      requestBody:
+        required: true
+        content:
+          application/merge-patch+json:
+            schema: { $ref: "#/components/schemas/CambiosProducto" }
+          application/json:
+            schema: { $ref: "#/components/schemas/CambiosProducto" }
+      responses:
+        "200": { $ref: "#/components/responses/ProductoGuardado" }
+        "401": { $ref: "#/components/responses/SinAutenticar" }
+        "403": { $ref: "#/components/responses/SinPermiso" }
+        "404": { $ref: "#/components/responses/NoEncontrado" }
+        "412": { $ref: "#/components/responses/HaCambiado" }
+        "422": { $ref: "#/components/responses/DatosMal" }
+    delete:
+      tags: [gestión]
+      summary: Borrar un producto y su stock (rol admin)
+      security: [{ bearer: [] }]
+      responses:
+        "204": { description: Borrado (sin cuerpo) }
+        "401": { $ref: "#/components/responses/SinAutenticar" }
+        "403": { $ref: "#/components/responses/SinPermiso" }
+        "404": { $ref: "#/components/responses/NoEncontrado" }
+  /productos/{id}/stock:
+    parameters:
+      - { $ref: "#/components/parameters/id" }
+    get:
+      tags: [stock]
+      summary: Unidades del producto en cada tienda
+      security: [{ apiKey: [] }, { bearer: [] }]
+      responses:
+        "200":
+          description: El stock
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Stock" }
+        "304": { description: No ha cambiado (If-None-Match) }
+        "401": { $ref: "#/components/responses/SinAutenticar" }
+        "404": { $ref: "#/components/responses/NoEncontrado" }
+  /productos/{id}/stock/{tienda}:
+    parameters:
+      - { $ref: "#/components/parameters/id" }
+      - { name: tienda, in: path, required: true, schema: { type: integer, minimum: 1 } }
+    get:
+      tags: [stock]
+      summary: Unidades del producto en una tienda (getStock)
+      security: [{ apiKey: [] }, { bearer: [] }]
+      responses:
+        "200":
+          description: Las unidades (0 si la tienda no tiene)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/StockTienda" }
+        "401": { $ref: "#/components/responses/SinAutenticar" }
+        "404": { $ref: "#/components/responses/NoEncontrado" }
+    put:
+      tags: [gestión]
+      summary: Fijar las unidades (roles admin y gestor; idempotente)
+      security: [{ bearer: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [unidades]
+              properties:
+                unidades: { type: integer, minimum: 0, maximum: 100000 }
+      responses:
+        "200":
+          description: Unidades cambiadas
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/StockTienda" }
+        "201":
+          description: No había fila de stock y se ha creado
+          headers:
+            Location: { schema: { type: string } }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/StockTienda" }
+        "401": { $ref: "#/components/responses/SinAutenticar" }
+        "403": { $ref: "#/components/responses/SinPermiso" }
+        "404": { $ref: "#/components/responses/NoEncontrado" }
+        "422": { $ref: "#/components/responses/DatosMal" }
+  /tiendas:
+    get:
+      tags: [catálogo]
+      summary: Las tiendas
+      responses:
+        "200":
+          description: Las tiendas
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  datos: { type: array, items: { $ref: "#/components/schemas/Tienda" } }
+  /tiendas/{id}:
+    parameters:
+      - { $ref: "#/components/parameters/id" }
+    get:
+      tags: [catálogo]
+      summary: Una tienda
+      responses:
+        "200":
+          description: La tienda
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Tienda" }
+        "404": { $ref: "#/components/responses/NoEncontrado" }
+  /auth/token:
+    post:
+      tags: [gestión]
+      summary: Usuario y contraseña -> token JWT (caduca en 1 hora)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [usuario, clave]
+              properties:
+                usuario: { type: string, example: admin }
+                clave: { type: string, example: secreto }
+      responses:
+        "200":
+          description: El token
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [token_type, access_token, expires_in]
+                properties:
+                  token_type: { type: string, enum: [Bearer] }
+                  access_token: { type: string }
+                  expires_in: { type: integer }
+        "401": { $ref: "#/components/responses/SinAutenticar" }
+        "415": { $ref: "#/components/responses/NoEsJson" }
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer, bearerFormat: JWT }
+    apiKey: { type: apiKey, in: header, name: X-Api-Key }
+  headers:
+    ETag:
+      description: Versión del recurso (para If-None-Match e If-Match)
+      schema: { type: string }
+  parameters:
+    id: { name: id, in: path, required: true, schema: { type: integer, minimum: 1 } }
+    cod: { name: cod, in: path, required: true, schema: { type: string }, example: CONSOL }
+    orden:
+      name: orden
+      in: query
+      description: "Campos separados por comas; un - delante = descendente (ej.: -pvp,nombre)"
+      schema: { type: string, default: id }
+    pagina: { name: pagina, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+    por_pagina: { name: por_pagina, in: query, schema: { type: integer, minimum: 1, maximum: 50, default: 10 } }
+    campos:
+      name: campos
+      in: query
+      description: "Campos de cada producto (ej.: id,nombre,pvp). Sin él, todos menos la descripción"
+      schema: { type: string }
+    IfMatch:
+      name: If-Match
+      in: header
+      description: ETag de la versión que se leyó; si el producto ha cambiado -> 412
+      schema: { type: string }
+  schemas:
+    Enlace:
+      type: object
+      required: [href]
+      properties:
+        href: { type: string }
+    Familia:
+      type: object
+      required: [cod, nombre]
+      properties:
+        cod: { type: string, maxLength: 6, example: CONSOL }
+        nombre: { type: string, example: Consolas }
+        _links: { type: object, additionalProperties: { $ref: "#/components/schemas/Enlace" } }
+    Producto:
+      type: object
+      required: [id, nombre, nombre_corto, pvp, familia]
+      properties:
+        id: { type: integer, minimum: 1 }
+        nombre: { type: string, maxLength: 200 }
+        nombre_corto: { type: string, maxLength: 50 }
+        descripcion: { type: string, nullable: true }
+        pvp: { type: number, minimum: 0 }
+        familia: { type: string }
+        _links: { type: object, additionalProperties: { $ref: "#/components/schemas/Enlace" } }
+    ProductoNuevo:
+      type: object
+      required: [nombre, nombre_corto, pvp, familia]
+      properties:
+        nombre: { type: string, minLength: 1, maxLength: 200 }
+        nombre_corto: { type: string, pattern: "^[A-Z0-9]{1,50}$" }
+        descripcion: { type: string, nullable: true, maxLength: 5000 }
+        pvp: { type: number, exclusiveMinimum: true, minimum: 0, maximum: 99999.99 }
+        familia: { type: string }
+      additionalProperties: false
+    CambiosProducto:
+      type: object
+      description: Solo los campos que cambian; "descripcion" null la borra
+      properties:
+        nombre: { type: string, minLength: 1, maxLength: 200 }
+        nombre_corto: { type: string, pattern: "^[A-Z0-9]{1,50}$" }
+        descripcion: { type: string, nullable: true }
+        pvp: { type: number, minimum: 0 }
+        familia: { type: string }
+      additionalProperties: false
+    PaginaProductos:
+      type: object
+      required: [datos, meta, _links]
+      properties:
+        datos: { type: array, items: { $ref: "#/components/schemas/Producto" } }
+        meta:
+          type: object
+          required: [pagina, por_pagina, total, paginas]
+          properties:
+            pagina: { type: integer, minimum: 1 }
+            por_pagina: { type: integer, minimum: 1, maximum: 50 }
+            total: { type: integer, minimum: 0 }
+            paginas: { type: integer, minimum: 1 }
+        _links: { type: object, additionalProperties: { $ref: "#/components/schemas/Enlace" } }
+    StockTienda:
+      type: object
+      required: [producto, tienda, unidades]
+      properties:
+        producto: { type: integer }
+        tienda: { type: integer }
+        unidades: { type: integer, minimum: 0 }
+        _links: { type: object, additionalProperties: { $ref: "#/components/schemas/Enlace" } }
+    Stock:
+      type: object
+      required: [producto, total, tiendas]
+      properties:
+        producto: { type: integer }
+        total: { type: integer, minimum: 0 }
+        tiendas:
+          type: array
+          items:
+            type: object
+            required: [tienda, nombre, unidades]
+            properties:
+              tienda: { type: integer }
+              nombre: { type: string }
+              unidades: { type: integer, minimum: 0 }
+    Tienda:
+      type: object
+      required: [id, nombre]
+      properties:
+        id: { type: integer }
+        nombre: { type: string }
+        tlf: { type: string, nullable: true }
+    Problema:
+      description: Problem Details (RFC 9457)
+      type: object
+      required: [type, title, status]
+      properties:
+        type: { type: string, example: about:blank }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        errores: { type: object, additionalProperties: { type: string } }
+  responses:
+    PaginaProductos:
+      description: Una página de productos
+      headers:
+        Link: { description: "Enlaces first, prev, next, last (RFC 8288)", schema: { type: string } }
+        X-Total-Count: { description: Total de productos que cumplen los filtros, schema: { type: integer } }
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/PaginaProductos" }
+    ProductoGuardado:
+      description: El producto tal como ha quedado
+      headers:
+        ETag: { $ref: "#/components/headers/ETag" }
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Producto" }
+    ParametrosMal:
+      description: Parámetros de la consulta no válidos
+      content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problema" } } }
+    SinAutenticar:
+      description: Falta el token o la clave de API, o no son válidos
+      content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problema" } } }
+    SinPermiso:
+      description: El rol del usuario no permite la operación
+      content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problema" } } }
+    NoEncontrado:
+      description: No existe
+      content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problema" } } }
+    Conflicto:
+      description: Ya existe un producto con ese nombre corto
+      content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problema" } } }
+    HaCambiado:
+      description: El producto ha cambiado desde que se leyó (If-Match no coincide)
+      content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problema" } } }
+    NoEsJson:
+      description: El cuerpo no se ha enviado como JSON
+      content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problema" } } }
+    DatosMal:
+      description: Datos que no cumplen las reglas (un error por campo en "errores")
+      content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problema" } } }

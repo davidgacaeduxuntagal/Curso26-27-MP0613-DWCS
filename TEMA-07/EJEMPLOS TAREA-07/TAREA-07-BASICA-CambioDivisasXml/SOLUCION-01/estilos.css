@@ -1,0 +1,67 @@
+/* Conversor de divisas Erasmus+ — estilos propios, sin CDN */
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, "Segoe UI", Arial, sans-serif;
+    color: #1d2733;
+    background: #f3f6fa;
+    line-height: 1.5;
+}
+
+header {
+    background: #003399;                 /* azul de la bandera europea */
+    color: #fff;
+    padding: 1rem 2rem;
+    border-bottom: 4px solid #ffcc00;     /* y su amarillo */
+}
+header h1 { margin: 0; font-size: 1.6rem; }
+header p { margin: .2rem 0 0; opacity: .9; }
+
+main, footer { max-width: 60rem; margin: 0 auto; padding: 1rem 2rem; }
+footer { font-size: .85rem; color: #555; }
+
+.conversor {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-end;
+    background: #fff;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .15);
+}
+.conversor label { display: flex; flex-direction: column; font-weight: bold; gap: .2rem; }
+.conversor input, .conversor select, .conversor button { font: inherit; padding: .35rem .5rem; }
+.conversor button {
+    background: #003399;
+    color: #fff;
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.conversor button:hover { background: #00267a; }
+
+.resultado { font-size: 1.5rem; margin: 1.2rem 0 .2rem; }
+.nota { color: #555; margin-top: 0; }
+.error {
+    background: #fde8e8;
+    border-left: 4px solid #c0392b;
+    color: #8e1d12;
+    padding: .6rem 1rem;
+}
+
+.tabla { border-collapse: collapse; background: #fff; margin: 1rem 0; }
+.tabla th, .tabla td { border: 1px solid #ccd5e0; padding: .3rem .7rem; text-align: left; }
+.tabla th { background: #e4ebf5; }
+.tabla .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+details { margin-top: 1.5rem; background: #fff; padding: .5rem 1rem; border-radius: 8px; }
+summary { cursor: pointer; font-weight: bold; }
+pre {
+    background: #1d2733;
+    color: #e8eef5;
+    padding: .8rem;
+    overflow-x: auto;
+    font-size: .85rem;
+}

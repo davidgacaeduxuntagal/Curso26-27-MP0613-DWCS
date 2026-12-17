@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!--
+  01-javascript-ajax/validar-email.html
+  JavaScript en el navegador: comprobar el email ANTES de enviar el formulario.
+
+  - El evento onsubmit llama a validarEmail(): si devuelve false, el navegador NO envía el formulario;
+    si devuelve true, lo envía de la forma normal a email.php (y se carga una página nueva).
+  - Esta comprobación es solo una ayuda para el usuario: el servidor (email.php) vuelve a validar,
+    porque el JavaScript se puede desactivar o saltar.
+
+  Cómo probarlo: en la carpeta CODIGO EJEMPLOS, php -S localhost:8000
+  y abre http://localhost:8000/01-javascript-ajax/validar-email.html
+  (abierto con doble clic, como file://, la validación funciona pero el envío a email.php no).
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validar el email en el navegador</title>
+</head>
+<body>
+<h1>Suscripción al boletín de BK Programación</h1>
+
+<!-- El campo necesita name="email": sin él, el navegador no envía su valor al servidor -->
+<form action="email.php" method="post" name="datos_usuario" onsubmit="return validarEmail()">
+    <label>Email: <input type="text" id="email" name="email"></label>
+    <button type="submit">Enviar</button>
+</form>
+
+<script>
+    // Validación básica: una @ que no esté al principio y un punto después de ella,
+    // con al menos dos caracteres detrás (a@b.es sí; @b.es, a@.es o a@b.e no).
+    function validarEmail() {
+        const valor = document.getElementById('email').value.trim();   // const: variable local
+        const posArroba = valor.indexOf('@');
+        const posPunto = valor.lastIndexOf('.');
+        if (posArroba < 1 || posPunto < posArroba + 2 || posPunto + 2 >= valor.length) {
+            alert('Dirección de correo no válida.');
+            return false;                // cancela el envío
+        }
+        return true;                     // el formulario se envía a email.php
+    }
+</script>
+</body>
+</html>

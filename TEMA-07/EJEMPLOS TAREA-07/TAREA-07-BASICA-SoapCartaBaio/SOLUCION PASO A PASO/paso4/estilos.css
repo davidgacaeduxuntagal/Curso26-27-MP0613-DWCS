@@ -1,0 +1,101 @@
+/* TAREA-07 BÁSICA: La carta del Bar Baio por SOAP - estilos propios, sin CDN */
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #2b2118;
+    background: #fbf7f0;
+    line-height: 1.4;
+}
+
+header, main, footer {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+header {
+    border-bottom: 3px double #8a5a2b;
+    margin-bottom: 1rem;
+}
+
+header h1 {
+    margin: .6em 0 .2em;
+    color: #8a5a2b;
+    letter-spacing: .05em;
+}
+
+h2 {
+    color: #6b3f16;
+    border-bottom: 1px solid #d8c3a5;
+    padding-bottom: .2em;
+}
+
+.formularios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    padding: .8rem 1rem;
+    background: #f1e6d4;
+    border-radius: 6px;
+}
+
+button {
+    padding: .25em .9em;
+    border: 1px solid #8a5a2b;
+    border-radius: 4px;
+    background: #8a5a2b;
+    color: #fff;
+    cursor: pointer;
+}
+
+button:hover { background: #6b3f16; }
+
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+.tabla th, .tabla td {
+    padding: .35em .6em;
+    border-bottom: 1px solid #e6d8c3;
+    text-align: left;
+}
+
+.tabla th { background: #efe3cf; }
+.tabla .num { text-align: right; white-space: nowrap; }
+
+.agotado td { color: #9a8f84; }
+
+.etiqueta {
+    font-size: .8em;
+    padding: 0 .4em;
+    border-radius: 3px;
+    background: #b23b2a;
+    color: #fff;
+}
+
+.mensaje {
+    padding: .5em .8em;
+    border-radius: 4px;
+}
+
+.exito { background: #e3f1df; border-left: 5px solid #3c7a2e; }
+.error { background: #f8e0dc; border-left: 5px solid #b23b2a; }
+
+.explorar pre {
+    background: #2b2118;
+    color: #f1e6d4;
+    padding: .6em .8em;
+    border-radius: 4px;
+    overflow-x: auto;
+    font-size: .85em;
+}
+
+footer {
+    margin-top: 2rem;
+    color: #7a6a5a;
+    font-size: .85em;
+}

@@ -1,0 +1,22 @@
+{
+    "name": "mp0613/tienda-jaxon-soap",
+    "description": "Página con Jaxon que consulta el servicio web SOAP de la tienda",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "IES de Rodeira - MP0613"
+        }
+    ],
+    "require": {
+        "php": ">=8.2",
+        "ext-soap": "*",
+        "jaxon-php/jaxon-core": "^5.0"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "platform": {
+            "php": "8.2.12"
+        }
+    }
+}

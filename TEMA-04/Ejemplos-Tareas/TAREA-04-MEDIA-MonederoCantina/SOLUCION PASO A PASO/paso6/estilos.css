@@ -1,0 +1,158 @@
+/* estilos.css — Monedero de la cantina (sin librerías externas) */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+    color: #2b2b2b;
+    background: #f6f3ee;
+}
+
+header {
+    padding: 1rem 2rem;
+    color: #fff;
+    background: #7a3e12;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.6rem;
+}
+
+header p {
+    margin: .3rem 0 0;
+}
+
+header a {
+    color: #ffe2c4;
+}
+
+main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1rem 2rem 3rem;
+}
+
+h2 small {
+    font-weight: normal;
+    color: #777;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+th, td {
+    padding: .45rem .6rem;
+    text-align: left;
+    border-bottom: 1px solid #e4ddd3;
+}
+
+th {
+    background: #efe6da;
+}
+
+.num {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.saldo {
+    font-size: 1.3rem;
+}
+
+.sin-saldo {
+    color: #b00020;
+    font-weight: bold;
+}
+
+.agotado {
+    padding: .1rem .4rem;
+    color: #fff;
+    background: #b00020;
+    border-radius: .3rem;
+    font-size: .85rem;
+}
+
+td.recarga {
+    color: #1b7a2f;
+}
+
+td.compra {
+    color: #b00020;
+}
+
+.formularios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 1rem 0 1.5rem;
+}
+
+.tarjeta {
+    flex: 1 1 300px;
+    padding: 1rem 1.2rem;
+    background: #fff;
+    border: 1px solid #e4ddd3;
+    border-radius: .5rem;
+}
+
+.tarjeta h3 {
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    margin: .6rem 0 .2rem;
+    font-weight: 600;
+}
+
+input, select {
+    width: 100%;
+    padding: .4rem;
+    font: inherit;
+}
+
+button {
+    margin-top: .8rem;
+    padding: .45rem 1.2rem;
+    font: inherit;
+    color: #fff;
+    background: #7a3e12;
+    border: 0;
+    border-radius: .3rem;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5c2d0c;
+}
+
+.error {
+    margin: .4rem 0;
+    padding: .4rem .6rem;
+    color: #8a0018;
+    background: #fde7ea;
+    border-left: 4px solid #b00020;
+}
+
+.aviso {
+    padding: .5rem .8rem;
+    color: #145a23;
+    background: #e3f4e6;
+    border-left: 4px solid #1b7a2f;
+}
+
+.resumen ul {
+    margin: .3rem 0;
+    padding-left: 1.2rem;
+}
+
+.vacio {
+    color: #777;
+    font-style: italic;
+}

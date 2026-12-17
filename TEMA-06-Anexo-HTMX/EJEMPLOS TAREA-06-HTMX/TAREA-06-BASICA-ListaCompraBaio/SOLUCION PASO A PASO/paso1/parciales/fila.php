@@ -1,0 +1,9 @@
+<?php
+/*
+ * parciales/fila.php: la plantilla del <li> de UN producto. La incluye htmlFila() (funciones.php), que le da la
+ * variable $producto: así la fila sale igual al cargar la página (index.php) y en las respuestas a htmx
+ * (acciones.php). Todo lo que ha escrito alguien se escapa con e(): este HTML acaba dentro de la página.
+ */
+// TODO: el <li> con su id (producto-N), el producto, la cantidad y la unidad; con la clase comprado (tachado) si ya está comprado
+    // TODO: botón «Comprado» (si aún no lo está): POST con el id en hx-vals; la fila que vuelve sustituye a esta (closest li + outerHTML)
+    // TODO: botón «Borrar»: DELETE (htmx pone el id de hx-vals en la URL) con confirmación; la respuesta no trae fila, así que esta desaparece

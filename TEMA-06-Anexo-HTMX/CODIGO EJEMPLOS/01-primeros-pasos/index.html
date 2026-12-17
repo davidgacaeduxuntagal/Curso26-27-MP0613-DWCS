@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!--
+  01-primeros-pasos/index.html
+  El "hola mundo" de htmx: botones y formularios que piden un TROZO DE HTML al servidor y lo colocan en la
+  página sin recargarla. Fíjate en que esta página es HTML puro (no hace falta PHP para escribirla): todo el
+  trabajo lo hacen los atributos hx-* y los PHP que responden (hora.php, hola.php, saludo.php, cabeceras.php).
+
+  Cómo probarlo: en la carpeta CODIGO EJEMPLOS, php -S localhost:8000
+  y abre http://localhost:8000/01-primeros-pasos/
+  F12 > Red (filtro "Fetch/XHR"): cada clic es una petición a un PHP; en "Respuesta" verás HTML, no JSON.
+  En "Encabezados de la solicitud" verás HX-Request: true, HX-Trigger, HX-Target, HX-Current-URL...
+
+  Con Jaxon: 07-jaxon-primeros-pasos/public/hola-funcion.php (en los ejemplos de los apuntes de Jaxon).
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primeros pasos con htmx</title>
+    <link rel="stylesheet" href="estilos.css">
+    <!-- htmx 2.0.11 (https://htmx.org, licencia 0BSD): una copia local, sin CDN. Es TODO el JavaScript de la página -->
+    <script src="js/htmx.min.js"></script>
+</head>
+<body>
+<header class="cabecera"><strong>Primeros pasos con htmx</strong><span>Bar Baio · BK Programación</span></header>
+<main>
+    <h1>Primeros pasos con htmx</h1>
+
+    <h2>1. Un botón que trae HTML del servidor</h2>
+    <section>
+        <!-- hx-get="hora.php": al pulsar (el disparador por defecto de un botón es click) htmx hace un GET a hora.php.
+             hx-target="#saludo": la respuesta (un trozo de HTML) se coloca DENTRO del elemento con id="saludo"
+             (hx-swap por defecto es innerHTML). -->
+        <button hx-get="hora.php" hx-target="#saludo">¿Qué hora es en el servidor?</button>
+        <div id="saludo" class="resultado"></div>
+    </section>
+
+    <h2>2. El hola mundo de Jaxon, con htmx</h2>
+    <section>
+        <!-- Con Jaxon: onclick="jaxon_holaMundo(true)" llamaba a una función PHP registrada, que contestaba con
+             ÓRDENES en JSON: {"jxn":{"commands":[{"name":"node.assign",
+                               "args":{"id":"div1","attr":"innerHTML","value":"¡HOLA, MUNDO!"}}]}}
+             Con htmx: el botón pide hola.php?mayusculas=1 y el servidor contesta directamente el HTML
+             ¡HOLA, MUNDO!   Dónde se coloca lo dice el atributo hx-target, no el servidor. -->
+        <button hx-get="hola.php?mayusculas=1" hx-target="#div1">Saludar en MAYÚSCULAS</button>
+        <button hx-get="hola.php" hx-target="#div1">Saludar en minúsculas</button>
+        <div id="div1" class="resultado"></div>
+    </section>
+
+    <h2>3. Enviar el valor de un campo: hx-include</h2>
+    <section>
+        <label for="nombre">Tu nombre:</label>
+        <input type="text" id="nombre" name="nombre" maxlength="40" placeholder="Uxía">
+        <!-- Un botón que NO está en un formulario solo envía sus propios datos. hx-include="#nombre" añade el campo
+             con id="nombre": viaja como ?nombre=... (en un GET, los datos van en la URL). -->
+        <button hx-get="saludo.php" hx-include="#nombre" hx-target="#saludo-include">Saludar (GET)</button>
+        <div id="saludo-include" class="resultado"></div>
+    </section>
+
+    <h2>4. Un formulario con hx-post</h2>
+    <section>
+        <!-- hx-post en el <form>: al enviarlo (disparador por defecto de un formulario: submit) htmx cancela el envío
+             normal y hace un POST "AJAX" con TODOS sus campos (y el name/value del botón pulsado).
+             El PHP los lee en $_POST, como siempre. -->
+        <form hx-post="saludo.php" hx-target="#saludo-form">
+            <div class="campo">
+                <label for="nombre2">Nombre</label>
+                <input type="text" id="nombre2" name="nombre" maxlength="40" placeholder="Brais">
+            </div>
+            <div class="campo">
+                <label for="idioma">Idioma</label>
+                <select id="idioma" name="idioma">
+                    <option value="es">Castellano</option>
+                    <option value="gl">Galego</option>
+                </select>
+            </div>
+            <button name="boton" value="saludar">Saludar (POST)</button>
+        </form>
+        <div id="saludo-form" class="resultado"></div>
+    </section>
+
+    <h2>5. ¿Qué cabeceras envía htmx?</h2>
+    <section>
+        <!-- HX-Trigger lleva el id del elemento que hace la petición y HX-Trigger-Name su name;
+             HX-Target, el id del destino. -->
+        <button id="btn-cabeceras" name="ver" hx-get="cabeceras.php" hx-target="#cabeceras">Ver las cabeceras</button>
+        <!-- hx-prompt: antes de la petición, htmx pregunta con prompt() y envía la respuesta en la cabecera HX-Prompt -->
+        <button class="secundario" hx-get="cabeceras.php" hx-target="#cabeceras"
+                hx-prompt="¿Cómo te llamas?">Con hx-prompt</button>
+        <div id="cabeceras" class="resultado"></div>
+        <p class="pequeno">Abre también <a href="cabeceras.php">cabeceras.php</a> directamente: es una petición
+            normal del navegador y no llega ninguna cabecera HX-.</p>
+    </section>
+</main>
+</body>
+</html>

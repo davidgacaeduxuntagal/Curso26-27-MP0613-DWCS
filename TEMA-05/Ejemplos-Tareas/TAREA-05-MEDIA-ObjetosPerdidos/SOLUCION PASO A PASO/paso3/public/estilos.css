@@ -1,0 +1,61 @@
+/* Objetos perdidos del IES de Rodeira: estilos propios y sencillos (sin CDN) */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; color: #1f2933; background: #f4f6f8; }
+main { max-width: 1000px; margin: 0 auto; padding: 1rem; }
+h1 { font-size: 1.5rem; color: #0b4f6c; }
+a { color: #0b6e99; }
+code { font-size: .95em; }
+
+/* cabecera */
+.cabecera { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem;
+            padding: .7rem 1rem; background: #0b4f6c; color: #fff; }
+.cabecera a, .cabecera .boton-enlace { color: #fff; }
+.marca { font-weight: bold; text-decoration: none; }
+nav { display: flex; align-items: center; gap: 1rem; }
+.usuario { padding: .15rem .6rem; border-radius: 1rem; background: rgba(255, 255, 255, .15); }
+.en-linea { display: inline; margin: 0; }
+.boton-enlace { padding: 0; border: 0; background: none; font: inherit; text-decoration: underline; cursor: pointer; }
+
+/* mensajes */
+.mensaje { padding: .7rem 1rem; border-radius: .4rem; border: 1px solid; }
+.mensaje-ok { background: #e3f6e8; border-color: #8fd19e; }
+.mensaje-aviso { background: #fff6dd; border-color: #f0c36d; }
+.mensaje-error { background: #fde8e8; border-color: #f19999; }
+.error { display: block; color: #b42318; font-size: .9rem; }
+.nota { color: #52606d; font-size: .9rem; }
+
+/* listado */
+.estadisticas { font-size: 1.05rem; }
+.filtros { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem; margin-bottom: 1rem; }
+.filtros label { display: flex; flex-direction: column; font-size: .9rem; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: .45rem .6rem; border-bottom: 1px solid #d9e2ec; text-align: left; }
+th { background: #dbeaf2; }
+.vacio { text-align: center; color: #52606d; }
+.estado { padding: .1rem .5rem; border-radius: 1rem; font-size: .85rem; white-space: nowrap; }
+.estado-custodia { background: #fff1c2; }
+.estado-devuelto { background: #d3f0dc; }
+
+/* formularios */
+.formulario { display: flex; flex-direction: column; gap: .3rem; max-width: 420px; padding: 1rem; background: #fff;
+              border-radius: .4rem; }
+.formulario label { margin-top: .5rem; font-weight: bold; }
+input, select, button { padding: .4rem; font: inherit; }
+button { cursor: pointer; }
+.formulario button { margin-top: .8rem; background: #0b6e99; color: #fff; border: 0; border-radius: .3rem; }
+
+/* ficha y etiqueta */
+.ficha { display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-start; }
+.etiqueta { padding: 1rem; background: #fff; border: 2px dashed #52606d; text-align: center; }
+.etiqueta .codigo { margin: .2rem 0; font-family: monospace; font-size: 1.2rem; letter-spacing: .15rem; }
+.etiqueta .descripcion { margin: 0; }
+dt { font-weight: bold; }
+dd { margin: 0 0 .6rem; }
+.pie { margin-top: 1.5rem; }
+footer { padding: 1rem; text-align: center; color: #52606d; font-size: .85rem; }
+
+/* al imprimir la ficha solo sale la etiqueta */
+@media print {
+    .no-imprimir, .mensaje, dl, h1 { display: none !important; }
+    body { background: #fff; }
+}

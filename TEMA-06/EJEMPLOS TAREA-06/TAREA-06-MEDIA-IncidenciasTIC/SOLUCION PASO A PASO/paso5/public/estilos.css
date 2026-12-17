@@ -1,0 +1,229 @@
+/* public/estilos.css: estilos del tablón de incidencias (sin librerías ni CDN) */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+    color: #1f2933;
+    background: #f3f5f7;
+}
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.6rem 1.5rem;
+    color: #fff;
+    background: #1d4f73;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.35rem;
+}
+
+main {
+    max-width: 75rem;
+    margin: 0 auto;
+    padding: 1rem 1.5rem 3rem;
+}
+
+section {
+    margin-top: 1.2rem;
+    padding: 0.8rem 1rem 1rem;
+    background: #fff;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+h2 {
+    margin: 0 0 0.6rem;
+    font-size: 1.15rem;
+}
+
+button {
+    padding: 0.35rem 0.8rem;
+    font: inherit;
+    color: #fff;
+    background: #1d4f73;
+    border: 0;
+    border-radius: 0.3rem;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2f6f9c;
+}
+
+button.secundario {
+    color: #1f2933;
+    background: #d9e2ec;
+}
+
+button.peligro {
+    background: #b42318;
+}
+
+input, select, textarea {
+    padding: 0.3rem 0.4rem;
+    font: inherit;
+    border: 1px solid #9aa5b1;
+    border-radius: 0.3rem;
+}
+
+/* la cabecera: usuario y Salir */
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.usuario button {
+    color: #1d4f73;
+    background: #fff;
+}
+
+/* formularios de alta, de resolver y de login: etiqueta encima del campo */
+.formulario label {
+    display: block;
+    margin-top: 0.5rem;
+    font-weight: 600;
+}
+
+.formulario input, .formulario select, .formulario textarea {
+    display: block;
+    width: 100%;
+    max-width: 36rem;
+    margin-top: 0.2rem;
+    font-weight: normal;
+}
+
+.login {
+    max-width: 24rem;
+    margin: 2rem auto;
+    padding: 1rem 1.5rem;
+    background: #fff;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+/* el filtro, en una línea */
+.filtro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.8rem;
+    margin-bottom: 0.8rem;
+}
+
+.filtro label {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.9rem;
+}
+
+/* mensajes */
+.error {
+    display: block;
+    min-height: 1em;
+    color: #b42318;
+    font-size: 0.9rem;
+}
+
+.ok {
+    min-height: 1.2em;
+    color: #1a7f37;
+    font-weight: 600;
+}
+
+/* contadores por estado */
+.contadores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin: 0.5rem 0;
+}
+
+.contadores span {
+    padding: 0.3rem 0.8rem;
+    border-radius: 1rem;
+    border: 1px solid currentColor;
+}
+
+/* la tabla */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+th, td {
+    padding: 0.4rem 0.5rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid #d9e2ec;
+}
+
+th {
+    background: #e4ebf2;
+}
+
+td small {
+    color: #52606d;
+}
+
+td.acciones {
+    white-space: nowrap;
+}
+
+/* colores por estado (la fila cambia de clase con $respuesta->assign(..., 'className', ...)) */
+.estado-abierta {
+    color: #b42318;
+}
+
+.estado-en_curso {
+    color: #a15c07;
+}
+
+.estado-resuelta {
+    color: #1a7f37;
+}
+
+tr.estado-abierta, tr.estado-en_curso, tr.estado-resuelta {
+    color: inherit;
+}
+
+tr .estado {
+    font-weight: 600;
+}
+
+tr.estado-abierta .estado {
+    color: #b42318;
+}
+
+tr.estado-en_curso .estado {
+    color: #a15c07;
+}
+
+tr.estado-resuelta .estado {
+    color: #1a7f37;
+}
+
+tr.estado-resuelta td {
+    background: #f4fbf6;
+}
+
+dialog {
+    width: min(32rem, 92vw);
+    border: 0;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 18px rgb(0 0 0 / 0.3);
+}
+
+dialog::backdrop {
+    background: rgb(0 0 0 / 0.35);
+}

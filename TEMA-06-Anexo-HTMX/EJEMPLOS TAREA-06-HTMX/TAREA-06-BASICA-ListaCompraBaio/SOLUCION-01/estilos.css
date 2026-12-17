@@ -1,0 +1,133 @@
+/* estilos.css: estilos propios y sencillos (primero para el móvil), sin CDN */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0 auto;
+    max-width: 40rem;
+    padding: 0 1rem 2rem;
+    font-family: system-ui, sans-serif;
+    line-height: 1.4;
+    color: #222;
+    background: #fbf8f2;
+}
+
+header h1 {
+    margin-bottom: 0.2rem;
+    color: #7a3e12;
+}
+
+header p,
+footer p {
+    margin-top: 0;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* El formulario de alta: los campos uno debajo de otro en el móvil, en fila si hay sitio */
+#alta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: end;
+    padding: 0.8rem;
+    border-radius: 0.5rem;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+#alta label {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.85rem;
+}
+
+input,
+select,
+button {
+    font: inherit;
+    padding: 0.4rem 0.6rem;
+}
+
+button {
+    border: 0;
+    border-radius: 0.3rem;
+    background: #7a3e12;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* La caja de los errores (role="alert"): no se ve mientras está vacía */
+#errores:empty {
+    display: none;
+}
+
+#errores {
+    margin: 0.8rem 0;
+    padding: 0.4rem 0.8rem;
+    border-left: 4px solid #b00020;
+    background: #fde8ea;
+    color: #b00020;
+}
+
+#errores ul {
+    margin: 0;
+    padding-left: 1rem;
+}
+
+#contador {
+    font-size: 1.1rem;
+}
+
+/* La lista: una fila por producto */
+#lista {
+    list-style: none;
+    padding: 0;
+}
+
+#lista li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e3dccf;
+}
+
+#lista .producto {
+    flex: 1;
+    font-weight: bold;
+}
+
+#lista button {
+    padding: 0.2rem 0.6rem;
+    font-size: 0.9rem;
+}
+
+#lista button.borrar,
+#quitar {
+    background: #666;
+}
+
+/* Comprado: tachado y en gris */
+#lista li.comprado .producto,
+#lista li.comprado .cantidad {
+    text-decoration: line-through;
+    color: #888;
+}
+
+/* animaciones: la fila nueva aparece poco a poco (htmx-added) y la que se borra se desvanece durante los 300 ms de swap:300ms (htmx-swapping) */
+#lista li {
+    transition: opacity 0.3s ease-out;
+}
+
+#lista li.htmx-added,
+#lista li.htmx-swapping {
+    opacity: 0;
+}
+
+.aviso {
+    padding: 0.5rem;
+    background: #fff3cd;
+}

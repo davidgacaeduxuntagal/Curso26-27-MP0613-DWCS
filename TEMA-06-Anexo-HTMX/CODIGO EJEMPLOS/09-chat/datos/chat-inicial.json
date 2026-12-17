@@ -1,0 +1,18 @@
+{
+    "abierto": true,
+    "ultimo_id": 2,
+    "mensajes": [
+        {
+            "id": 1,
+            "alias": "Carlos",
+            "texto": "Hola: bienvenida/o al chat de BK Programación",
+            "hora": "09:00"
+        },
+        {
+            "id": 2,
+            "alias": "María",
+            "texto": "Buenas!",
+            "hora": "09:01"
+        }
+    ]
+}

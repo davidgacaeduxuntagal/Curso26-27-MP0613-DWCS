@@ -1,0 +1,19 @@
+{
+    "name": "iesrodeira/ejemplo-tarea-valoraciones",
+    "description": "Valoraciones de los productos de la tienda con Jaxon",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "authors": [{"name": "IES de Rodeira - MP0613"}],
+    "require": {
+        "php": ">=8.2",
+        "jaxon-php/jaxon-core": "^5.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Clases\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}

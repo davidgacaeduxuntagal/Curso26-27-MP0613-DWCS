@@ -1,0 +1,4 @@
+# Con Apache (mod_rewrite): todas las peticiones que no son un fichero real van a index.php
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [QSA,L]

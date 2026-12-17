@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  TAREA-07 BÁSICA: La carta del Bar Baio por SOAP
+  carta.wsdl.xml: el WSDL del servicio, escrito a mano. Estilo rpc/literal:
+    - rpc: el Body lleva un elemento con el nombre de la operación (getPlatos) y dentro un elemento por
+      parámetro (<categoria>); la respuesta, getPlatosResponse con un elemento <return>.
+    - literal: el XML sigue tal cual los tipos de <types> (XML Schema), sin atributos xsi:type.
+  Léelo de abajo arriba: service (dónde) -> binding (cómo) -> portType (qué operaciones)
+  -> message (parámetros y resultado) -> types (tipos complejos).
+  La extensión .xml es solo para que el editor lo coloree: el cliente lo pide en servicio.php?wsdl.
+-->
+<definitions name="CartaBaio"
+  targetNamespace="urn:bar-baio"
+  xmlns:tns="urn:bar-baio"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+  xmlns="http://schemas.xmlsoap.org/wsdl/">
+
+  <!-- TODO: types: los tipos complejos en XML Schema: Plato, ListaPlatos y ListaCategorias -->
+
+  <!-- TODO: message: los parámetros (Entrada) y el resultado (Salida) de getCategorias y getPlatos -->
+  <!-- TODO: message: el parámetro y el resultado de getPrecio -->
+
+  <!-- TODO: portType: las operaciones del servicio, cada una con su mensaje de entrada y de salida -->
+    <!-- TODO: operación getPrecio -->
+
+  <!-- TODO: binding: cómo viajan las operaciones: SOAP sobre HTTP, estilo rpc y codificación literal -->
+    <!-- TODO: binding de getPrecio -->
+
+  <!-- TODO: service: dónde está el servicio (servicio.php cambia esta dirección por la suya al servir el WSDL) -->
+</definitions>

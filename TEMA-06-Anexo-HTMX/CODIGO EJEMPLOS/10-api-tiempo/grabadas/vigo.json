@@ -1,0 +1,53 @@
+{
+    "latitude": 42.232788,
+    "longitude": -8.7058,
+    "generationtime_ms": 0.1068115234375,
+    "utc_offset_seconds": 3600,
+    "timezone": "Europe/Madrid",
+    "timezone_abbreviation": "GMT+1",
+    "elevation": 9.0,
+    "current_units": {
+        "time": "iso8601",
+        "interval": "seconds",
+        "temperature_2m": "°C",
+        "relative_humidity_2m": "%",
+        "wind_speed_10m": "km/h",
+        "weather_code": "wmo code"
+    },
+    "current": {
+        "time": "2026-12-15T23:15",
+        "interval": 900,
+        "temperature_2m": 11.3,
+        "relative_humidity_2m": 71,
+        "wind_speed_10m": 9.0,
+        "weather_code": 0
+    },
+    "daily_units": {
+        "time": "iso8601",
+        "weather_code": "wmo code",
+        "temperature_2m_max": "°C",
+        "temperature_2m_min": "°C"
+    },
+    "daily": {
+        "time": [
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17"
+        ],
+        "weather_code": [
+            3,
+            80,
+            95
+        ],
+        "temperature_2m_max": [
+            15.9,
+            13.6,
+            13.3
+        ],
+        "temperature_2m_min": [
+            6.9,
+            9.7,
+            8.3
+        ]
+    }
+}

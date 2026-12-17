@@ -1,0 +1,5 @@
+# Para Apache (XAMPP): las peticiones que no son un fichero que exista van a index.php (controlador frontal).
+# Necesita mod_rewrite y AllowOverride All (en el XAMPP del aula ya está así en htdocs).
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [QSA,L]

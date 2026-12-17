@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Explorador GraphQL — Bar Baio</title>
+    <style>
+        body { font-family: system-ui, sans-serif; margin: 1rem auto; max-width: 1100px; padding: 0 1rem; background: #f7f5fb; }
+        .rejilla { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        textarea, pre { width: 100%; box-sizing: border-box; font-family: Consolas, monospace; font-size: .9rem; }
+        textarea { height: 300px; padding: .5rem; }
+        #variables, #token { height: 60px; }
+        pre { background: #fff; border: 1px solid #ccc; min-height: 420px; padding: .5rem; margin: 0; overflow: auto; white-space: pre-wrap; }
+        button { padding: .4rem 1rem; margin: .3rem .3rem .3rem 0; }
+        .ejemplos button { font-size: .8rem; }
+        @media (max-width: 760px) { .rejilla { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<h1>Explorador GraphQL del Bar Baio</h1>
+<p class="ejemplos">Ejemplos:
+    <button data-ejemplo="carta">Carta</button>
+    <button data-ejemplo="plato">Un plato con variables</button>
+    <button data-ejemplo="categorias">Categorías anidadas</button>
+    <button data-ejemplo="opinion">Mutación: opinión</button>
+    <button data-ejemplo="precio">Mutación: precio (token)</button>
+    <button data-ejemplo="esquema">Introspección</button>
+</p>
+<div class="rejilla">
+    <div>
+        <label>Consulta<textarea id="consulta"></textarea></label>
+        <label>Variables (JSON)<textarea id="variables">{}</textarea></label>
+        <label>Token (opcional; para las mutaciones protegidas)<textarea id="token"></textarea></label>
+        <button id="pedirToken" type="button">Pedir token de maria (admin)</button>
+        <button id="ejecutar">Ejecutar ▶</button>
+    </div>
+    <div>
+        <strong>Respuesta</strong> <span id="tiempo"></span>
+        <pre id="resultado"></pre>
+    </div>
+</div>
+<script>
+    const [consulta, variables, token, resultado, tiempo] =
+        ['consulta', 'variables', 'token', 'resultado', 'tiempo'].map(id => document.getElementById(id));
+    const ejemplos = {
+        carta: ['{\n  platos(limite: 5) {\n    nombre\n    precio\n    puntuacionMedia\n  }\n}', '{}'],
+        plato: ['query VerPlato($id: ID!) {\n  plato(id: $id) {\n    nombre\n    precio\n    alergenos\n    categoria { nombre }\n    opiniones(limite: 2) { autor puntuacion texto }\n  }\n}', '{"id": 1}'],
+        categorias: ['{\n  categorias {\n    nombre\n    platos { nombre precio }\n  }\n}', '{}'],
+        opinion: ['mutation Opinar($opinion: OpinionNueva!) {\n  crearOpinion(platoId: 2, opinion: $opinion) {\n    id autor puntuacion\n  }\n}', '{"opinion": {"autor": "Carlos", "puntuacion": 5, "texto": "Boísimos"}}'],
+        precio: ['mutation {\n  cambiarPrecio(id: 2, precio: 6.5) {\n    nombre precio\n  }\n}', '{}'],
+        esquema: ['{\n  __type(name: "Plato") {\n    fields { name type { name kind ofType { name } } }\n  }\n}', '{}'],
+    };
+    document.querySelectorAll('[data-ejemplo]').forEach(boton => boton.addEventListener('click', () => {
+        [consulta.value, variables.value] = ejemplos[boton.dataset.ejemplo];
+    }));
+    [consulta.value, variables.value] = ejemplos.carta;
+
+    // El token se pide fuera de GraphQL, con un POST normal a /token
+    document.getElementById('pedirToken').addEventListener('click', async () => {
+        const respuesta = await fetch('/token', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ usuario: 'maria', clave: 'baio-admin' }),
+        });
+        token.value = (await respuesta.json()).access_token ?? '';
+    });
+
+    // Una llamada GraphQL desde JavaScript: SIEMPRE un POST con {query, variables} a la misma URL
+    document.getElementById('ejecutar').addEventListener('click', async () => {
+        const cabeceras = { 'Content-Type': 'application/json' };
+        if (token.value.trim()) cabeceras.Authorization = 'Bearer ' + token.value.trim();
+        let vars;
+        try { vars = JSON.parse(variables.value || '{}'); } catch { resultado.textContent = 'Las variables no son JSON válido'; return; }
+        const inicio = performance.now();
+        const respuesta = await fetch('/graphql', {
+            method: 'POST', headers: cabeceras, body: JSON.stringify({ query: consulta.value, variables: vars }),
+        });
+        tiempo.textContent = `(HTTP ${respuesta.status}, ${Math.round(performance.now() - inicio)} ms)`;
+        resultado.textContent = JSON.stringify(await respuesta.json(), null, 2);
+    });
+</script>
+</body>
+</html>

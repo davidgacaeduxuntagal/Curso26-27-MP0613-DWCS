@@ -1,0 +1,7 @@
+# Con Apache (mod_rewrite): todas las peticiones que no son un fichero real van a index.php
+# (el "front controller" de la API). Con "php -S ... public/index.php" este fichero no se usa.
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [QSA,L]
+# Apache no pasa la cabecera Authorization a PHP en algunos modos (CGI/FastCGI): esta línea la conserva
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1

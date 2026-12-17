@@ -1,0 +1,32 @@
+{
+    "name": "mp0613/servicio-tienda",
+    "description": "Servicio web SOAP de la tienda (base de datos proyecto): WSDL con php2wsdl y clases del cliente con wsdltophp",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "IES de Rodeira - MP0613"
+        }
+    ],
+    "require": {
+        "php": ">=8.2",
+        "ext-pdo": "*",
+        "ext-soap": "*",
+        "php2wsdl/php2wsdl": "^0.7.1",
+        "wsdltophp/packagebase": "^5.0"
+    },
+    "require-dev": {
+        "wsdltophp/packagegenerator": "^4.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Clases\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "platform": {
+            "php": "8.2.12"
+        }
+    }
+}

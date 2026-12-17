@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!--
+  01-javascript-ajax/ajax-jquery.html
+  AJAX con la librería jQuery: el email se envía a email.php EN SEGUNDO PLANO y la respuesta se escribe en la
+  página sin recargarla.
+
+  - $.ajax() crea la petición (por dentro usa XMLHttpRequest, el objeto en el que se basa AJAX).
+  - data: {email: valor} -> jQuery codifica el valor para la URL (un "+" o un "&" en el email no rompen nada).
+  - success se ejecuta cuando llega una respuesta 2xx; error, con 4xx/5xx o sin conexión; statusCode permite
+    atender códigos concretos (404).
+  - La función devuelve false: el formulario no se envía de la forma normal.
+
+  Cómo probarlo: en la carpeta CODIGO EJEMPLOS, php -S localhost:8000
+  y abre http://localhost:8000/01-javascript-ajax/ajax-jquery.html
+  Abre las herramientas del navegador (F12) > Red: verás la petición POST a email.php y su respuesta.
+  jQuery se descarga de su CDN: hace falta conexión a Internet.
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJAX con jQuery</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+            integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"
+            crossorigin="anonymous"></script>
+</head>
+<body>
+<h1>Suscripción al boletín (AJAX con jQuery)</h1>
+
+<form name="datos_usuario" onsubmit="return enviarEmail()">
+    <label>Email: <input type="text" id="email" name="email"></label>
+    <button type="submit">Enviar</button>
+</form>
+<p id="resultado"></p>
+
+<script>
+    function enviarEmail() {
+        const valor = document.getElementById('email').value.trim();
+        // Aquí iría la validación del navegador (la de validar-email.html)
+        $.ajax({
+            type: 'POST',
+            url: 'email.php',
+            data: {email: valor},                       // ¡no "email=" + valor: así no se codifica!
+            statusCode: {
+                404: function () { alert('Página no encontrada'); }
+            },
+            success: function (resultado) {
+                $('#resultado').text('Resultado: ' + resultado);   // text(): se escribe como texto, no como HTML
+            },
+            error: function (xhr) {
+                $('#resultado').text('Error ' + xhr.status + ': ' + xhr.responseText);
+            }
+        });
+        return false;                                   // no enviar el formulario de la forma normal
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+    "name": "iesrodeira/mp0613-web-apis-comun",
+    "description": "Piezas comunes de los ejemplos de Web APIs: mini framework para APIs (Api), la carta del Bar Baio (Baio) y las librerías de GraphQL, Protocol Buffers y YAML",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "authors": [{"name": "IES de Rodeira - MP0613"}],
+    "require": {
+        "php": ">=8.2",
+        "webonyx/graphql-php": "^15.0",
+        "google/protobuf": "^4.33",
+        "symfony/yaml": "^7.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "Api\\": "src/Api/",
+            "Baio\\": "src/Baio/",
+            "Externo\\": "src/Externo/",
+            "Tienda\\": "../32-api-tienda/src/"
+        }
+    },
+    "config": {
+        "platform": { "php": "8.2.12" },
+        "optimize-autoloader": true
+    }
+}

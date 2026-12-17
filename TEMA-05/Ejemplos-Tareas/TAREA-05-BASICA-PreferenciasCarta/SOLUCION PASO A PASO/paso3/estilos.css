@@ -1,0 +1,112 @@
+/* TAREA-05 BÁSICA: Preferencias de la carta del Bar Baio — estilos propios, sin CDN */
+
+/* Cada tema define sus colores en variables CSS; el resto de reglas solo usa las variables */
+body.tema-claro {
+    --fondo: #fbf7ef;
+    --texto: #2b2622;
+    --tarjeta: #ffffff;
+    --borde: #e2d8c6;
+    --acento: #1d5b79;
+    --suave: #6b625a;
+    --aviso: #e3f1e6;
+}
+body.tema-oscuro {
+    --fondo: #1d2024;
+    --texto: #ece8e1;
+    --tarjeta: #2a2e34;
+    --borde: #434952;
+    --acento: #8cc7e6;
+    --suave: #b3aca2;
+    --aviso: #24402c;
+}
+body.tema-contraste {
+    --fondo: #000000;
+    --texto: #ffffff;
+    --tarjeta: #000000;
+    --borde: #ffffff;
+    --acento: #ffff00;
+    --suave: #ffffff;
+    --aviso: #000000;
+}
+
+/* En los temas oscuros, los controles del formulario (radios, casillas) también se dibujan oscuros */
+body.tema-oscuro, body.tema-contraste { color-scheme: dark; }
+
+/* Tamaños de letra: el resto de medidas van en em, así que crecen o menguan con la letra de <body> */
+body.letra-pequena { font-size: 14px; }
+body.letra-normal  { font-size: 17px; }
+body.letra-grande  { font-size: 22px; }
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    background: var(--fondo, #fbf7ef);
+    color: var(--texto, #2b2622);
+}
+
+a { color: var(--acento, #1d5b79); }
+
+.cabecera {
+    padding: 1.2em 1.5em;
+    border-bottom: 3px solid var(--acento, #1d5b79);
+    background: var(--tarjeta, #fff);
+}
+.cabecera h1 { margin: 0; color: var(--acento, #1d5b79); }
+.cabecera .subtitulo { margin: .2em 0 .6em; color: var(--suave, #6b625a); }
+
+main { max-width: 46em; margin: 0 auto; padding: 1em 1.5em 2em; }
+
+.aviso {
+    padding: .6em 1em;
+    border: 1px solid var(--borde, #e2d8c6);
+    border-left: 6px solid var(--acento, #1d5b79);
+    background: var(--aviso, #e3f1e6);
+}
+.visitas { color: var(--suave, #6b625a); font-style: italic; }
+
+.categoria h2 {
+    margin: 1.2em 0 .4em;
+    border-bottom: 1px solid var(--borde, #e2d8c6);
+    color: var(--acento, #1d5b79);
+}
+.platos { list-style: none; margin: 0; padding: 0; }
+.plato {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1em;
+    padding: .5em .2em;
+    border-bottom: 1px dotted var(--borde, #e2d8c6);
+}
+.plato .nombre { font-weight: 600; }
+.plato .precio { white-space: nowrap; }
+.plato .alergenos { flex-basis: 100%; font-size: .85em; color: var(--suave, #6b625a); }
+
+footer { text-align: center; color: var(--suave, #6b625a); font-size: .85em; padding-bottom: 2em; }
+
+/* Formulario de preferencias */
+.preferencias fieldset {
+    margin: 0 0 1em;
+    padding: .6em 1em;
+    border: 1px solid var(--borde, #e2d8c6);
+    background: var(--tarjeta, #fff);
+}
+.preferencias legend { font-weight: 600; padding: 0 .3em; }
+.preferencias label { display: inline-block; margin-right: 1.2em; }
+.preferencias .recordar { display: block; margin: 0 0 1em; }
+.error { color: #c0392b; margin: .3em 0 0; font-weight: 600; }
+body.tema-oscuro .error, body.tema-contraste .error { color: #ff8a80; }
+
+.botones { display: flex; gap: .8em; }
+button {
+    font: inherit;
+    padding: .45em 1.2em;
+    border: 2px solid var(--acento, #1d5b79);
+    background: var(--acento, #1d5b79);
+    color: var(--fondo, #fff);
+    cursor: pointer;
+}
+button.secundario { background: transparent; color: var(--acento, #1d5b79); }

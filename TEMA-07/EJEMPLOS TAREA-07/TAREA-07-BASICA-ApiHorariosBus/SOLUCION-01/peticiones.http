@@ -1,0 +1,49 @@
+# Peticiones de prueba de la API de horarios del bus (extensión REST Client de Visual Studio Code:
+# pulsa "Send Request" encima de cada una). Arranca antes la API desde esta carpeta:
+#     php -S 127.0.0.1:8000 -t public public/index.php
+
+@api = http://127.0.0.1:8000/api/v1
+
+### Índice de la API
+GET {{api}}
+
+### Líneas
+GET {{api}}/lineas
+
+### Una línea con sus salidas
+GET {{api}}/lineas/2
+
+### Paradas de una línea, en orden
+GET {{api}}/lineas/2/paradas
+
+### Buscar paradas sin distinguir mayúsculas ni tildes
+GET {{api}}/paradas?nome=VILAXOAN
+
+### Próximos autobuses en Praza de Ravella un día laborable desde las 08:10
+GET {{api}}/paradas/4/proximos?dia=laborable&desde=08:10
+
+### Próximos autobuses ahora (día y hora del servidor)
+GET {{api}}/paradas/4/proximos?limite=3
+
+### ERROR 400: parámetros no válidos (los tres errores a la vez)
+GET {{api}}/paradas/4/proximos?dia=domingo&desde=25:00&limite=0
+
+### ERROR 400: texto de búsqueda demasiado corto
+GET {{api}}/paradas?nome=a
+
+### ERROR 404: la línea no existe
+GET {{api}}/lineas/9
+
+### ERROR 404: la ruta no existe (el id debe tener solo cifras)
+GET {{api}}/lineas/abc
+
+### ERROR 405: la API es de solo lectura (mira la cabecera Allow)
+DELETE {{api}}/lineas/1
+
+### OPTIONS: qué métodos se admiten y permiso CORS
+OPTIONS {{api}}/paradas/4/proximos
+Origin: https://exemplo.gal
+Access-Control-Request-Method: GET
+
+### HEAD: las cabeceras de GET sin el cuerpo
+HEAD {{api}}/lineas

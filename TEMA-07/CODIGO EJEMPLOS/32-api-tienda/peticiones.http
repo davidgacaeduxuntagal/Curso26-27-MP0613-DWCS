@@ -1,0 +1,88 @@
+### Peticiones de prueba para la API REST de la tienda
+### Con la extensión "REST Client" de VS Code (humao.rest-client): pulsa "Send Request" sobre cada una.
+### (También valen en PhpStorm / IntelliJ, que entienden el mismo formato.)
+### Arranca antes la API (en la carpeta 32-api-tienda):   php -S 127.0.0.1:8032 -t public public/index.php
+
+@base = http://127.0.0.1:8032/api/v1
+
+### Índice de la API (con enlaces)
+GET {{base}}/
+
+### getFamilias: la lista de familias
+GET {{base}}/familias
+
+### getProductosFamilia: los productos de una familia (solo algunos campos)
+GET {{base}}/familias/CONSOL/productos?campos=id,nombre,pvp
+
+### Lista filtrada, ordenada y paginada: de 50 a 300 €, del más caro al más barato, 5 por página
+GET {{base}}/productos?pvp_min=50&pvp_max=300&orden=-pvp,nombre&por_pagina=5
+
+### Buscar por nombre
+GET {{base}}/productos?q=canon&campos=id,nombre,pvp
+
+### getPVP: un producto (fíjate en la cabecera ETag de la respuesta)
+GET {{base}}/productos/1
+
+### Petición condicional: copia aquí el ETag de la anterior -> 304 Not Modified
+GET {{base}}/productos/1
+If-None-Match: "pega-aqui-el-etag"
+
+### Un producto que no existe -> 404 con application/problem+json
+GET {{base}}/productos/999
+
+### Parámetros incorrectos -> 400 con la lista de errores
+GET {{base}}/productos?pagina=0&orden=precio
+
+### Un método que la ruta no admite -> 405 y la cabecera Allow
+DELETE {{base}}/familias
+
+### El stock sin credenciales -> 401
+GET {{base}}/productos/1/stock
+
+### getStock con una clave de API (la del programa del almacén)
+GET {{base}}/productos/1/stock/1
+X-Api-Key: almacen-c4e8a1f07d3b9265
+
+### Pedir un token (las siguientes peticiones lo usan con {{login.response.body.access_token}})
+# @name login
+POST {{base}}/auth/token
+Content-Type: application/json
+
+{"usuario": "admin", "clave": "secreto"}
+
+### El stock en todas las tiendas, con el token
+GET {{base}}/productos/1/stock
+Authorization: Bearer {{login.response.body.access_token}}
+
+### Crear un producto -> 201 + Location (repítelo: 409 Conflict, el nombre corto ya existe)
+POST {{base}}/productos
+Authorization: Bearer {{login.response.body.access_token}}
+Content-Type: application/json
+
+{"nombre": "Raspberry Pi 5 8GB", "nombre_corto": "RPI58GB", "descripcion": "Ordenador de placa única", "pvp": 89.9, "familia": "ORDENA"}
+
+### Datos no válidos -> 422 con un error por campo
+POST {{base}}/productos
+Authorization: Bearer {{login.response.body.access_token}}
+Content-Type: application/json
+
+{"nombre": "", "nombre_corto": "rpi 5", "pvp": "89,90", "familia": "PLACAS", "oferta": true}
+
+### Cambiar solo el precio (JSON Merge Patch). Con If-Match: si otro lo cambió antes -> 412
+PATCH {{base}}/productos/1
+Authorization: Bearer {{login.response.body.access_token}}
+Content-Type: application/merge-patch+json
+If-Match: "pega-aqui-el-etag"
+
+{"pvp": 259.9}
+
+### Fijar las unidades de una tienda (PUT: idempotente) -> 200, o 201 si no había fila
+PUT {{base}}/productos/2/stock/3
+Authorization: Bearer {{login.response.body.access_token}}
+Content-Type: application/json
+
+{"unidades": 4}
+
+### Borrar un producto -> 204 (cambia el id por el que te dio Location)
+DELETE {{base}}/productos/27
+Authorization: Bearer {{login.response.body.access_token}}

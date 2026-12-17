@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>API REST de la tienda — documentación</title>
+    <!-- Swagger UI desde una CDN (necesita Internet). Lee openapi.yaml y crea una página para probar la API. -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css">
+</head>
+<body>
+<div id="swagger"></div>
+<script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+<script>
+    // "Try it out" hace peticiones reales a la API. Para las rutas protegidas: POST /auth/token,
+    // copia el access_token y pégalo en el botón "Authorize" (o la clave de API en ApiKey).
+    SwaggerUIBundle({ url: 'openapi.yaml', dom_id: '#swagger', deepLinking: true });
+</script>
+</body>
+</html>

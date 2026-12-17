@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  getPVP.wsdl — Servicio con una única operación: el PVP de un producto de la tienda a partir de su código
+  (nombre_corto en la base de datos "proyecto"), por ejemplo KSTMSDHC8GB -> 10.2. Estilo RPC/encoded.
+  Fíjate en que cada <part> de un mensaje RPC lleva el atributo type (no element), y en que los espacios de nombres
+  de soap:body coinciden exactamente con targetNamespace.
+-->
+<definitions name="WSDLgetPVP"
+             targetNamespace="urn:tienda"
+             xmlns:tns="urn:tienda"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/"
+             xmlns="http://schemas.xmlsoap.org/wsdl/">
+
+    <message name="getPVPRequest">
+        <part name="codigo" type="xsd:string"/>
+    </message>
+    <message name="getPVPResponse">
+        <part name="PVP" type="xsd:float"/>
+    </message>
+
+    <portType name="getPVPPortType">
+        <operation name="getPVP">
+            <input message="tns:getPVPRequest"/>
+            <output message="tns:getPVPResponse"/>
+        </operation>
+    </portType>
+
+    <binding name="getPVPBinding" type="tns:getPVPPortType">
+        <soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <operation name="getPVP">
+            <soap:operation soapAction="urn:tienda#getPVP"/>
+            <input>
+                <soap:body use="encoded" namespace="urn:tienda"
+                           encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </input>
+            <output>
+                <soap:body use="encoded" namespace="urn:tienda"
+                           encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </output>
+        </operation>
+    </binding>
+
+    <service name="getPVPService">
+        <port name="getPVPPort" binding="tns:getPVPBinding">
+            <soap:address location="http://127.0.0.1:8000/getPVP.php"/>
+        </port>
+    </service>
+</definitions>

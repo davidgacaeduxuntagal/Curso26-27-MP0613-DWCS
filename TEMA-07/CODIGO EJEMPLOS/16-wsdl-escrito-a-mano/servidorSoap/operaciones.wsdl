@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  operaciones.wsdl — Descripción, escrita a mano, del servicio de servidorW.php (operaciones suma, resta y saludo).
+  Estilo RPC/encoded. Las cinco partes de un WSDL 1.1: types (aquí no hace falta: solo tipos de XML Schema),
+  message (parámetros de entrada y de salida de cada operación), portType (las operaciones), binding (cómo se
+  codifican y transportan) y service (la dirección del servicio).
+  La dirección de <soap:address> es la del servicio arrancado con "php -S 127.0.0.1:8000" en esta carpeta; servidorW.php
+  la cambia por la real cuando alguien pide servidorW.php?wsdl.
+-->
+<definitions name="Operaciones"
+             targetNamespace="urn:operaciones"
+             xmlns:tns="urn:operaciones"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:soap-enc="http://schemas.xmlsoap.org/soap/encoding/"
+             xmlns="http://schemas.xmlsoap.org/wsdl/">
+
+    <message name="restaIn">
+        <part name="a" type="xsd:float"/>
+        <part name="b" type="xsd:float"/>
+    </message>
+    <message name="restaOut">
+        <part name="return" type="xsd:float"/>
+    </message>
+    <message name="sumaIn">
+        <part name="a" type="xsd:float"/>
+        <part name="b" type="xsd:float"/>
+    </message>
+    <message name="sumaOut">
+        <part name="return" type="xsd:float"/>
+    </message>
+    <message name="saludoIn">
+        <part name="texto" type="xsd:string"/>
+    </message>
+    <message name="saludoOut">
+        <part name="return" type="xsd:string"/>
+    </message>
+
+    <portType name="OperacionesPort">
+        <operation name="resta">
+            <input message="tns:restaIn"/>
+            <output message="tns:restaOut"/>
+        </operation>
+        <operation name="suma">
+            <input message="tns:sumaIn"/>
+            <output message="tns:sumaOut"/>
+        </operation>
+        <operation name="saludo">
+            <input message="tns:saludoIn"/>
+            <output message="tns:saludoOut"/>
+        </operation>
+    </portType>
+
+    <binding name="OperacionesBinding" type="tns:OperacionesPort">
+        <soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <operation name="resta">
+            <soap:operation soapAction="urn:operaciones#resta"/>
+            <input>
+                <soap:body use="encoded" namespace="urn:operaciones"
+                           encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </input>
+            <output>
+                <soap:body use="encoded" namespace="urn:operaciones"
+                           encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </output>
+        </operation>
+        <operation name="suma">
+            <soap:operation soapAction="urn:operaciones#suma"/>
+            <input>
+                <soap:body use="encoded" namespace="urn:operaciones"
+                           encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </input>
+            <output>
+                <soap:body use="encoded" namespace="urn:operaciones"
+                           encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </output>
+        </operation>
+        <operation name="saludo">
+            <soap:operation soapAction="urn:operaciones#saludo"/>
+            <input>
+                <soap:body use="encoded" namespace="urn:operaciones"
+                           encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </input>
+            <output>
+                <soap:body use="encoded" namespace="urn:operaciones"
+                           encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </output>
+        </operation>
+    </binding>
+
+    <service name="OperacionesService">
+        <port name="OperacionesPort" binding="tns:OperacionesBinding">
+            <soap:address location="http://127.0.0.1:8000/servidorW.php"/>
+        </port>
+    </service>
+</definitions>

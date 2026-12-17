@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pedidos listos — Bar Baio</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 760px; margin: 1rem auto; padding: 0 1rem; background: #f4f6f8; }
+        .paneles { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        section { background: #fff; border-radius: 8px; padding: 1rem; box-shadow: 0 1px 3px #0002; }
+        #listos li { font-size: 1.4rem; margin: .3rem 0; list-style: none; }
+        #listos li.nuevo { animation: brillo 1.5s; }
+        @keyframes brillo { from { background: #fff59d; } to { background: transparent; } }
+        #estado { font-size: .85rem; color: #666; }
+        label { display: block; margin: .4rem 0; }
+        @media (max-width: 600px) { .paneles { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<h1>Pedidos listos</h1>
+<p id="estado">Conectando…</p>
+<div class="paneles">
+    <section>
+        <h2>Pantalla de la sala</h2>
+        <ul id="listos"></ul>
+    </section>
+    <section>
+        <h2>Cocina</h2>
+        <form id="cocina">
+            <label>Pedido <input name="pedido" type="number" min="1" max="999" required></label>
+            <label>Mesa <input name="mesa" type="number" min="1" max="30" required></label>
+            <button>¡Listo!</button>
+        </form>
+        <p id="respuesta"></p>
+        <p><small>Abre esta página en dos ventanas: lo que publica la cocina aparece en todas las pantallas.</small></p>
+    </section>
+</div>
+
+<script>
+    // EventSource: la API del navegador para Server-Sent Events. Reconecta sola y envía Last-Event-ID.
+    const fuente = new EventSource('eventos.php');
+    const estado = document.getElementById('estado');
+    fuente.onopen = () => estado.textContent = 'Conectado (el servidor avisa; el navegador no pregunta por cada pedido)';
+    // Con php -S el servidor cierra cada respuesta enseguida (ver eventos.php): EventSource "falla" y
+    // reconecta a los 2 s (retry) enviando Last-Event-ID. Con Apache la conexión puede durar más.
+    fuente.onerror = () => estado.textContent = 'Esperando avisos (reconecta cada 2 s)…';
+    fuente.addEventListener('listo', (evento) => {          // "event: listo" en el servidor
+        const datos = JSON.parse(evento.data);
+        const li = document.createElement('li');
+        li.className = 'nuevo';
+        li.textContent = `Pedido ${datos.pedido} — mesa ${datos.mesa} (${datos.hora})`;
+        document.getElementById('listos').prepend(li);
+    });
+
+    document.getElementById('cocina').addEventListener('submit', async (evento) => {
+        evento.preventDefault();
+        const respuesta = await fetch('publicar.php', { method: 'POST', body: new FormData(evento.target) });
+        const datos = await respuesta.json();
+        document.getElementById('respuesta').textContent =
+            respuesta.ok ? `Publicado (evento ${datos.id})` : `Error ${respuesta.status}: ${datos.error}`;
+        if (respuesta.ok) evento.target.reset();
+    });
+</script>
+</body>
+</html>

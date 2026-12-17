@@ -1,0 +1,21 @@
+{
+    "name": "iesrodeira/tarea06-quizaula",
+    "description": "TAREA-06 MEDIA (MP0613 DWCS): cuestionarios en directo en clase con Jaxon, sesiones y PDO",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "php": ">=8.2",
+        "jaxon-php/jaxon-core": "^5.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "QuizAula\\": "src/"
+        },
+        "classmap": [
+            "src/Ajax/"
+        ]
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}

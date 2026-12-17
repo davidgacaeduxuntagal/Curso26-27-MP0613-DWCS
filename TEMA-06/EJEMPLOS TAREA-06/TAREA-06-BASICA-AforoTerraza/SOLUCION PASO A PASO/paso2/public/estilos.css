@@ -1,0 +1,161 @@
+/* Aforo de la terraza del Bar Baio: pensado para el móvil de los camareros (una columna, botones grandes). */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+    background: #f3efe6;
+    color: #2b2b2b;
+}
+
+main {
+    max-width: 30rem;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+h1 {
+    margin: 0 0 1rem;
+    font-size: 1.5rem;
+    color: #7a3e12;
+}
+
+h2 {
+    font-size: 1.1rem;
+    margin: 1.5rem 0 0.5rem;
+}
+
+/* El panel y el semáforo: la clase verde, ambar o rojo la pone PHP (y después Jaxon con assign) */
+.panel {
+    border-radius: 1rem;
+    padding: 1rem;
+    text-align: center;
+    background: #ddd;
+    border: 4px solid #999;
+    transition: background-color 0.4s, border-color 0.4s;
+}
+
+.panel p {
+    margin: 0.3rem 0;
+}
+
+.panel.verde {
+    background: #d9f2d9;
+    border-color: #2e8b3a;
+}
+
+.panel.ambar {
+    background: #fff0c2;
+    border-color: #d99a00;
+}
+
+.panel.rojo {
+    background: #ffd6d1;
+    border-color: #c0392b;
+}
+
+.contador {
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+.hora {
+    font-size: 0.85rem;
+    color: #555;
+}
+
+/* Los controles */
+.controles {
+    margin-top: 1rem;
+    display: grid;
+    gap: 0.6rem;
+}
+
+label {
+    display: grid;
+    gap: 0.2rem;
+    font-weight: 600;
+}
+
+select,
+input {
+    font: inherit;
+    padding: 0.5rem;
+    border: 1px solid #aaa;
+    border-radius: 0.4rem;
+}
+
+button {
+    font: inherit;
+    padding: 0.8rem 1rem;
+    border: 0;
+    border-radius: 0.6rem;
+    background: #555;
+    color: #fff;
+    cursor: pointer;
+}
+
+.botones,
+.acciones {
+    display: flex;
+    gap: 0.6rem;
+    margin: 0.4rem 0;
+}
+
+.botones button {
+    flex: 1;
+    font-size: 1.1rem;
+}
+
+button.entra {
+    background: #2e8b3a;
+}
+
+button.sale {
+    background: #2c5d8f;
+}
+
+button.peligro {
+    background: #c0392b;
+}
+
+/* El historial */
+#historial {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#historial li {
+    padding: 0.4rem 0.6rem;
+    margin-bottom: 0.3rem;
+    background: #fff;
+    border-left: 6px solid #2e8b3a;
+    border-radius: 0.3rem;
+}
+
+#historial li.sale {
+    border-left-color: #2c5d8f;
+}
+
+#historial time {
+    font-weight: bold;
+}
+
+.tras {
+    float: right;
+    color: #666;
+}
+
+/* "Todavía no hay movimientos" solo se ve si la lista está vacía (Jaxon la vacía con clear) */
+#historial:not(:empty) + .vacio {
+    display: none;
+}
+
+.vacio,
+.aviso {
+    color: #666;
+    font-style: italic;
+}

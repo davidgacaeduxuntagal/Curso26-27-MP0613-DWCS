@@ -1,0 +1,23 @@
+{
+    "name": "iesrodeira/escape",
+    "description": "TAREA-05 AVANZADA: Escape del instituto (un autómata dirigido por datos, con clases y Blade)",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "philo/laravel-blade": "^3.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Escape\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "allow-plugins": {
+            "kylekatarnls/update-helper": true
+        },
+        "audit": {
+            "block-insecure": false
+        }
+    }
+}

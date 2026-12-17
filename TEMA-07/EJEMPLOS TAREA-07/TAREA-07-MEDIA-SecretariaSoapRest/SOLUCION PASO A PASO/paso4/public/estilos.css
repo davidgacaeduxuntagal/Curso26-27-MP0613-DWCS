@@ -1,0 +1,35 @@
+/* estilos.css — Notas para las familias (IES de Rodeira) */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, Arial, sans-serif; color: #222; background: #f4f6f8; }
+header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+         padding: .8em 1.5em; background: #1f4e79; color: #fff; }
+header h1 { margin: 0; font-size: 1.3em; }
+header .usuario { display: flex; gap: .6em; align-items: center; }
+main { max-width: 52em; margin: 1.5em auto; padding: 0 1em; }
+footer { text-align: center; color: #666; font-size: .85em; padding: 2em 1em; }
+section { background: #fff; border-radius: 6px; padding: 1em 1.5em; margin-bottom: 1.2em;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, .1); }
+h2 { margin-top: 0; color: #1f4e79; font-size: 1.15em; }
+.tarjeta { max-width: 26em; margin: 2em auto; }
+label { display: block; margin: .6em 0; }
+input, select, button { font: inherit; padding: .35em .5em; }
+fieldset { border: 1px solid #ccc; border-radius: 4px; margin: .8em 0; }
+fieldset label { display: inline-block; margin-right: 1em; }
+button { background: #1f4e79; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+button:hover { background: #163a5a; }
+.aviso { background: #e6f4ea; border-left: 4px solid #2e7d32; padding: .6em 1em; }
+.error { background: #fdecea; border-left: 4px solid #c62828; padding: .6em 1em; }
+.hijos { list-style: none; padding: 0; display: flex; gap: .6em; flex-wrap: wrap; }
+.hijos a { display: block; padding: .4em .8em; border: 1px solid #1f4e79; border-radius: 4px;
+           text-decoration: none; color: #1f4e79; }
+.hijos a.elegido { background: #1f4e79; color: #fff; }
+.evaluacion { display: flex; gap: .8em; align-items: end; }
+.evaluacion label { margin: 0; }
+table { border-collapse: collapse; width: 100%; margin-top: 1em; }
+th, td { border-bottom: 1px solid #ddd; padding: .45em .6em; text-align: left; }
+thead th { background: #eef3f8; }
+tfoot th, tfoot td { font-weight: bold; }
+.numero { text-align: right; }
+tr.suspenso td { color: #c62828; }
+.mensajes pre { background: #f4f4f4; padding: .6em; white-space: pre-wrap; word-break: break-all;
+                font-size: .8em; max-height: 20em; overflow: auto; }

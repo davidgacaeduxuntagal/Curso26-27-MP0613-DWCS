@@ -1,0 +1,13 @@
+{
+    "name": "iesrodeira/tarea06-aforo-terraza",
+    "description": "TAREA-06 BÁSICA (MP0613 DWCS): aforo de la terraza del Bar Baio con Jaxon (funciones)",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "php": ">=8.2",
+        "jaxon-php/jaxon-core": "^5.0"
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}

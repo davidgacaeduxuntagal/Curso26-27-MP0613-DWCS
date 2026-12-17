@@ -1,0 +1,198 @@
+/* estilos.css: estilos propios y sencillos del stock de la tienda (sin librerías ni CDN) */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+    color: #1f2933;
+    background: #f4f6f8;
+}
+
+h1, h2 {
+    margin: 0 0 .5rem;
+}
+
+h2 {
+    font-size: 1.1rem;
+}
+
+main {
+    max-width: 70rem;
+    margin: 1rem auto;
+    padding: 0 1rem;
+}
+
+button {
+    padding: .35rem .8rem;
+    border: 1px solid #1d4e89;
+    border-radius: .3rem;
+    background: #1d4e89;
+    color: #fff;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #163b67;
+}
+
+input, select {
+    padding: .35rem;
+    border: 1px solid #9aa5b1;
+    border-radius: .3rem;
+    font: inherit;
+}
+
+.error {
+    color: #b42318;
+    font-weight: 600;
+}
+
+.ok {
+    color: #1e7a3c;
+    font-weight: 600;
+}
+
+/* Login y páginas de error */
+.caja {
+    max-width: 24rem;
+    margin: 3rem auto;
+    padding: 1.5rem;
+    background: #fff;
+    border-radius: .5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .1);
+}
+
+.caja label {
+    display: block;
+    margin-bottom: .8rem;
+}
+
+.caja input {
+    display: block;
+    width: 100%;
+    margin-top: .2rem;
+}
+
+/* Barra superior del panel */
+.barra {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+    padding: .8rem 1rem;
+    background: #1d4e89;
+    color: #fff;
+}
+
+.barra h1 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+}
+
+.usuario form {
+    margin: 0;
+}
+
+.usuario button {
+    background: #fff;
+    color: #1d4e89;
+}
+
+/* Filtros */
+#filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: end;
+    margin-bottom: 1rem;
+}
+
+/* Tabla de stock */
+table.stock {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+table.stock caption {
+    padding: .5rem;
+    font-weight: 600;
+    text-align: left;
+}
+
+table.stock th, table.stock td {
+    padding: .4rem .6rem;
+    border-bottom: 1px solid #e4e7eb;
+    text-align: left;
+}
+
+table.stock th {
+    background: #e4e7eb;
+}
+
+.num {
+    text-align: right !important;
+    white-space: nowrap;
+}
+
+.acciones {
+    white-space: nowrap;
+}
+
+.vacio {
+    padding: 1rem;
+    background: #fff;
+}
+
+/* la fila que se está editando y su error */
+tr.editando td {
+    background: #fff8e1;
+}
+
+tr.editando input[type="number"] {
+    width: 6rem;
+    text-align: right;
+}
+
+tr.editando .error {
+    display: block;
+    font-size: .85rem;
+}
+
+/* el resumen y las filas agotadas (0 unidades) en rojo */
+.resumen {
+    margin-bottom: 1rem;
+    padding: .8rem 1rem;
+    background: #fff;
+    border-left: .3rem solid #1d4e89;
+}
+
+.resumen p {
+    margin: 0;
+}
+
+tr.agotado td {
+    background: #fde8e8;
+    color: #b42318;
+}
+
+/* el aviso de los errores de htmx (solo se ve cuando tiene texto) */
+.aviso:empty {
+    display: none;
+}
+
+.aviso {
+    padding: .6rem 1rem;
+    background: #fde8e8;
+    color: #b42318;
+    border-radius: .3rem;
+}
