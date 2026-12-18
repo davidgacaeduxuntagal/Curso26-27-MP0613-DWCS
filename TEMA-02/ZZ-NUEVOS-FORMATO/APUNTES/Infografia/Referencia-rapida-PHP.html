@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Características del lenguaje PHP · referencia rápida</title>
+<style>
+@page { size: A3 landscape; margin: 8mm; }
+body { margin: 0 auto; max-width: 1560px; padding: 8px; background: #fff; }
+/* ===== Infografía (referencia rápida) ===== */
+.ig { font-family: Arial, Helvetica, sans-serif; font-size: 8.2pt; line-height: 1.32; color: #000; }
+.ig-titulo { background: #9999ff; border: 1px solid #5555cc; padding: 6px 10px; margin: 0 0 6px; display: flex; justify-content: space-between; align-items: baseline; }
+.ig-titulo b { font-size: 14pt; }
+.ig-titulo span { font-size: 9pt; font-style: italic; }
+.ig-flujo { column-count: 1; column-gap: 7px; }
+@media print { .ig { page-break-before: always; } .ig-lamina2 { page-break-before: always; } }
+.ig-lamina2 { margin-top: 10px; }
+.ig-panel { border: 1px solid #888; background: #fff; break-inside: avoid; page-break-inside: avoid; display: inline-block; width: 100%; box-sizing: border-box; margin: 0 0 7px; }
+.ig-panel > h5 { margin: 0; padding: 3px 7px; font-size: 9.5pt; border-bottom: 1px solid #888; }
+.ig-panel > div { padding: 4px 7px 5px; }
+.ig-azul > h5 { background: #66ccff; } .ig-lila > h5 { background: #ccccff; } .ig-lima > h5 { background: #ccff66; }
+.ig-rosa > h5 { background: #ffccff; } .ig-amarillo > h5 { background: #ffffcc; } .ig-naranja > h5 { background: #ffcc99; }
+.ig-verde > h5 { background: #ccff99; } .ig-celeste > h5 { background: #ccffff; }
+.ig code { font-family: Consolas, "Courier New", monospace; font-size: 7.4pt; color: #000; font-weight: normal; background: none; }
+.ig .bloque { display: block; background: #f6f6fb; border-left: 3px solid #9999ff; padding: 3px 5px; margin: 3px 0; white-space: normal; }
+.ig .bloque .c { color: #777; font-style: italic; }
+.ig .k { color: #000099; font-weight: bold; } .ig .n { color: #c25e00; } .ig .s { color: #cc0000; } .ig .v { color: #00008b; }
+.ig table { width: 100%; border-collapse: collapse; margin: 3px 0; font-size: 7.8pt; page-break-inside: avoid; }
+.ig th { background: #ececff; } .ig th, .ig td { border: 1px solid #bbb; padding: 1px 4px; vertical-align: top; text-align: left; }
+.ig ul { margin: 2px 0; padding-left: 15px; } .ig li { margin: 1px 0; }
+.ig .nota { font-size: 7.6pt; color: #333; margin: 3px 0 0; }
+.ig .ok { color: #2e6b00; font-weight: bold; } .ig .mal { color: #b00000; font-weight: bold; }
+.ig .flujo { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; margin: 2px 0 4px; }
+.ig .flujo span { border: 1px solid #888; border-radius: 4px; padding: 1px 5px; background: #ffffcc; font-weight: bold; }
+.ig .flujo i { font-style: normal; color: #555; }
+.ig .arbol { font-family: Consolas, monospace; font-size: 7.8pt; line-height: 1.25; }
+.ig-pie { text-align: center; font-size: 7.5pt; color: #555; margin-top: 5px; }
+
+.ig { font-size: 9.2pt; page-break-before: auto !important; } .ig-flujo { column-count: 3; column-gap: 9px; } .ig code { font-size: 8.3pt; } .ig table { font-size: 8.6pt; } .ig .nota { font-size: 8.6pt; }
+</style></head><body>
+<div class="ig">
+<div class="ig-titulo"><b>Características del lenguaje PHP · referencia rápida (1)</b><span>PHP 8.2 → 8.5 · sintaxis, tipos, control, funciones, arrays, formularios, ficheros y JSON</span></div>
+<div class="ig-flujo">
+
+<div class="ig-panel ig-azul"><h5>1 · Generar la salida</h5><div>
+<code class="bloque"><span class="k">echo</span> <span class="s">"a"</span>, <span class="v">$b</span>;&nbsp;&nbsp;<span class="c">// varios argumentos, no devuelve nada</span><br>
+<span class="k">print</span> <span class="s">"a"</span>;&nbsp;&nbsp;<span class="c">// uno solo, devuelve 1</span><br>
+&lt;?= <span class="v">$x</span> ?&gt;&nbsp;&nbsp;<span class="c">// = &lt;?php echo $x ?&gt; (siempre disponible)</span><br>
+printf(<span class="s">"%s tiene %d años"</span>, <span class="v">$n</span>, <span class="v">$e</span>); <span class="v">$t</span> = sprintf(...);<br>
+number_format(1234.5, 2, <span class="s">','</span>, <span class="s">'.'</span>)&nbsp;&nbsp;<span class="c">// "1.234,50"</span><br>
+htmlspecialchars(<span class="v">$dato</span>)&nbsp;&nbsp;<span class="c">// ¡SIEMPRE con datos del usuario! (XSS)</span><br>
+var_dump(<span class="v">$x</span>); print_r(<span class="v">$a</span>); var_export(<span class="v">$a</span>);&nbsp;&nbsp;<span class="c">// depurar</span></code>
+<table><tr><th>Especificador <code>%[n$][+][relleno][-][ancho][.precisión]tipo</code></th><th>Ejemplo → salida</th></tr>
+<tr><td><code>d</code> entero · <code>f</code> real · <code>s</code> cadena · <code>%%</code> signo %</td><td><code>"%05.1f"</code>, 3.14159 → <code>003.1</code></td></tr>
+<tr><td><code>b</code> binario · <code>o</code> octal · <code>x</code>/<code>X</code> hexadecimal · <code>c</code> carácter</td><td><code>"%x"</code>, 255 → <code>ff</code></td></tr>
+<tr><td><code>e</code>/<code>E</code> científica · <code>g</code> la más corta · <code>u</code> sin signo</td><td><code>"%+.2f"</code>, 3.1416 → <code>+3.14</code></td></tr>
+<tr><td><code>-</code> izquierda · <code>'*</code> relleno · <code>2$</code> 2.º argumento</td><td><code>"%-5d|"</code>, 42 → <code>42   |</code></td></tr></table>
+<p class="nota">Ficheros solo PHP: sin <code>?&gt;</code> final. <code>?&gt;</code> cierra PHP incluso dentro de un comentario <code>//</code>.</p>
+</div></div>
+
+<div class="ig-panel ig-lila"><h5>2 · Cadenas</h5><div>
+<code class="bloque"><span class="s">"Hola $nombre, {$a['clave']}"</span>&nbsp;&nbsp;<span class="c">// dobles: sustituyen variables y escapes</span><br>
+<span class="s">'Literal $nombre \n'</span>&nbsp;&nbsp;<span class="c">// simples: solo \' y \\</span><br>
+<span class="v">$a</span> . <span class="v">$b</span>;&nbsp;&nbsp;<span class="v">$a</span> .= <span class="s">"más"</span>;&nbsp;&nbsp;<span class="v">$s</span>[0]&nbsp;&nbsp;<span class="v">$s</span>[-1]<br>
+<span class="v">$h</span> = &lt;&lt;&lt;FIN ... FIN;&nbsp;&nbsp;<span class="c">// heredoc (cierre sangrado: 7.3)</span><br>
+<span class="v">$n</span> = &lt;&lt;&lt;'FIN' ... FIN;&nbsp;&nbsp;<span class="c">// nowdoc: sin sustituciones</span></code>
+<p class="nota">Escapes en dobles: <code>\n \r \t \v \e \f \\ \$ \" \u{00F1}</code></p>
+<table><tr><th>Función</th><th>Para</th></tr>
+<tr><td><code>strlen</code> · <code>mb_strlen</code></td><td>longitud en bytes · en caracteres</td></tr>
+<tr><td><code>trim ltrim rtrim</code></td><td>quitar espacios de los extremos</td></tr>
+<tr><td><code>strtoupper strtolower ucfirst ucwords</code> (+ <code>mb_</code>)</td><td>mayúsculas y minúsculas</td></tr>
+<tr><td><code>strpos</code> (<code>=== false</code>) · <code>str_contains str_starts_with str_ends_with</code> (8.0)</td><td>buscar</td></tr>
+<tr><td><code>substr</code> · <code>mb_substr</code> · <code>str_replace</code></td><td>extraer · sustituir</td></tr>
+<tr><td><code>str_repeat str_pad strrev</code> · <code>mb_str_pad</code> (8.3)</td><td>repetir, rellenar, invertir</td></tr>
+<tr><td><code>explode implode str_split mb_str_split</code></td><td>cadena ↔ array</td></tr>
+<tr><td><code>strcmp strcasecmp</code> · <code>nl2br</code></td><td>comparar (&lt;0, 0, &gt;0) · saltos → <code>&lt;br&gt;</code></td></tr></table>
+</div></div>
+
+<div class="ig-panel ig-lima"><h5>3 · Tipos, variables y constantes</h5><div>
+<p class="nota">Escalares <b>int float string bool</b> · <b>null</b> · compuestos <b>array object</b> · <b>resource</b></p>
+<code class="bloque">gettype(<span class="v">$x</span>)&nbsp;&nbsp;<span class="c">// "integer" "double" "string" "boolean" "array" "NULL"...</span><br>
+get_debug_type(<span class="v">$x</span>)&nbsp;&nbsp;<span class="c">// "int" "float" "string" "bool" "null" o la clase (8.0)</span><br>
+is_int is_float is_string is_bool is_array is_null is_numeric is_scalar is_callable<br>
+settype(<span class="v">$x</span>, <span class="s">"float"</span>);&nbsp;&nbsp;(<span class="k">int</span>) (<span class="k">float</span>) (<span class="k">string</span>) (<span class="k">bool</span>) (<span class="k">array</span>)&nbsp;&nbsp;intval floatval strval boolval<br>
+<span class="k">isset</span>(<span class="v">$a</span>, <span class="v">$b</span>)&nbsp;&nbsp;<span class="k">unset</span>(<span class="v">$a</span>)&nbsp;&nbsp;<span class="k">empty</span>(<span class="v">$a</span>)<br>
+define(<span class="s">"IVA"</span>, 0.21);&nbsp;&nbsp;<span class="k">const</span> MODULO = <span class="s">"DWCS"</span>;&nbsp;&nbsp;defined(<span class="s">"IVA"</span>)&nbsp;&nbsp;constant(<span class="s">"IVA"</span>)</code>
+<table><tr><th>Valor</th><th>isset</th><th>empty</th><th>is_null</th></tr>
+<tr><td><code>"" "0" 0 0.0 false []</code></td><td>true</td><td>true</td><td>false</td></tr>
+<tr><td><code>null</code> / no existe</td><td>false</td><td>true</td><td>true / aviso</td></tr>
+<tr><td><code>"0.0" " " "hola" [0]</code></td><td>true</td><td>false</td><td>false</td></tr></table>
+<p class="nota">Constantes: sin <code>$</code>, distinguen mayúsculas (8.0: el 3.er parámetro de <code>define</code> se ignora con un Warning), admiten arrays. Predefinidas: <code>PHP_VERSION PHP_EOL PHP_INT_MAX M_PI</code>. Mágicas: <code>__LINE__ __FILE__ __DIR__ __FUNCTION__</code>.</p>
+</div></div>
+
+<div class="ig-panel ig-rosa"><h5>4 · Conversiones, comparaciones y operadores</h5><div>
+<code class="bloque"><span class="s">"5"</span> + 3 <span class="c">// 8</span>&nbsp;&nbsp;<span class="s">"5"</span> . 3 <span class="c">// "53"</span>&nbsp;&nbsp;<span class="s">"10 €"</span> + 1 <span class="c">// 11 + Warning</span>&nbsp;&nbsp;<span class="s">"hola"</span> + 1 <span class="c">// TypeError</span><br>
+(<span class="k">int</span>) <span class="s">"12abc"</span> <span class="c">// 12</span>&nbsp;&nbsp;10 / 4 <span class="c">// 2.5</span>&nbsp;&nbsp;intdiv(10, 4) <span class="c">// 2</span>&nbsp;&nbsp;10 % 4 <span class="c">// 2</span>&nbsp;&nbsp;2 ** 10&nbsp;&nbsp;fdiv(1, 0) <span class="c">// INF</span><br>
+5 == <span class="s">"5"</span> <span class="c">// true</span>&nbsp;&nbsp;5 === <span class="s">"5"</span> <span class="c">// false</span>&nbsp;&nbsp;0 == <span class="s">"abc"</span> <span class="c">// false en PHP 8</span>&nbsp;&nbsp;0.1 + 0.2 == 0.3 <span class="c">// false</span><br>
+<span class="v">$a</span> &lt;=&gt; <span class="v">$b</span> <span class="c">// -1 0 1</span>&nbsp;&nbsp;<span class="v">$x</span> ?? <span class="s">'def'</span>&nbsp;&nbsp;<span class="v">$x</span> ??= <span class="s">'def'</span>&nbsp;&nbsp;<span class="v">$c</span> ? <span class="v">$a</span> : <span class="v">$b</span>&nbsp;&nbsp;<span class="v">$a</span> ?: <span class="v">$b</span></code>
+<p class="nota"><b>Falsos:</b> <code>false 0 0.0 "" "0" null []</code> — todo lo demás es verdadero (también <code>"0.0"</code> y <code>" "</code>).<br>
+<code>&amp;&amp; || !</code> cortocircuitan · <code>and or</code> tienen menos prioridad que <code>=</code> · <code>++$a</code> suma antes, <code>$a++</code> después.<br>
+Comprobar datos: <code>is_numeric</code>, <code>filter_var($v, FILTER_VALIDATE_INT)</code>. <span class="ok">Usa <code>===</code> siempre que puedas.</span></p>
+</div></div>
+
+<div class="ig-panel ig-amarillo"><h5>5 · Fecha y hora</h5><div>
+<code class="bloque">date_default_timezone_set(<span class="s">'Europe/Madrid'</span>);&nbsp;&nbsp;<span class="c">// o date.timezone en php.ini</span><br>
+time()&nbsp;&nbsp;date(<span class="s">'d/m/Y H:i'</span>, <span class="v">$ts</span>)&nbsp;&nbsp;mktime(9, 30, 0, 6, 3, 2026)&nbsp;&nbsp;strtotime(<span class="s">'+1 week'</span>)<br>
+checkdate(<span class="v">$mes</span>, <span class="v">$dia</span>, <span class="v">$anio</span>)&nbsp;&nbsp;getdate()<br>
+<span class="v">$f</span> = <span class="k">new</span> DateTimeImmutable(<span class="s">'2026-09-15'</span>);&nbsp;&nbsp;DateTime::createFromFormat(<span class="s">'d/m/Y'</span>, <span class="v">$txt</span>)<br>
+<span class="v">$f</span>-&gt;format(<span class="s">'Y-m-d'</span>)&nbsp;&nbsp;-&gt;modify(<span class="s">'+9 months'</span>)&nbsp;&nbsp;-&gt;add(<span class="k">new</span> DateInterval(<span class="s">'P10D'</span>))&nbsp;&nbsp;-&gt;sub(...)&nbsp;&nbsp;-&gt;getTimestamp()<br>
+<span class="v">$i</span> = <span class="v">$a</span>-&gt;diff(<span class="v">$b</span>); <span class="v">$i</span>-&gt;y <span class="v">$i</span>-&gt;m <span class="v">$i</span>-&gt;d <span class="v">$i</span>-&gt;days&nbsp;&nbsp;<span class="v">$i</span>-&gt;format(<span class="s">'%y años'</span>)<br>
+<span class="k">foreach</span> (<span class="k">new</span> DatePeriod(<span class="v">$ini</span>, <span class="k">new</span> DateInterval(<span class="s">'P1W'</span>), <span class="v">$fin</span>) <span class="k">as</span> <span class="v">$d</span>)&nbsp;&nbsp;<span class="k">new</span> DateTimeZone(<span class="s">'Atlantic/Canary'</span>)<br>
+<span class="k">new</span> IntlDateFormatter(<span class="s">'es_ES'</span>, ..., <span class="s">"EEEE, d 'de' MMMM 'de' y"</span>)-&gt;format(<span class="v">$f</span>)&nbsp;&nbsp;<span class="c">// en castellano</span></code>
+<table><tr><th>date</th><th></th><th>date</th><th></th><th>date</th><th></th></tr>
+<tr><td><code>d j</code></td><td>día 03 / 3</td><td><code>m n</code></td><td>mes 06 / 6</td><td><code>H G i s</code></td><td>hora, min., seg.</td></tr>
+<tr><td><code>N w</code></td><td>día semana 1-7 / 0-6</td><td><code>F M</code></td><td>June / Jun</td><td><code>Y y L</code></td><td>2026 / 26 / bisiesto</td></tr>
+<tr><td><code>l D</code></td><td>Wednesday / Wed</td><td><code>t z W</code></td><td>días mes, día año, semana</td><td><code>c r U</code></td><td>ISO 8601, RFC 2822, ts</td></tr></table>
+<p class="nota"><span class="mal">✗</span> <code>strftime</code> obsoleta (8.1) → <code>IntlDateFormatter</code>. DateTime se compara con <code>&lt; &gt; ==</code>. Intervalo: <code>P1Y2M10DT2H30M</code>.</p>
+</div></div>
+
+<div class="ig-panel ig-celeste"><h5>6 · Variables superglobales</h5><div>
+<table><tr><th>Variable</th><th>Contiene</th></tr>
+<tr><td><code>$_GET</code> · <code>$_POST</code></td><td>datos de la URL · del cuerpo de la petición</td></tr>
+<tr><td><code>$_FILES</code> · <code>$_COOKIE</code> · <code>$_SESSION</code></td><td>ficheros subidos · cookies · sesión</td></tr>
+<tr><td><code>$_REQUEST</code></td><td>GET + POST (+ COOKIE): mejor no usarla</td></tr>
+<tr><td><code>$_SERVER</code></td><td><code>PHP_SELF REQUEST_METHOD QUERY_STRING DOCUMENT_ROOT REMOTE_ADDR SERVER_NAME HTTP_USER_AGENT</code></td></tr>
+<tr><td><code>$_ENV</code> · <code>getenv('X')</code></td><td>variables de entorno</td></tr>
+<tr><td><code>$GLOBALS</code></td><td>variables globales (8.1: no se puede reasignar entera)</td></tr></table>
+</div></div>
+
+<div class="ig-panel ig-naranja"><h5>7 · Estructuras de control</h5><div>
+<code class="bloque"><span class="k">if</span> (...) { } <span class="k">elseif</span> (...) { } <span class="k">else</span> { }<br>
+<span class="k">switch</span> (<span class="v">$x</span>) { <span class="k">case</span> 1: <span class="k">case</span> 2: ...; <span class="k">break</span>; <span class="k">default</span>: ... }&nbsp;&nbsp;<span class="c">// compara con ==</span><br>
+<span class="v">$t</span> = <span class="k">match</span> (<span class="v">$x</span>) { 1, 2 =&gt; <span class="s">'a'</span>, 3 =&gt; <span class="s">'b'</span>, <span class="k">default</span> =&gt; <span class="s">'c'</span> };&nbsp;&nbsp;<span class="c">// ===, sin break (8.0)</span><br>
+<span class="k">match</span> (<span class="k">true</span>) { <span class="v">$n</span> &lt; 5 =&gt; <span class="s">'Suspenso'</span>, ... }&nbsp;&nbsp;<span class="c">// sin coincidencia: UnhandledMatchError</span><br>
+<span class="k">while</span> (c) { }&nbsp;&nbsp;<span class="k">do</span> { } <span class="k">while</span> (c);&nbsp;&nbsp;<span class="k">for</span> (<span class="v">$i</span> = 0; <span class="v">$i</span> &lt; <span class="v">$n</span>; <span class="v">$i</span>++) { }&nbsp;&nbsp;<span class="k">foreach</span> (<span class="v">$a</span> <span class="k">as</span> <span class="v">$k</span> =&gt; <span class="v">$v</span>) { }<br>
+<span class="k">break</span>;&nbsp;&nbsp;<span class="k">break</span> 2;&nbsp;&nbsp;<span class="k">continue</span>;&nbsp;&nbsp;<span class="k">continue</span> 2;&nbsp;&nbsp;<span class="k">goto</span> etiqueta; <span class="c">// no recomendable</span><br>
+<span class="k">foreach</span> (<span class="v">$a</span> <span class="k">as</span> <span class="v">$v</span>): ... <span class="k">endforeach</span>;&nbsp;&nbsp;<span class="k">if</span> (c): ... <span class="k">else</span>: ... <span class="k">endif</span>;&nbsp;&nbsp;<span class="c">// sintaxis alternativa</span></code>
+<p class="nota">do-while se ejecuta al menos una vez; while puede no ejecutarse ninguna. Pon siempre llaves.</p>
+</div></div>
+
+<div class="ig-panel ig-verde"><h5>8 · Funciones</h5><div>
+<code class="bloque"><span class="k">declare</span>(strict_types=1);&nbsp;&nbsp;<span class="c">// 1.ª sentencia: tipos estrictos en las llamadas de este fichero</span><br>
+<span class="k">function</span> precio(<span class="k">float</span> <span class="v">$p</span>, <span class="k">float</span> <span class="v">$iva</span> = 0.21): <span class="k">float</span> { <span class="k">return</span> <span class="v">$p</span> * (1 + <span class="v">$iva</span>); }<br>
+<span class="k">function</span> f(?<span class="k">string</span> <span class="v">$s</span>, <span class="k">int</span>|<span class="k">float</span> <span class="v">$n</span>, <span class="k">array</span> &amp;<span class="v">$ref</span>, <span class="k">int</span> ...<span class="v">$resto</span>): <span class="k">void</span> { }<br>
+precio(10, iva: 0.10);&nbsp;&nbsp;sumar(...<span class="v">$lista</span>);&nbsp;&nbsp;[<span class="v">$c</span>, <span class="v">$r</span>] = dividir(17, 5);<br>
+<span class="v">$doble</span> = <span class="k">function</span> (<span class="v">$n</span>) <span class="k">use</span> (<span class="v">$k</span>) { <span class="k">return</span> <span class="v">$n</span> * <span class="v">$k</span>; };&nbsp;&nbsp;<span class="v">$f</span> = <span class="k">fn</span>(<span class="v">$n</span>) =&gt; <span class="v">$n</span> * <span class="v">$k</span>;<br>
+array_map(<span class="s">'strtoupper'</span>, <span class="v">$a</span>)&nbsp;&nbsp;<span class="v">$m</span> = strtoupper(...);&nbsp;&nbsp;<span class="s">" x "</span> |&gt; trim(...) |&gt; strtoupper(...)&nbsp;&nbsp;<span class="c">// 8.1 · 8.5</span><br>
+<span class="k">global</span> <span class="v">$x</span>;&nbsp;&nbsp;<span class="v">$GLOBALS</span>[<span class="s">'x'</span>]&nbsp;&nbsp;<span class="k">static</span> <span class="v">$cont</span> = 0;</code>
+<p class="nota">Tipos: <code>int float string bool array callable iterable object mixed ?T A|B void never</code> · opcionales al final (8.0: Deprecated) · sin <code>return</code> devuelve <code>null</code> · recursiva: necesita un caso base · definida dentro de un <code>if</code>: llamarla después.</p>
+<code class="bloque"><span class="k">require_once</span> <span class="k">__DIR__</span> . <span class="s">'/funciones.inc.php'</span>;&nbsp;&nbsp;<span class="v">$cfg</span> = <span class="k">require</span> <span class="s">'config.php'</span>; <span class="c">// return [...]</span></code>
+<table><tr><th></th><th>Si no existe</th><th>Repetido</th></tr>
+<tr><td><code>include</code> / <code>include_once</code></td><td>Warning y sigue</td><td>se incluye otra vez / no</td></tr>
+<tr><td><code>require</code> / <code>require_once</code></td><td>Error fatal: se detiene</td><td>se incluye otra vez / no</td></tr></table>
+</div></div>
+
+</div>
+<div class="ig-titulo ig-lamina2"><b>Características del lenguaje PHP · referencia rápida (2)</b><span>arrays, formularios, subida de ficheros, ficheros, JSON y novedades de cada versión</span></div>
+<div class="ig-flujo">
+
+<div class="ig-panel ig-azul"><h5>9 · Arrays</h5><div>
+<code class="bloque"><span class="v">$l</span> = [<span class="s">'a'</span>, <span class="s">'b'</span>];&nbsp;&nbsp;<span class="v">$m</span> = [<span class="s">'PR'</span> =&gt; <span class="s">'Programación'</span>];&nbsp;&nbsp;<span class="v">$l</span>[] = <span class="s">'c'</span>;&nbsp;&nbsp;<span class="v">$c</span>[<span class="s">'DAW'</span>][<span class="s">'DWCS'</span>]<br>
+[<span class="v">$x</span>, <span class="v">$y</span>] = <span class="v">$l</span>;&nbsp;&nbsp;[<span class="s">'nombre'</span> =&gt; <span class="v">$n</span>] = <span class="v">$alumno</span>;&nbsp;&nbsp;<span class="k">foreach</span> (<span class="v">$a</span> <span class="k">as</span> &amp;<span class="v">$v</span>) {...} <span class="k">unset</span>(<span class="v">$v</span>);<br>
+reset end next prev current key&nbsp;&nbsp;<span class="k">while</span> (key(<span class="v">$a</span>) !== <span class="k">null</span>) { ...; next(<span class="v">$a</span>); }&nbsp;&nbsp;<span class="mal">✗ each() (8.0)</span></code>
+<table><tr><th>Para</th><th>Funciones</th></tr>
+<tr><td>contar, comprobar</td><td><code>count is_array array_is_list</code> (8.1) <code>array_key_exists isset</code></td></tr>
+<tr><td>buscar</td><td><code>in_array($v, $a, true)</code> · <code>array_search</code> (<code>!== false</code>) · <code>array_find array_any array_all</code> (8.4)</td></tr>
+<tr><td>claves y valores</td><td><code>array_keys array_values array_key_first array_key_last array_first array_last</code> (8.5) <code>array_flip</code></td></tr>
+<tr><td>extremos</td><td><code>array_push array_pop array_unshift array_shift</code> · <code>unset($a[k])</code></td></tr>
+<tr><td>combinar, extraer</td><td><code>array_merge</code> · <code>$a + $b</code> · <code>[...$a, ...$b]</code> · <code>array_slice array_splice array_column array_combine</code></td></tr>
+<tr><td>conjuntos</td><td><code>array_diff array_intersect array_unique array_reverse</code></td></tr>
+<tr><td>calcular, crear</td><td><code>array_sum array_product max min range array_fill_keys</code></td></tr>
+<tr><td>transformar</td><td><code>array_map(fn, $a)</code> · <code>array_filter($a, fn)</code> (conserva claves) · <code>array_reduce($a, fn, ini)</code></td></tr></table>
+<table><tr><th>Ordenar (modifican el array)</th><th>por</th><th>claves</th></tr>
+<tr><td><code>sort rsort</code></td><td>valor</td><td>se pierden</td></tr>
+<tr><td><code>asort arsort</code></td><td>valor</td><td>se conservan</td></tr>
+<tr><td><code>ksort krsort</code></td><td>clave</td><td>se conservan</td></tr>
+<tr><td><code>usort uasort uksort</code> + <code>fn($a, $b) =&gt; $a &lt;=&gt; $b</code></td><td>tu función</td><td>no / sí / sí</td></tr></table>
+</div></div>
+
+<div class="ig-panel ig-lila"><h5>10 · Formularios y validación</h5><div>
+<code class="bloque">&lt;form action=<span class="s">""</span> method=<span class="s">"post"</span>&gt;&nbsp;&nbsp;&lt;input name=<span class="s">"modulo[]"</span> type=<span class="s">"checkbox"</span>&gt;&nbsp;&nbsp;<span class="c">// [] → array</span><br>
+<span class="v">$n</span> = <span class="v">$_POST</span>[<span class="s">'nombre'</span>] ?? <span class="s">''</span>;&nbsp;&nbsp;<span class="k">if</span> (<span class="v">$_SERVER</span>[<span class="s">'REQUEST_METHOD'</span>] === <span class="s">'POST'</span>)&nbsp;&nbsp;<span class="k">isset</span>(<span class="v">$_POST</span>[<span class="s">'enviar'</span>])<br>
+<span class="v">$e</span> = filter_input(<span class="n">INPUT_POST</span>, <span class="s">'edad'</span>, <span class="n">FILTER_VALIDATE_INT</span>, [<span class="s">'options'</span> =&gt; [<span class="s">'min_range'</span> =&gt; 1]]);<br>
+<span class="c">// null: no llegó · false: no válido</span>&nbsp;&nbsp;filter_var(<span class="v">$m</span>, <span class="n">FILTER_VALIDATE_EMAIL</span>)<br>
+value=<span class="s">"&lt;?= htmlspecialchars($dato) ?&gt;"</span>&nbsp;&nbsp;selected&nbsp;&nbsp;checked&nbsp;&nbsp;<span class="c">// recordar lo escrito</span><br>
+header(<span class="s">'Location: '</span> . <span class="v">$url</span>); <span class="k">exit</span>;&nbsp;&nbsp;<span class="c">// POST → redirección → GET</span></code>
+<p class="nota"><b>GET</b>: datos en la URL (consultas) · <b>POST</b>: en el cuerpo (cambios, contraseñas, ficheros). Casilla sin marcar = no se envía.
+Filtros: <code>FILTER_VALIDATE_INT FLOAT EMAIL URL BOOL REGEXP</code>.<br>
+<span class="mal">✗</span> Nunca te fíes del usuario: HTML5 (<code>required min max maxlength pattern type</code>) se salta; valida todo en PHP, también <code>hidden</code> y <code>select</code>.</p>
+</div></div>
+
+<div class="ig-panel ig-rosa"><h5>11 · Subida de ficheros</h5><div>
+<code class="bloque">&lt;form method=<span class="s">"post"</span> enctype=<span class="s">"multipart/form-data"</span>&gt;<br>
+&lt;input type=<span class="s">"hidden"</span> name=<span class="s">"MAX_FILE_SIZE"</span> value=<span class="s">"50000"</span>&gt; &lt;input type=<span class="s">"file"</span> name=<span class="s">"doc"</span> accept=<span class="s">".pdf"</span>&gt;<br>
+<span class="v">$f</span> = <span class="v">$_FILES</span>[<span class="s">'doc'</span>];&nbsp;&nbsp;<span class="c">// name type size tmp_name error full_path</span><br>
+<span class="k">if</span> (<span class="v">$f</span>[<span class="s">'error'</span>] === <span class="n">UPLOAD_ERR_OK</span> &amp;&amp; <span class="v">$f</span>[<span class="s">'size'</span>] &lt;= <span class="n">MAX</span>)<br>
+(<span class="k">new</span> finfo(<span class="n">FILEINFO_MIME_TYPE</span>))-&gt;file(<span class="v">$f</span>[<span class="s">'tmp_name'</span>]) === <span class="s">'application/pdf'</span><br>
+move_uploaded_file(<span class="v">$f</span>[<span class="s">'tmp_name'</span>], <span class="v">$destino</span>)&nbsp;&nbsp;is_uploaded_file(...)</code>
+<p class="nota">Errores: <code>0 OK · 1 INI_SIZE · 2 FORM_SIZE · 3 PARTIAL · 4 NO_FILE · 6 NO_TMP_DIR · 7 CANT_WRITE · 8 EXTENSION</code>.
+php.ini: <code>file_uploads upload_max_filesize post_max_size max_file_uploads</code>. <span class="mal">✗</span> <code>type</code> y <code>name</code> los envía el navegador: no te fíes; genera un nombre seguro.</p>
+</div></div>
+
+<div class="ig-panel ig-amarillo"><h5>12 · Ficheros</h5><div>
+<code class="bloque"><span class="v">$fp</span> = fopen(<span class="k">__DIR__</span> . <span class="s">'/datos/x.txt'</span>, <span class="s">'r'</span>);&nbsp;&nbsp;<span class="c">// false si falla</span><br>
+<span class="k">while</span> ((<span class="v">$l</span> = fgets(<span class="v">$fp</span>)) !== <span class="k">false</span>) { ... }&nbsp;&nbsp;fgetc fread fwrite feof fclose<br>
+ftell fseek rewind ftruncate&nbsp;&nbsp;flock(<span class="v">$fp</span>, <span class="n">LOCK_EX</span>) ... flock(<span class="v">$fp</span>, <span class="n">LOCK_UN</span>)<br>
+file_get_contents(<span class="v">$r</span>)&nbsp;&nbsp;file(<span class="v">$r</span>, <span class="n">FILE_IGNORE_NEW_LINES</span> | <span class="n">FILE_SKIP_EMPTY_LINES</span>)&nbsp;&nbsp;readfile<br>
+file_put_contents(<span class="v">$r</span>, <span class="v">$txt</span>, <span class="n">FILE_APPEND</span> | <span class="n">LOCK_EX</span>)&nbsp;&nbsp;parse_ini_file(<span class="v">$r</span>, <span class="k">true</span>, <span class="n">INI_SCANNER_TYPED</span>)<br>
+fgetcsv(<span class="v">$fp</span>, separator: <span class="s">';'</span>, escape: <span class="s">''</span>)&nbsp;&nbsp;fputcsv(<span class="v">$fp</span>, <span class="v">$fila</span>, <span class="s">';'</span>, <span class="s">'"'</span>, <span class="s">''</span>)&nbsp;&nbsp;str_getcsv&nbsp;&nbsp;<span class="c">// $escape: 8.4</span></code>
+<table><tr><th>Modo</th><th>r</th><th>w</th><th>a</th><th>x</th><th>c</th></tr>
+<tr><td>Si existe</td><td>lee</td><td><b>lo vacía</b></td><td>añade al final</td><td>false</td><td>sin vaciar</td></tr>
+<tr><td>Si no existe</td><td>false</td><td>lo crea</td><td>lo crea</td><td>lo crea</td><td>lo crea</td></tr></table>
+<p class="nota"><code>+</code> = también el otro sentido (r+ w+ a+ x+ c+) · <code>b</code> = binario.
+Sistema: <code>file_exists is_file is_dir is_readable is_writable filesize filemtime basename dirname pathinfo realpath copy rename unlink touch mkdir(.., true) rmdir scandir glob clearstatcache</code>.
+<span class="mal">✗</span> nunca una ruta con datos del usuario (<code>../</code>).</p>
+</div></div>
+
+<div class="ig-panel ig-lima"><h5>13 · JSON</h5><div>
+<code class="bloque"><span class="v">$json</span> = json_encode(<span class="v">$datos</span>, <span class="n">JSON_PRETTY_PRINT</span> | <span class="n">JSON_UNESCAPED_UNICODE</span> | <span class="n">JSON_UNESCAPED_SLASHES</span> | <span class="n">JSON_THROW_ON_ERROR</span>);<br>
+<span class="v">$a</span> = json_decode(<span class="v">$json</span>, <span class="k">true</span>, 512, <span class="n">JSON_THROW_ON_ERROR</span>);&nbsp;&nbsp;<span class="c">// true → arrays; sin él → stdClass (-&gt;)</span><br>
+json_last_error()&nbsp;&nbsp;json_last_error_msg()&nbsp;&nbsp;json_validate(<span class="v">$json</span>)&nbsp;&nbsp;<span class="c">// 8.3</span>&nbsp;&nbsp;<span class="k">catch</span> (JsonException <span class="v">$e</span>)<br>
+header(<span class="s">'Content-Type: application/json; charset=utf-8'</span>);&nbsp;&nbsp;http_response_code(404);</code>
+<p class="nota">Lista (claves 0, 1, 2…) → <code>[ ]</code> · asociativo → <code>{ }</code> · <code>JSON_FORCE_OBJECT JSON_PRESERVE_ZERO_FRACTION JSON_INVALID_UTF8_SUBSTITUTE JSON_NUMERIC_CHECK</code>.
+En JSON: comillas dobles, sin comentarios ni coma final. Error al decodificar → <code>null</code> (¡también para <code>"null"</code>!).</p>
+</div></div>
+
+<div class="ig-panel ig-celeste"><h5>14 · Qué cambió en cada versión de PHP</h5><div>
+<table>
+<tr><td><b>7.0</b></td><td>tipos escalares y de retorno · <code>??</code> · <code>&lt;=&gt;</code> · <code>\u{...}</code> · constantes array con <code>define</code></td></tr>
+<tr><td><b>7.1</b></td><td><code>?tipo</code> · <code>void</code> · <code>[$a, $b] =</code> con claves · índice negativo en cadenas</td></tr>
+<tr><td><b>7.3</b></td><td>heredoc con cierre sangrado · <code>array_key_first/last</code> · <code>JSON_THROW_ON_ERROR</code></td></tr>
+<tr><td><b>7.4</b></td><td><code>fn</code> · <code>??=</code> · <code>mb_str_split</code> · propagación <code>...</code> en arrays</td></tr>
+<tr><td><b>8.0</b></td><td><code>match</code> · argumentos con nombre · tipos unión y <code>mixed</code> · <code>str_contains/starts_with/ends_with</code> · <code>get_debug_type</code> · <code>0 == "abc"</code> es false · <code>"abc" + 1</code> TypeError · <code>/ 0</code> DivisionByZeroError · <span class="mal">✗</span> <code>each()</code> · 3.er parámetro de <code>define</code> ignorado</td></tr>
+<tr><td><b>8.1</b></td><td><code>never</code> · <code>array_is_list</code> · <code>f(...)</code> · propagación con claves de texto · <code>htmlspecialchars</code> con <code>ENT_QUOTES</code> · <code>full_path</code> · <span class="mal">✗</span> <code>strftime</code> obsoleta</td></tr>
+<tr><td><b>8.2</b></td><td><code>strtoupper/strtolower</code> no dependen de <code>setlocale</code> · <code>strcmp</code> devuelve -1, 0 o 1</td></tr>
+<tr><td><b>8.3</b></td><td><code>json_validate</code> · <code>mb_str_pad</code></td></tr>
+<tr><td><b>8.4</b></td><td><code>array_find array_find_key array_any array_all</code> · <code>$escape</code> de las funciones CSV obligatorio</td></tr>
+<tr><td><b>8.5</b></td><td>operador tubería <code>|&gt;</code> · <code>array_first array_last</code></td></tr></table>
+</div></div>
+
+</div>
+<div class="ig-pie">MP0613 Desarrollo web en entorno servidor · IES de Rodeira · Comprobado con PHP 8.2 y PHP 8.5</div>
+</div>
+
+</body></html>

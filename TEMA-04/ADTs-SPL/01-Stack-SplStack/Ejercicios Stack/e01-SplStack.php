@@ -29,7 +29,7 @@ require_once __DIR__ . '/../../utilidades.php';
 //       operaciones tardan lo mismo con 10 elementos que con un millón: son O(1).
 // ---------------------------------------------------------------------------------------------
 titulo('push, top, pop');
-$acciones = new SplStack();
+$acciones =  newSplStack();
 $acciones->push('escribir "Hola"');
 $acciones->push('poner en negrita');
 $acciones->push('cambiar el color');

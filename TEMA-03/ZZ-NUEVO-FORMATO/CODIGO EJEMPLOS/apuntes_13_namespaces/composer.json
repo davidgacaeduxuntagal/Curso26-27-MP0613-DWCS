@@ -1,0 +1,10 @@
+{
+    "name": "bkprogramacion/tienda",
+    "description": "Ejemplo de autoload PSR-4 con Composer",
+    "autoload": {
+        "psr-4": {
+            "Tienda\\": "src/Tienda/",
+            "Almacen\\": "src/Almacen/"
+        }
+    }
+}

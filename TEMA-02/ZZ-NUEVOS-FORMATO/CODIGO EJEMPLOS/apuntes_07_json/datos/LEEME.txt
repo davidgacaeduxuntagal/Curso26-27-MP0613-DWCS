@@ -1,0 +1,1 @@
+Aquí guarda ej7_3_fichero_json.php el fichero tienda.json (se crea al ejecutarlo).

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formularios</title>
+</head>
+<body style="background: gainsboro">
+<fieldset style="width: 40%; margin: auto">
+    <legend style="font-weight: bold">Datos</legend>
+    <form name="form1" action="ej5_2_procesa.php" method="post">
+        <p>
+            <label for="n">Nombre:</label>
+            <input type="text" name="nombre" placeholder="Nombre" id="n" maxlength="40" required>
+        </p>
+        <p>
+            <label for="a">Apellidos:</label>
+            <input type="text" maxlength="60" name="apellidos" id="a" placeholder="Apellidos" required>
+        </p>
+        <p>
+            <label for="e">Correo electrónico:</label>
+            <input type="email" placeholder="correo@ejemplo.es" id="e" name="mail" required>
+        </p>
+        <p>
+            <label for="ed">Edad:</label>
+            <input type="number" placeholder="edad" min="1" max="120" id="ed" step="1" name="edad" required>
+        </p>
+        <fieldset style="width: 80%">
+            <legend style="font-weight: bold">Elige módulos (al menos 1)</legend>
+            <p>
+                <input type="checkbox" id="m1" name="modulo[]" value="DWCS">
+                <label for="m1">Desarrollo web en entorno servidor</label>
+            </p>
+            <p>
+                <input type="checkbox" id="m2" name="modulo[]" value="DWEC">
+                <label for="m2">Desarrollo web en entorno cliente</label>
+            </p>
+            <p>
+                <input type="checkbox" id="m3" name="modulo[]" value="DIW">
+                <label for="m3">Diseño de interfaces web</label>
+            </p>
+        </fieldset>
+        <div style="text-align: center; margin-top: 5px">
+            <input type="submit" value="Enviar" name="enviar">
+            <input type="reset" value="Limpiar">
+        </div>
+    </form>
+</fieldset>
+</body>
+</html>

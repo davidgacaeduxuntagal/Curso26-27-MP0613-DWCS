@@ -1,96 +1,703 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tipos de datos abstractos (ADT) con la SPL: introducción</title><style>
-@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
-:root { --verde: #c6efa0; --verde-borde: #7cb342; --azul: #dbe9fb; --azul-borde: #5b8fd6; --amarillo: #fff6c4;
-        --amarillo-borde: #d9b200; --naranja: #ffe2c4; --naranja-borde: #e08a2e; --gris: #f1f1f1; --morado: #ece2fb; --morado-borde: #8e6bd1; }
-body { font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #222; max-width: 820px; margin: 0 auto; padding: 0 12px; background: #fff; }
-.cabecera > span { flex: 1; } .cabecera > span:last-child { text-align: right; } .cabecera .centro { flex: 2; }
-.cabecera { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #999; padding: 6px 0; margin-bottom: 14px; font-size: 9pt; }
-.cabecera .centro { text-align: center; color: #5a4fcf; font-weight: bold; font-style: italic; }
-h1 { font-size: 17pt; color: #3c3c8c; border-bottom: 3px solid #b39ddb; padding-bottom: 4px; }
-h2 { font-size: 13.5pt; background: #c9b8f0; padding: 4px 8px; margin-top: 26px; page-break-after: avoid; }
-h3 { font-size: 11.5pt; color: #3c3c8c; margin-top: 18px; page-break-after: avoid; }
-ul { margin: 4px 0 8px; padding-left: 22px; }
-li { margin: 2px 0; }
-code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; color: #6a1b9a; background: #f6f2fb; padding: 0 2px; }
-pre { background: #f7f7f9; border: 1px solid #ddd; border-left: 4px solid #8e6bd1; padding: 8px 10px; overflow-x: auto; page-break-inside: avoid; white-space: pre-wrap; overflow-wrap: anywhere; }
-pre code { color: #222; background: none; padding: 0; font-size: 9pt; }
-table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 9.5pt; page-break-inside: avoid; }
-th { background: #e8e1f7; } th, td { border: 1px solid #aaa; padding: 4px 6px; text-align: left; vertical-align: top; }
-.caja { border: 1px solid #888; border-radius: 2px; padding: 4px 12px 6px; margin: 12px 0; page-break-inside: avoid; }
-.titulo-caja { font-weight: bold; margin: 4px 0 2px; }
-.caso { background: var(--verde); border-color: var(--verde-borde); }
-.debes { background: var(--azul); border-color: var(--azul-borde); }
-.saber { background: var(--amarillo); border-color: var(--amarillo-borde); }
-.recomendacion { background: var(--naranja); border-color: var(--naranja-borde); }
-.resuelto { background: var(--gris); }
-.resuelto { page-break-inside: auto; }
-.resuelto pre { background: #fff; page-break-inside: auto; }
-.autoeval { background: var(--morado); border-color: var(--morado-borde); }
-figure { margin: 12px 0; text-align: center; page-break-inside: avoid; }
-figure svg, figure img { max-width: 100%; height: auto; }
-figure img { border: 1px solid #ccc; }
-figcaption { font-size: 9pt; color: #555; font-style: italic; margin-top: 4px; }
-.pie { margin-top: 30px; border-top: 1px dashed #999; font-size: 8.5pt; color: #666; text-align: center; padding-top: 6px; }
-@media print { body { max-width: none; } a { color: inherit; text-decoration: none; } }
-</style></head><body>
-<div class="cabecera"><span>CFGS Desarrollo de Aplicaciones Web</span>
-<span class="centro">Módulo Profesional MP0613 — Desarrollo web en entorno servidor<br>ADTs CON LA SPL: INTRODUCCIÓN</span>
-<span>IES de Rodeira</span></div>
-<h1>Tipos de datos abstractos (ADT) con la SPL: introducción</h1>
-<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
-<p>En <strong>BK Programación</strong>, <strong>Carlos</strong> resuelve casi todo con arrays: el historial de deshacer, la cola de correos, las incidencias por gravedad, la sala del cine... Funciona, pero el código está lleno de <code>array_shift</code>, <code>usort</code> repetidos y comprobaciones a mano, y algunas páginas van lentas. <strong>Juan</strong> le dice que muchos de esos problemas tienen ya un nombre (pila, cola, cola de prioridad, montículo...) y que PHP trae implementaciones listas para usar en la <strong>SPL</strong> (<em>Standard PHP Library</em>). <strong>María</strong> añade: "Elegir bien la estructura de datos es la mitad del programa".</p>
-</div>
-<p>Estos apuntes son la introducción a la carpeta <strong>ADTs-SPL</strong>, que tiene una subcarpeta (con sus apuntes, ejemplos y problemas) para cada estructura:</p>
-<table><thead><tr><th>Carpeta</th><th>ADT</th><th>Clase de la SPL</th></tr></thead><tbody><tr><td><code>01-Stack-SplStack</code></td><td>Pila</td><td><code>SplStack</code></td></tr><tr><td><code>02-Queue-SplQueue</code></td><td>Cola</td><td><code>SplQueue</code></td></tr><tr><td><code>03-DoublyLinkedList-SplDoublyLinkedList</code></td><td>Lista doblemente enlazada</td><td><code>SplDoublyLinkedList</code></td></tr><tr><td><code>04-PriorityQueue-SplPriorityQueue</code></td><td>Cola de prioridad</td><td><code>SplPriorityQueue</code></td></tr><tr><td><code>05-MinHeap-SplMinHeap</code></td><td>Montículo mínimo</td><td><code>SplMinHeap</code></td></tr><tr><td><code>06-MaxHeap-SplMaxHeap</code></td><td>Montículo máximo</td><td><code>SplMaxHeap</code></td></tr><tr><td><code>07-CustomHeap-SplHeap</code></td><td>Montículo personalizado</td><td><code>SplHeap</code> (abstracta)</td></tr><tr><td><code>08-FixedArray-SplFixedArray</code></td><td>Array de tamaño fijo</td><td><code>SplFixedArray</code></td></tr><tr><td><code>09-ObjectStorage-SplObjectStorage</code></td><td>Conjunto / mapa de objetos</td><td><code>SplObjectStorage</code></td></tr></tbody></table>
-<h2>1.- Qué es un tipo de dato abstracto</h2>
-<p>Un <strong>tipo de dato abstracto</strong> (ADT, <em>Abstract Data Type</em>) es una forma de organizar datos definida por <strong>las operaciones que se pueden hacer con ella</strong> y por <strong>lo que hace cada operación</strong>, sin decir <strong>cómo</strong> se implementa por dentro. Por ejemplo, una <strong>pila</strong> se define así: "se puede meter un elemento (<em>push</em>), sacar el último que se metió (<em>pop</em>), ver cuál es (<em>top</em>) y saber si está vacía". Que por dentro use un array, una lista enlazada u otra cosa es un detalle de la <strong>implementación</strong>.</p>
-<p>Es la misma idea que las <strong>interfaces</strong> de la programación orientada a objetos: el ADT es el contrato y la clase (<code>SplStack</code>) es una implementación concreta. Pensar en ADT ayuda a:</p>
-<ul><li><strong>comunicar la intención</strong>: <code>$deshacer-&gt;push(...)</code> dice mucho más que <code>$historial[] = ...</code>,
-</li><li><strong>evitar errores</strong>: una pila no deja sacar un elemento del medio por descuido,
-</li><li><strong>elegir la implementación eficiente</strong> para cada operación.
-</li></ul>
-<h3>1.1.- El coste de las operaciones: la notación O</h3>
-<p>Para comparar estructuras se usa la notación <strong>O</strong> ("O grande"), que indica <strong>cómo crece el tiempo</strong> de una operación cuando crece el número de elementos <em>n</em>:</p>
-<table><thead><tr><th>Notación</th><th>Nombre</th><th>Con 1000 elementos...</th><th>Ejemplo</th></tr></thead><tbody><tr><td>O(1)</td><td>Constante</td><td>1 paso, haya los que haya</td><td><code>push</code>, <code>pop</code>, <code>count</code>, leer <code>$fijo[$i]</code></td></tr><tr><td>O(log n)</td><td>Logarítmico</td><td>unos 10 pasos</td><td>Insertar o extraer en un montículo</td></tr><tr><td>O(n)</td><td>Lineal</td><td>unos 1000 pasos</td><td>Buscar en una lista, <code>array_shift</code>, <code>in_array</code></td></tr><tr><td>O(n log n)</td><td>Casi lineal</td><td>unos 10 000 pasos</td><td>Ordenar con <code>sort()</code></td></tr></tbody></table>
-<p>La diferencia se nota mucho con datos grandes. En el ejemplo de la cola (<code>02-Queue-SplQueue</code>), vaciar 20 000 elementos con <code>array_shift</code> (O(n) cada vez) tardó unos 150 ms y con <code>SplQueue::dequeue()</code> (O(1)) menos de 1 ms.</p>
-<h2>2.- Las estructuras de datos de la SPL</h2>
-<p>La <strong>SPL</strong> es un conjunto de clases e interfaces que viene con PHP (no hay que instalar nada). Además de los iteradores (tema 3), incluye estas estructuras de datos:</p>
-<figure><svg viewBox="0 0 660 160" width="660" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif" font-size="12"> <defs><marker id="fh" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#fff" stroke="#444"/></marker></defs> <g fill="#dbe9fb" stroke="#5b8fd6" stroke-width="1.5"> <rect x="20" y="20" width="170" height="32" rx="5"/><rect x="20" y="110" width="80" height="32" rx="5"/><rect x="110" y="110" width="80" height="32" rx="5"/> <rect x="240" y="20" width="150" height="32" rx="5" stroke-dasharray="5,3"/><rect x="230" y="110" width="80" height="32" rx="5"/><rect x="320" y="110" width="80" height="32" rx="5"/> <rect x="440" y="20" width="200" height="32" rx="5"/><rect x="440" y="70" width="200" height="32" rx="5"/><rect x="440" y="120" width="200" height="32" rx="5"/> </g> <g text-anchor="middle"><text x="105" y="41">SplDoublyLinkedList</text><text x="60" y="131">SplStack</text><text x="150" y="131">SplQueue</text> <text x="315" y="41" font-style="italic">SplHeap (abstracta)</text><text x="270" y="131">SplMinHeap</text><text x="360" y="131">SplMaxHeap</text> <text x="540" y="41">SplPriorityQueue</text><text x="540" y="91">SplFixedArray</text><text x="540" y="141">SplObjectStorage</text></g> <g stroke="#444" stroke-width="1.3" fill="none"><line x1="60" y1="108" x2="90" y2="55" marker-end="url(#fh)"/><line x1="150" y1="108" x2="120" y2="55" marker-end="url(#fh)"/> <line x1="270" y1="108" x2="300" y2="55" marker-end="url(#fh)"/><line x1="360" y1="108" x2="330" y2="55" marker-end="url(#fh)"/></g> </svg><figcaption>Figura 1. Las clases de estructuras de datos de la SPL y sus relaciones de herencia</figcaption></figure>
-<table><thead><tr><th>Clase</th><th>Hereda de</th><th>Interfaces</th></tr></thead><tbody><tr><td><code>SplDoublyLinkedList</code>, <code>SplStack</code>, <code>SplQueue</code></td><td>(<code>SplStack</code> y <code>SplQueue</code> heredan de <code>SplDoublyLinkedList</code>)</td><td><code>Iterator</code>, <code>Countable</code>, <code>ArrayAccess</code>, <code>Serializable</code></td></tr><tr><td><code>SplHeap</code>, <code>SplMinHeap</code>, <code>SplMaxHeap</code></td><td>(<code>SplMinHeap</code> y <code>SplMaxHeap</code> heredan de <code>SplHeap</code>)</td><td><code>Iterator</code>, <code>Countable</code></td></tr><tr><td><code>SplPriorityQueue</code></td><td>—</td><td><code>Iterator</code>, <code>Countable</code></td></tr><tr><td><code>SplFixedArray</code></td><td>—</td><td><code>IteratorAggregate</code>, <code>ArrayAccess</code>, <code>Countable</code>, <code>JsonSerializable</code></td></tr><tr><td><code>SplObjectStorage</code></td><td>—</td><td><code>Iterator</code>, <code>Countable</code>, <code>ArrayAccess</code>, <code>Serializable</code></td></tr></tbody></table>
-<p>Todas implementan <code>Countable</code> (se pueden contar con <code>count()</code>) y se pueden recorrer con <code>foreach</code>; las que implementan <code>ArrayAccess</code> admiten la sintaxis <code>$estructura[...]</code>.</p>
-<h2>3.- Comparación de las estructuras</h2>
-<table><thead><tr><th>Estructura</th><th>Se añade</th><th>Se saca / consulta</th><th>Orden de salida</th><th>Coste</th></tr></thead><tbody><tr><td><code>SplStack</code></td><td>por la cima</td><td>la cima</td><td>LIFO: el último en entrar</td><td>O(1)</td></tr><tr><td><code>SplQueue</code></td><td>por el final</td><td>el frente</td><td>FIFO: el primero en entrar</td><td>O(1)</td></tr><tr><td><code>SplDoublyLinkedList</code></td><td>por los dos extremos o en una posición</td><td>los dos extremos o una posición</td><td>El que elijas</td><td>O(1) en los extremos, O(n) por posición</td></tr><tr><td><code>SplPriorityQueue</code></td><td>con una prioridad</td><td>el de mayor prioridad</td><td>Por prioridad (¡no estable con iguales!)</td><td>O(log n)</td></tr><tr><td><code>SplMinHeap</code> / <code>SplMaxHeap</code></td><td>un valor</td><td>el menor / el mayor</td><td>Por el valor</td><td>O(log n); ver el primero, O(1)</td></tr><tr><td><code>SplHeap</code></td><td>un valor</td><td>según <code>compare()</code></td><td>Tu criterio</td><td>O(log n)</td></tr><tr><td><code>SplFixedArray</code></td><td>en una posición 0..N-1</td><td>cualquier posición</td><td>Por posición</td><td>O(1)</td></tr><tr><td><code>SplObjectStorage</code></td><td>un objeto (y su dato)</td><td>¿está?, su dato</td><td>Orden de inserción</td><td>O(1)</td></tr></tbody></table>
-<h2>4.- ¿Qué estructura elijo?</h2>
-<table><thead><tr><th>Necesito...</th><th>Usa</th></tr></thead><tbody><tr><td>Deshacer, volver atrás, comprobar paréntesis, recorrer en profundidad</td><td><code>SplStack</code></td></tr><tr><td>Atender en orden de llegada, trabajos pendientes, búsqueda en anchura</td><td><code>SplQueue</code></td></tr><tr><td>Trabajar por los dos extremos, avanzar y retroceder, insertar en medio</td><td><code>SplDoublyLinkedList</code></td></tr><tr><td>Atender primero lo más importante, con una prioridad aparte del dato</td><td><code>SplPriorityQueue</code></td></tr><tr><td>El menor (o el mayor) en cada momento, los K mayores (o menores), fusionar listas ordenadas</td><td><code>SplMinHeap</code> / <code>SplMaxHeap</code></td></tr><tr><td>Lo anterior, con objetos o un criterio de varios niveles</td><td>Una subclase de <code>SplHeap</code></td></tr><tr><td>N casillas fijas con índices 0..N-1, ahorrar memoria</td><td><code>SplFixedArray</code></td></tr><tr><td>Un conjunto de objetos sin repetidos o asociar datos a objetos</td><td><code>SplObjectStorage</code> (o <code>WeakMap</code> para cachés)</td></tr><tr><td>Cualquier otra cosa, datos con claves de texto</td><td>Un array de PHP (o una clase propia)</td></tr></tbody></table>
-<div class="caja recomendacion"><div class="titulo-caja">Recomendación</div>
-<p>No uses una estructura de la SPL "porque sí": un array de PHP es más que suficiente para la mayoría de los casos sencillos. Usa la estructura adecuada cuando el problema <strong>es</strong> una pila, una cola, un montículo... (el código se entiende mejor) o cuando hay <strong>muchos datos</strong> y el coste de las operaciones importa.</p>
-</div>
-<h2>5.- Las trampas más habituales</h2>
-<p>Al preparar los ejemplos de esta carpeta aparecieron varias sorpresas. Tenlas en cuenta:</p>
-<table><thead><tr><th>Trampa</th><th>Qué pasa</th><th>Solución</th></tr></thead><tbody><tr><td><code>foreach</code> sobre un montículo o una cola de prioridad</td><td><strong>La vacía</strong>: cada vuelta extrae un elemento</td><td>Recorre una copia: <code>foreach (clone $heap as $x)</code></td></tr><tr><td>Prioridades iguales en <code>SplPriorityQueue</code></td><td>El orden de llegada <strong>no</strong> se respeta</td><td>Prioridad <code>[prioridad, -orden]</code></td></tr><tr><td><code>$pila[0]</code> en una <code>SplStack</code></td><td>Es la <strong>cima</strong>, no el fondo (y las claves de <code>foreach</code> van al revés)</td><td>Usa <code>top()</code> y <code>pop()</code></td></tr><tr><td><code>toArray()</code> en <code>SplStack</code>, <code>SplQueue</code>, <code>SplDoublyLinkedList</code></td><td>No existe</td><td><code>iterator_to_array($lista, false)</code></td></tr><tr><td><code>$fijo[$i]++</code> o <code>+=</code> en <code>SplFixedArray</code></td><td>No tiene efecto (aviso "Indirect modification")</td><td><code>$fijo[$i] = $fijo[$i] + 1</code></td></tr><tr><td><code>detach()</code> dentro del <code>foreach</code> de un <code>SplObjectStorage</code></td><td>Se salta el siguiente elemento</td><td>Recorre una copia o usa <code>removeAll()</code></td></tr><tr><td><code>compare()</code> que lanza una excepción en un <code>SplHeap</code></td><td>El montículo queda <strong>corrupto</strong></td><td>Valida los datos en <code>insert()</code></td></tr><tr><td>Sacar de una estructura vacía</td><td><code>RuntimeException</code> (no <code>null</code> como <code>array_pop</code>)</td><td>Comprueba <code>isEmpty()</code></td></tr><tr><td><code>$texto[-1]</code> al recorrer cuadrículas de strings</td><td>Es el último carácter: el recorrido "da la vuelta"</td><td>Comprueba que los índices son <code>&gt;= 0</code></td></tr><tr><td><code>bottom()</code> / <code>top()</code> en una <code>SplQueue</code></td><td><code>bottom()</code> es el frente, <code>top()</code> el final</td><td>Usa <code>dequeue()</code> y piensa en "lista"</td></tr></tbody></table>
-<h2>6.- Cómo trabajar los ejercicios</h2>
-<p>Cada carpeta tiene la misma estructura:</p>
-<ul><li><strong>Apuntes</strong>: HTML y PDF con la explicación, una figura, ejemplos, un ejercicio resuelto y la autoevaluación.
-</li><li><strong>Ejercicios</strong>: <code>e01-...php</code> (la API, paso a paso) y <code>e02-...php</code> (aplicaciones reales). Antes de cada concepto hay un comentario con el <strong>ENLACE</strong> a la documentación oficial, el <strong>ENUNCIADO EJEMPLO</strong> y notas.
-</li><li><strong>Ejercicios/problemas</strong>: <code>eNN-..._problema.php</code> (hasta 5 problemas) y <code>eNN-..._problema_solucion.php</code>, idéntico pero resuelto.
-</li></ul>
-<p>Todos los ejemplos usan el fichero común <code>ADTs-SPL/utilidades.php</code>. Su función <code>ver()</code> muestra cada estructura con su contenido <strong>en el orden en que saldría</strong> (sin modificarla: trabaja sobre una copia):</p>
-<pre><code>SplStack(3) cima -&gt; ['cambiar el color', 'poner en negrita', 'escribir "Hola"'] &lt;- fondo
+<html lang="es">
+
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Tipos de datos abstractos (ADT) con la SPL: introducción</title>
+        <style>
+                @page {
+                        size: A4;
+                        margin: 18mm 16mm 18mm 16mm;
+                }
+
+                :root {
+                        --verde: #c6efa0;
+                        --verde-borde: #7cb342;
+                        --azul: #dbe9fb;
+                        --azul-borde: #5b8fd6;
+                        --amarillo: #fff6c4;
+                        --amarillo-borde: #d9b200;
+                        --naranja: #ffe2c4;
+                        --naranja-borde: #e08a2e;
+                        --gris: #f1f1f1;
+                        --morado: #ece2fb;
+                        --morado-borde: #8e6bd1;
+                }
+
+                body {
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-size: 10.5pt;
+                        line-height: 1.45;
+                        color: #222;
+                        max-width: 820px;
+                        margin: 0 auto;
+                        padding: 0 12px;
+                        background: #fff;
+                }
+
+                .cabecera>span {
+                        flex: 1;
+                }
+
+                .cabecera>span:last-child {
+                        text-align: right;
+                }
+
+                .cabecera .centro {
+                        flex: 2;
+                }
+
+                .cabecera {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        border-bottom: 1px dashed #999;
+                        padding: 6px 0;
+                        margin-bottom: 14px;
+                        font-size: 9pt;
+                }
+
+                .cabecera .centro {
+                        text-align: center;
+                        color: #5a4fcf;
+                        font-weight: bold;
+                        font-style: italic;
+                }
+
+                h1 {
+                        font-size: 17pt;
+                        color: #3c3c8c;
+                        border-bottom: 3px solid #b39ddb;
+                        padding-bottom: 4px;
+                }
+
+                h2 {
+                        font-size: 13.5pt;
+                        background: #c9b8f0;
+                        padding: 4px 8px;
+                        margin-top: 26px;
+                        page-break-after: avoid;
+                }
+
+                h3 {
+                        font-size: 11.5pt;
+                        color: #3c3c8c;
+                        margin-top: 18px;
+                        page-break-after: avoid;
+                }
+
+                ul {
+                        margin: 4px 0 8px;
+                        padding-left: 22px;
+                }
+
+                li {
+                        margin: 2px 0;
+                }
+
+                code {
+                        font-family: Consolas, "Courier New", monospace;
+                        font-size: 9.5pt;
+                        color: #6a1b9a;
+                        background: #f6f2fb;
+                        padding: 0 2px;
+                }
+
+                pre {
+                        background: #f7f7f9;
+                        border: 1px solid #ddd;
+                        border-left: 4px solid #8e6bd1;
+                        padding: 8px 10px;
+                        overflow-x: auto;
+                        page-break-inside: avoid;
+                        white-space: pre-wrap;
+                        overflow-wrap: anywhere;
+                }
+
+                pre code {
+                        color: #222;
+                        background: none;
+                        padding: 0;
+                        font-size: 9pt;
+                }
+
+                table {
+                        border-collapse: collapse;
+                        width: 100%;
+                        margin: 8px 0 12px;
+                        font-size: 9.5pt;
+                        page-break-inside: avoid;
+                }
+
+                th {
+                        background: #e8e1f7;
+                }
+
+                th,
+                td {
+                        border: 1px solid #aaa;
+                        padding: 4px 6px;
+                        text-align: left;
+                        vertical-align: top;
+                }
+
+                .caja {
+                        border: 1px solid #888;
+                        border-radius: 2px;
+                        padding: 4px 12px 6px;
+                        margin: 12px 0;
+                        page-break-inside: avoid;
+                }
+
+                .titulo-caja {
+                        font-weight: bold;
+                        margin: 4px 0 2px;
+                }
+
+                .caso {
+                        background: var(--verde);
+                        border-color: var(--verde-borde);
+                }
+
+                .debes {
+                        background: var(--azul);
+                        border-color: var(--azul-borde);
+                }
+
+                .saber {
+                        background: var(--amarillo);
+                        border-color: var(--amarillo-borde);
+                }
+
+                .recomendacion {
+                        background: var(--naranja);
+                        border-color: var(--naranja-borde);
+                }
+
+                .resuelto {
+                        background: var(--gris);
+                }
+
+                .resuelto {
+                        page-break-inside: auto;
+                }
+
+                .resuelto pre {
+                        background: #fff;
+                        page-break-inside: auto;
+                }
+
+                .autoeval {
+                        background: var(--morado);
+                        border-color: var(--morado-borde);
+                }
+
+                figure {
+                        margin: 12px 0;
+                        text-align: center;
+                        page-break-inside: avoid;
+                }
+
+                figure svg,
+                figure img {
+                        max-width: 100%;
+                        height: auto;
+                }
+
+                figure img {
+                        border: 1px solid #ccc;
+                }
+
+                figcaption {
+                        font-size: 9pt;
+                        color: #555;
+                        font-style: italic;
+                        margin-top: 4px;
+                }
+
+                .pie {
+                        margin-top: 30px;
+                        border-top: 1px dashed #999;
+                        font-size: 8.5pt;
+                        color: #666;
+                        text-align: center;
+                        padding-top: 6px;
+                }
+
+                @media print {
+                        body {
+                                max-width: none;
+                        }
+
+                        a {
+                                color: inherit;
+                                text-decoration: none;
+                        }
+                }
+        </style>
+</head>
+
+<body>
+        <div class="cabecera"><span>CFGS Desarrollo de Aplicaciones Web</span>
+                <span class="centro">Módulo Profesional MP0613 — Desarrollo web en entorno servidor<br>ADTs CON LA SPL:
+                        INTRODUCCIÓN</span>
+                <span>IES de Rodeira</span>
+        </div>
+        <h1>Tipos de datos abstractos (ADT) con la SPL: introducción</h1>
+        <div class="caja caso">
+                <div class="titulo-caja">Caso práctico</div>
+                <p>En <strong>BK Programación</strong>, <strong>Carlos</strong> resuelve casi todo con arrays: el
+                        historial de deshacer, la cola de correos, las incidencias por gravedad, la sala del cine...
+                        Funciona, pero el código está lleno de <code>array_shift</code>, <code>usort</code> repetidos y
+                        comprobaciones a mano, y algunas páginas van lentas. <strong>Juan</strong> le dice que muchos de
+                        esos problemas tienen ya un nombre (pila, cola, cola de prioridad, montículo...) y que PHP trae
+                        implementaciones listas para usar en la <strong>SPL</strong> (<em>Standard PHP Library</em>).
+                        <strong>María</strong> añade: "Elegir bien la estructura de datos es la mitad del programa".</p>
+        </div>
+        <p>Estos apuntes son la introducción a la carpeta <strong>ADTs-SPL</strong>, que tiene una subcarpeta (con sus
+                apuntes, ejemplos y problemas) para cada estructura:</p>
+        <table>
+                <thead>
+                        <tr>
+                                <th>Carpeta</th>
+                                <th>ADT</th>
+                                <th>Clase de la SPL</th>
+                        </tr>
+                </thead>
+                <tbody>
+                        <tr>
+                                <td><code>01-Stack-SplStack</code></td>
+                                <td>Pila</td>
+                                <td><code>SplStack</code></td>
+                        </tr>
+                        <tr>
+                                <td><code>02-Queue-SplQueue</code></td>
+                                <td>Cola</td>
+                                <td><code>SplQueue</code></td>
+                        </tr>
+                        <tr>
+                                <td><code>03-DoublyLinkedList-SplDoublyLinkedList</code></td>
+                                <td>Lista doblemente enlazada</td>
+                                <td><code>SplDoublyLinkedList</code></td>
+                        </tr>
+                        <tr>
+                                <td><code>04-PriorityQueue-SplPriorityQueue</code></td>
+                                <td>Cola de prioridad</td>
+                                <td><code>SplPriorityQueue</code></td>
+                        </tr>
+                        <tr>
+                                <td><code>05-MinHeap-SplMinHeap</code></td>
+                                <td>Montículo mínimo</td>
+                                <td><code>SplMinHeap</code></td>
+                        </tr>
+                        <tr>
+                                <td><code>06-MaxHeap-SplMaxHeap</code></td>
+                                <td>Montículo máximo</td>
+                                <td><code>SplMaxHeap</code></td>
+                        </tr>
+                        <tr>
+                                <td><code>07-CustomHeap-SplHeap</code></td>
+                                <td>Montículo personalizado</td>
+                                <td><code>SplHeap</code> (abstracta)</td>
+                        </tr>
+                        <tr>
+                                <td><code>08-FixedArray-SplFixedArray</code></td>
+                                <td>Array de tamaño fijo</td>
+                                <td><code>SplFixedArray</code></td>
+                        </tr>
+                        <tr>
+                                <td><code>09-ObjectStorage-SplObjectStorage</code></td>
+                                <td>Conjunto / mapa de objetos</td>
+                                <td><code>SplObjectStorage</code></td>
+                        </tr>
+                </tbody>
+        </table>
+        <h2>1.- Qué es un tipo de dato abstracto</h2>
+        <p>Un <strong>tipo de dato abstracto</strong> (ADT, <em>Abstract Data Type</em>) es una forma de organizar datos
+                definida por <strong>las operaciones que se pueden hacer con ella</strong> y por <strong>lo que hace
+                        cada operación</strong>, sin decir <strong>cómo</strong> se implementa por dentro. Por ejemplo,
+                una <strong>pila</strong> se define así: "se puede meter un elemento (<em>push</em>), sacar el último
+                que se metió (<em>pop</em>), ver cuál es (<em>top</em>) y saber si está vacía". Que por dentro use un
+                array, una lista enlazada u otra cosa es un detalle de la <strong>implementación</strong>.</p>
+        <p>Es la misma idea que las <strong>interfaces</strong> de la programación orientada a objetos: el ADT es el
+                contrato y la clase (<code>SplStack</code>) es una implementación concreta. Pensar en ADT ayuda a:</p>
+        <ul>
+                <li><strong>comunicar la intención</strong>: <code>$deshacer-&gt;push(...)</code> dice mucho más que
+                        <code>$historial[] = ...</code>,
+                </li>
+                <li><strong>evitar errores</strong>: una pila no deja sacar un elemento del medio por descuido,
+                </li>
+                <li><strong>elegir la implementación eficiente</strong> para cada operación.
+                </li>
+        </ul>
+        <h3>1.1.- El coste de las operaciones: la notación O</h3>
+        <p>Para comparar estructuras se usa la notación <strong>O</strong> ("O grande"), que indica <strong>cómo crece
+                        el tiempo</strong> de una operación cuando crece el número de elementos <em>n</em>:</p>
+        <table>
+                <thead>
+                        <tr>
+                                <th>Notación</th>
+                                <th>Nombre</th>
+                                <th>Con 1000 elementos...</th>
+                                <th>Ejemplo</th>
+                        </tr>
+                </thead>
+                <tbody>
+                        <tr>
+                                <td>O(1)</td>
+                                <td>Constante</td>
+                                <td>1 paso, haya los que haya</td>
+                                <td><code>push</code>, <code>pop</code>, <code>count</code>, leer <code>$fijo[$i]</code>
+                                </td>
+                        </tr>
+                        <tr>
+                                <td>O(log n)</td>
+                                <td>Logarítmico</td>
+                                <td>unos 10 pasos</td>
+                                <td>Insertar o extraer en un montículo</td>
+                        </tr>
+                        <tr>
+                                <td>O(n)</td>
+                                <td>Lineal</td>
+                                <td>unos 1000 pasos</td>
+                                <td>Buscar en una lista, <code>array_shift</code>, <code>in_array</code></td>
+                        </tr>
+                        <tr>
+                                <td>O(n log n)</td>
+                                <td>Casi lineal</td>
+                                <td>unos 10 000 pasos</td>
+                                <td>Ordenar con <code>sort()</code></td>
+                        </tr>
+                </tbody>
+        </table>
+        <p>La diferencia se nota mucho con datos grandes. En el ejemplo de la cola (<code>02-Queue-SplQueue</code>),
+                vaciar 20 000 elementos con <code>array_shift</code> (O(n) cada vez) tardó unos 150 ms y con
+                <code>SplQueue::dequeue()</code> (O(1)) menos de 1 ms.</p>
+        <h2>2.- Las estructuras de datos de la SPL</h2>
+        <p>La <strong>SPL</strong> es un conjunto de clases e interfaces que viene con PHP (no hay que instalar nada).
+                Además de los iteradores (tema 3), incluye estas estructuras de datos:</p>
+        <figure><svg viewBox="0 0 660 160" width="660" xmlns="http://www.w3.org/2000/svg"
+                        font-family="Arial, Helvetica, sans-serif" font-size="12">
+                        <defs>
+                                <marker id="fh" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
+                                        <path d="M0,0 L12,5 L0,10 z" fill="#fff" stroke="#444" />
+                                </marker>
+                        </defs>
+                        <g fill="#dbe9fb" stroke="#5b8fd6" stroke-width="1.5">
+                                <rect x="20" y="20" width="170" height="32" rx="5" />
+                                <rect x="20" y="110" width="80" height="32" rx="5" />
+                                <rect x="110" y="110" width="80" height="32" rx="5" />
+                                <rect x="240" y="20" width="150" height="32" rx="5" stroke-dasharray="5,3" />
+                                <rect x="230" y="110" width="80" height="32" rx="5" />
+                                <rect x="320" y="110" width="80" height="32" rx="5" />
+                                <rect x="440" y="20" width="200" height="32" rx="5" />
+                                <rect x="440" y="70" width="200" height="32" rx="5" />
+                                <rect x="440" y="120" width="200" height="32" rx="5" />
+                        </g>
+                        <g text-anchor="middle"><text x="105" y="41">SplDoublyLinkedList</text><text x="60"
+                                        y="131">SplStack</text><text x="150" y="131">SplQueue</text> <text x="315"
+                                        y="41" font-style="italic">SplHeap (abstracta)</text><text x="270"
+                                        y="131">SplMinHeap</text><text x="360" y="131">SplMaxHeap</text> <text x="540"
+                                        y="41">SplPriorityQueue</text><text x="540" y="91">SplFixedArray</text><text
+                                        x="540" y="141">SplObjectStorage</text></g>
+                        <g stroke="#444" stroke-width="1.3" fill="none">
+                                <line x1="60" y1="108" x2="90" y2="55" marker-end="url(#fh)" />
+                                <line x1="150" y1="108" x2="120" y2="55" marker-end="url(#fh)" />
+                                <line x1="270" y1="108" x2="300" y2="55" marker-end="url(#fh)" />
+                                <line x1="360" y1="108" x2="330" y2="55" marker-end="url(#fh)" />
+                        </g>
+                </svg>
+                <figcaption>Figura 1. Las clases de estructuras de datos de la SPL y sus relaciones de herencia
+                </figcaption>
+        </figure>
+        <table>
+                <thead>
+                        <tr>
+                                <th>Clase</th>
+                                <th>Hereda de</th>
+                                <th>Interfaces</th>
+                        </tr>
+                </thead>
+                <tbody>
+                        <tr>
+                                <td><code>SplDoublyLinkedList</code>, <code>SplStack</code>, <code>SplQueue</code></td>
+                                <td>(<code>SplStack</code> y <code>SplQueue</code> heredan de
+                                        <code>SplDoublyLinkedList</code>)</td>
+                                <td><code>Iterator</code>, <code>Countable</code>, <code>ArrayAccess</code>,
+                                        <code>Serializable</code></td>
+                        </tr>
+                        <tr>
+                                <td><code>SplHeap</code>, <code>SplMinHeap</code>, <code>SplMaxHeap</code></td>
+                                <td>(<code>SplMinHeap</code> y <code>SplMaxHeap</code> heredan de <code>SplHeap</code>)
+                                </td>
+                                <td><code>Iterator</code>, <code>Countable</code></td>
+                        </tr>
+                        <tr>
+                                <td><code>SplPriorityQueue</code></td>
+                                <td>—</td>
+                                <td><code>Iterator</code>, <code>Countable</code></td>
+                        </tr>
+                        <tr>
+                                <td><code>SplFixedArray</code></td>
+                                <td>—</td>
+                                <td><code>IteratorAggregate</code>, <code>ArrayAccess</code>, <code>Countable</code>,
+                                        <code>JsonSerializable</code></td>
+                        </tr>
+                        <tr>
+                                <td><code>SplObjectStorage</code></td>
+                                <td>—</td>
+                                <td><code>Iterator</code>, <code>Countable</code>, <code>ArrayAccess</code>,
+                                        <code>Serializable</code></td>
+                        </tr>
+                </tbody>
+        </table>
+        <p>Todas implementan <code>Countable</code> (se pueden contar con <code>count()</code>) y se pueden recorrer con
+                <code>foreach</code>; las que implementan <code>ArrayAccess</code> admiten la sintaxis
+                <code>$estructura[...]</code>.</p>
+        <h2>3.- Comparación de las estructuras</h2>
+        <table>
+                <thead>
+                        <tr>
+                                <th>Estructura</th>
+                                <th>Se añade</th>
+                                <th>Se saca / consulta</th>
+                                <th>Orden de salida</th>
+                                <th>Coste</th>
+                        </tr>
+                </thead>
+                <tbody>
+                        <tr>
+                                <td><code>SplStack</code></td>
+                                <td>por la cima</td>
+                                <td>la cima</td>
+                                <td>LIFO: el último en entrar</td>
+                                <td>O(1)</td>
+                        </tr>
+                        <tr>
+                                <td><code>SplQueue</code></td>
+                                <td>por el final</td>
+                                <td>el frente</td>
+                                <td>FIFO: el primero en entrar</td>
+                                <td>O(1)</td>
+                        </tr>
+                        <tr>
+                                <td><code>SplDoublyLinkedList</code></td>
+                                <td>por los dos extremos o en una posición</td>
+                                <td>los dos extremos o una posición</td>
+                                <td>El que elijas</td>
+                                <td>O(1) en los extremos, O(n) por posición</td>
+                        </tr>
+                        <tr>
+                                <td><code>SplPriorityQueue</code></td>
+                                <td>con una prioridad</td>
+                                <td>el de mayor prioridad</td>
+                                <td>Por prioridad (¡no estable con iguales!)</td>
+                                <td>O(log n)</td>
+                        </tr>
+                        <tr>
+                                <td><code>SplMinHeap</code> / <code>SplMaxHeap</code></td>
+                                <td>un valor</td>
+                                <td>el menor / el mayor</td>
+                                <td>Por el valor</td>
+                                <td>O(log n); ver el primero, O(1)</td>
+                        </tr>
+                        <tr>
+                                <td><code>SplHeap</code></td>
+                                <td>un valor</td>
+                                <td>según <code>compare()</code></td>
+                                <td>Tu criterio</td>
+                                <td>O(log n)</td>
+                        </tr>
+                        <tr>
+                                <td><code>SplFixedArray</code></td>
+                                <td>en una posición 0..N-1</td>
+                                <td>cualquier posición</td>
+                                <td>Por posición</td>
+                                <td>O(1)</td>
+                        </tr>
+                        <tr>
+                                <td><code>SplObjectStorage</code></td>
+                                <td>un objeto (y su dato)</td>
+                                <td>¿está?, su dato</td>
+                                <td>Orden de inserción</td>
+                                <td>O(1)</td>
+                        </tr>
+                </tbody>
+        </table>
+        <h2>4.- ¿Qué estructura elijo?</h2>
+        <table>
+                <thead>
+                        <tr>
+                                <th>Necesito...</th>
+                                <th>Usa</th>
+                        </tr>
+                </thead>
+                <tbody>
+                        <tr>
+                                <td>Deshacer, volver atrás, comprobar paréntesis, recorrer en profundidad</td>
+                                <td><code>SplStack</code></td>
+                        </tr>
+                        <tr>
+                                <td>Atender en orden de llegada, trabajos pendientes, búsqueda en anchura</td>
+                                <td><code>SplQueue</code></td>
+                        </tr>
+                        <tr>
+                                <td>Trabajar por los dos extremos, avanzar y retroceder, insertar en medio</td>
+                                <td><code>SplDoublyLinkedList</code></td>
+                        </tr>
+                        <tr>
+                                <td>Atender primero lo más importante, con una prioridad aparte del dato</td>
+                                <td><code>SplPriorityQueue</code></td>
+                        </tr>
+                        <tr>
+                                <td>El menor (o el mayor) en cada momento, los K mayores (o menores), fusionar listas
+                                        ordenadas</td>
+                                <td><code>SplMinHeap</code> / <code>SplMaxHeap</code></td>
+                        </tr>
+                        <tr>
+                                <td>Lo anterior, con objetos o un criterio de varios niveles</td>
+                                <td>Una subclase de <code>SplHeap</code></td>
+                        </tr>
+                        <tr>
+                                <td>N casillas fijas con índices 0..N-1, ahorrar memoria</td>
+                                <td><code>SplFixedArray</code></td>
+                        </tr>
+                        <tr>
+                                <td>Un conjunto de objetos sin repetidos o asociar datos a objetos</td>
+                                <td><code>SplObjectStorage</code> (o <code>WeakMap</code> para cachés)</td>
+                        </tr>
+                        <tr>
+                                <td>Cualquier otra cosa, datos con claves de texto</td>
+                                <td>Un array de PHP (o una clase propia)</td>
+                        </tr>
+                </tbody>
+        </table>
+        <div class="caja recomendacion">
+                <div class="titulo-caja">Recomendación</div>
+                <p>No uses una estructura de la SPL "porque sí": un array de PHP es más que suficiente para la mayoría
+                        de los casos sencillos. Usa la estructura adecuada cuando el problema <strong>es</strong> una
+                        pila, una cola, un montículo... (el código se entiende mejor) o cuando hay <strong>muchos
+                                datos</strong> y el coste de las operaciones importa.</p>
+        </div>
+        <h2>5.- Las trampas más habituales</h2>
+        <p>Al preparar los ejemplos de esta carpeta aparecieron varias sorpresas. Tenlas en cuenta:</p>
+        <table>
+                <thead>
+                        <tr>
+                                <th>Trampa</th>
+                                <th>Qué pasa</th>
+                                <th>Solución</th>
+                        </tr>
+                </thead>
+                <tbody>
+                        <tr>
+                                <td><code>foreach</code> sobre un montículo o una cola de prioridad</td>
+                                <td><strong>La vacía</strong>: cada vuelta extrae un elemento</td>
+                                <td>Recorre una copia: <code>foreach (clone $heap as $x)</code></td>
+                        </tr>
+                        <tr>
+                                <td>Prioridades iguales en <code>SplPriorityQueue</code></td>
+                                <td>El orden de llegada <strong>no</strong> se respeta</td>
+                                <td>Prioridad <code>[prioridad, -orden]</code></td>
+                        </tr>
+                        <tr>
+                                <td><code>$pila[0]</code> en una <code>SplStack</code></td>
+                                <td>Es la <strong>cima</strong>, no el fondo (y las claves de <code>foreach</code> van
+                                        al revés)</td>
+                                <td>Usa <code>top()</code> y <code>pop()</code></td>
+                        </tr>
+                        <tr>
+                                <td><code>toArray()</code> en <code>SplStack</code>, <code>SplQueue</code>,
+                                        <code>SplDoublyLinkedList</code></td>
+                                <td>No existe</td>
+                                <td><code>iterator_to_array($lista, false)</code></td>
+                        </tr>
+                        <tr>
+                                <td><code>$fijo[$i]++</code> o <code>+=</code> en <code>SplFixedArray</code></td>
+                                <td>No tiene efecto (aviso "Indirect modification")</td>
+                                <td><code>$fijo[$i] = $fijo[$i] + 1</code></td>
+                        </tr>
+                        <tr>
+                                <td><code>detach()</code> dentro del <code>foreach</code> de un
+                                        <code>SplObjectStorage</code></td>
+                                <td>Se salta el siguiente elemento</td>
+                                <td>Recorre una copia o usa <code>removeAll()</code></td>
+                        </tr>
+                        <tr>
+                                <td><code>compare()</code> que lanza una excepción en un <code>SplHeap</code></td>
+                                <td>El montículo queda <strong>corrupto</strong></td>
+                                <td>Valida los datos en <code>insert()</code></td>
+                        </tr>
+                        <tr>
+                                <td>Sacar de una estructura vacía</td>
+                                <td><code>RuntimeException</code> (no <code>null</code> como <code>array_pop</code>)
+                                </td>
+                                <td>Comprueba <code>isEmpty()</code></td>
+                        </tr>
+                        <tr>
+                                <td><code>$texto[-1]</code> al recorrer cuadrículas de strings</td>
+                                <td>Es el último carácter: el recorrido "da la vuelta"</td>
+                                <td>Comprueba que los índices son <code>&gt;= 0</code></td>
+                        </tr>
+                        <tr>
+                                <td><code>bottom()</code> / <code>top()</code> en una <code>SplQueue</code></td>
+                                <td><code>bottom()</code> es el frente, <code>top()</code> el final</td>
+                                <td>Usa <code>dequeue()</code> y piensa en "lista"</td>
+                        </tr>
+                </tbody>
+        </table>
+        <h2>6.- Cómo trabajar los ejercicios</h2>
+        <p>Cada carpeta tiene la misma estructura:</p>
+        <ul>
+                <li><strong>Apuntes</strong>: HTML y PDF con la explicación, una figura, ejemplos, un ejercicio resuelto
+                        y la autoevaluación.
+                </li>
+                <li><strong>Ejercicios</strong>: <code>e01-...php</code> (la API, paso a paso) y <code>e02-...php</code>
+                        (aplicaciones reales). Antes de cada concepto hay un comentario con el <strong>ENLACE</strong> a
+                        la documentación oficial, el <strong>ENUNCIADO EJEMPLO</strong> y notas.
+                </li>
+                <li><strong>Ejercicios/problemas</strong>: <code>eNN-..._problema.php</code> (hasta 5 problemas) y
+                        <code>eNN-..._problema_solucion.php</code>, idéntico pero resuelto.
+                </li>
+        </ul>
+        <p>Todos los ejemplos usan el fichero común <code>ADTs-SPL/utilidades.php</code>. Su función <code>ver()</code>
+                muestra cada estructura con su contenido <strong>en el orden en que saldría</strong> (sin modificarla:
+                trabaja sobre una copia):</p>
+        <pre><code>SplStack(3) cima -&gt; ['cambiar el color', 'poner en negrita', 'escribir "Hola"'] &lt;- fondo
 SplQueue(3) frente -&gt; ['matricula-ana.pdf', 'notas-1DAW.pdf', 'horario.pdf'] &lt;- final
 SplPriorityQueue(4) en orden de salida: ['El servidor no responde' (prioridad 4), ...]
 SplMinHeap(5) en orden de salida: [39.8, 39.9, 41.0, 42.5, 45.1]</code></pre>
-<div class="caja debes"><div class="titulo-caja">Debes conocer</div>
-<p>En el panel <strong>VARIABLES</strong> del depurador de VS Code, las estructuras de la SPL muestran sus <strong>campos internos</strong> (<code>dllist</code>, <code>heap</code>, <code>flags</code>...). El array <code>heap</code> de un montículo <strong>no está ordenado</strong> (solo cumple que cada padre es mayor o menor que sus hijos): para ver el orden de salida, usa <code>ver()</code> o añade en INSPECCIÓN la expresión <code>iterator_to_array(clone $heap, false)</code>.</p>
-</div>
-<div class="caja autoeval"><div class="titulo-caja">Autoevaluación</div>
-<ul><li>¿Qué diferencia hay entre un ADT y una clase? <strong>El ADT define las operaciones y su comportamiento; la clase es una implementación concreta.</strong>
-</li><li>¿Qué significa que <code>dequeue()</code> sea O(1)? <strong>Que tarda lo mismo con 10 que con un millón de elementos.</strong>
-</li><li>¿Qué estructura usarías para atender las incidencias de la más grave a la menos grave? <strong><code>SplPriorityQueue</code> (o un montículo).</strong>
-</li><li>¿Y para guardar las 64 casillas de un tablero de ajedrez? <strong><code>SplFixedArray</code> (de 8 filas de 8).</strong>
-</li><li>¿Qué le pasa a un <code>SplMaxHeap</code> si lo recorres con <code>foreach</code>? <strong>Se vacía.</strong>
-</li></ul>
-</div>
-<div class="pie">Material elaborado para el módulo MP0613. Ejemplos probados con PHP 8.2.</div>
-</body></html>
+        <div class="caja debes">
+                <div class="titulo-caja">Debes conocer</div>
+                <p>En el panel <strong>VARIABLES</strong> del depurador de VS Code, las estructuras de la SPL muestran
+                        sus <strong>campos internos</strong> (<code>dllist</code>, <code>heap</code>,
+                        <code>flags</code>...). El array <code>heap</code> de un montículo <strong>no está
+                                ordenado</strong> (solo cumple que cada padre es mayor o menor que sus hijos): para ver
+                        el orden de salida, usa <code>ver()</code> o añade en INSPECCIÓN la expresión
+                        <code>iterator_to_array(clone $heap, false)</code>.</p>
+        </div>
+        <div class="caja autoeval">
+                <div class="titulo-caja">Autoevaluación</div>
+                <ul>
+                        <li>¿Qué diferencia hay entre un ADT y una clase? <strong>El ADT define las operaciones y su
+                                        comportamiento; la clase es una implementación concreta.</strong>
+                        </li>
+                        <li>¿Qué significa que <code>dequeue()</code> sea O(1)? <strong>Que tarda lo mismo con 10 que
+                                        con un millón de elementos.</strong>
+                        </li>
+                        <li>¿Qué estructura usarías para atender las incidencias de la más grave a la menos grave?
+                                <strong><code>SplPriorityQueue</code> (o un montículo).</strong>
+                        </li>
+                        <li>¿Y para guardar las 64 casillas de un tablero de ajedrez? <strong><code>SplFixedArray</code>
+                                        (de 8 filas de 8).</strong>
+                        </li>
+                        <li>¿Qué le pasa a un <code>SplMaxHeap</code> si lo recorres con <code>foreach</code>?
+                                <strong>Se vacía.</strong>
+                        </li>
+                </ul>
+        </div>
+        <div class="pie">Material elaborado para el módulo MP0613. Ejemplos probados con PHP 8.2.</div>
+</body>
+
+</html>
