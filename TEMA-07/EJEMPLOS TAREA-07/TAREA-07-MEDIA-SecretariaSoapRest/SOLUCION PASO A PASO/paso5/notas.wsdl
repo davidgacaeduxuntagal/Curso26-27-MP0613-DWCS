@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  notas.wsdl: el CONTRATO del servicio SOAP de notas de la secretaría (estilo RPC/encoded), escrito a mano.
+  Léelo de abajo arriba: service (dónde) -> binding (cómo) -> portType (qué operaciones) -> message (parámetros
+  y resultados) -> types (tipos complejos). Al servirlo en /soap?wsdl, public/index.php cambia la dirección de
+  soap:address (al final) por la del servidor real.
+-->
+<!-- definitions: el documento WSDL con sus espacios de nombres (tns = urn:secretaria-rodeira) -->
+<definitions name="SecretariaNotas"
+  targetNamespace="urn:secretaria-rodeira"
+  xmlns:tns="urn:secretaria-rodeira"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+  xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/"
+  xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+  xmlns="http://schemas.xmlsoap.org/wsdl/">
+
+  <!-- types: los tipos complejos Alumno y Nota (mismos campos que las clases del modelo) y sus arrays -->
+  <types>
+    <xsd:schema targetNamespace="urn:secretaria-rodeira">
+      <xsd:import namespace="http://schemas.xmlsoap.org/soap/encoding/"/>
+      <xsd:complexType name="Alumno">
+        <xsd:all>
+          <xsd:element name="nia" type="xsd:string"/>
+          <xsd:element name="nombre" type="xsd:string"/>
+          <xsd:element name="apellidos" type="xsd:string"/>
+          <xsd:element name="grupo" type="xsd:string"/>
+        </xsd:all>
+      </xsd:complexType>
+      <xsd:complexType name="ArrayOfAlumno">
+        <xsd:complexContent>
+          <xsd:restriction base="soapenc:Array">
+            <xsd:attribute ref="soapenc:arrayType" wsdl:arrayType="tns:Alumno[]"/>
+          </xsd:restriction>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="Nota">
+        <xsd:all>
+          <xsd:element name="modulo" type="xsd:string"/>
+          <xsd:element name="nombreModulo" type="xsd:string"/>
+          <xsd:element name="nota" type="xsd:int"/>
+        </xsd:all>
+      </xsd:complexType>
+      <xsd:complexType name="ArrayOfNota">
+        <xsd:complexContent>
+          <xsd:restriction base="soapenc:Array">
+            <xsd:attribute ref="soapenc:arrayType" wsdl:arrayType="tns:Nota[]"/>
+          </xsd:restriction>
+        </xsd:complexContent>
+      </xsd:complexType>
+    </xsd:schema>
+  </types>
+
+  <!-- message: los parámetros (In) y el resultado (Out) de login, getAlumnos y getNotas -->
+  <message name="loginIn">
+    <part name="usuario" type="xsd:string"/>
+    <part name="clave" type="xsd:string"/>
+  </message>
+  <message name="loginOut">
+    <part name="return" type="xsd:string"/>
+  </message>
+  <message name="getAlumnosIn">
+    <part name="token" type="xsd:string"/>
+  </message>
+  <message name="getAlumnosOut">
+    <part name="return" type="tns:ArrayOfAlumno"/>
+  </message>
+  <message name="getNotasIn">
+    <part name="token" type="xsd:string"/>
+    <part name="nia" type="xsd:string"/>
+    <part name="evaluacion" type="xsd:int"/>
+  </message>
+  <message name="getNotasOut">
+    <part name="return" type="tns:ArrayOfNota"/>
+  </message>
+
+  <!-- portType: las tres operaciones con su mensaje de entrada y de salida -->
+  <portType name="NotasPortType">
+    <operation name="login">
+      <documentation>Comprueba el usuario y la contraseña de la familia y devuelve un token (Client.Autenticacion si no son correctos)</documentation>
+      <input message="tns:loginIn"/>
+      <output message="tns:loginOut"/>
+    </operation>
+    <operation name="getAlumnos">
+      <documentation>Los hijos de la familia del token</documentation>
+      <input message="tns:getAlumnosIn"/>
+      <output message="tns:getAlumnosOut"/>
+    </operation>
+    <operation name="getNotas">
+      <documentation>Las notas de un alumno de la familia en una evaluación (Client.Permiso, Client.Datos)</documentation>
+      <input message="tns:getNotasIn"/>
+      <output message="tns:getNotasOut"/>
+    </operation>
+  </portType>
+
+  <!-- binding: SOAP sobre HTTP, estilo rpc y codificación encoded en las tres operaciones -->
+  <binding name="NotasBinding" type="tns:NotasPortType">
+    <soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="login">
+      <soap:operation soapAction="urn:secretaria-rodeira#login"/>
+      <input><soap:body use="encoded" namespace="urn:secretaria-rodeira" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/></input>
+      <output><soap:body use="encoded" namespace="urn:secretaria-rodeira" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/></output>
+    </operation>
+    <operation name="getAlumnos">
+      <soap:operation soapAction="urn:secretaria-rodeira#getAlumnos"/>
+      <input><soap:body use="encoded" namespace="urn:secretaria-rodeira" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/></input>
+      <output><soap:body use="encoded" namespace="urn:secretaria-rodeira" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/></output>
+    </operation>
+    <operation name="getNotas">
+      <soap:operation soapAction="urn:secretaria-rodeira#getNotas"/>
+      <input><soap:body use="encoded" namespace="urn:secretaria-rodeira" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/></input>
+      <output><soap:body use="encoded" namespace="urn:secretaria-rodeira" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/></output>
+    </operation>
+  </binding>
+
+  <!-- service: el puerto y la dirección (soap:address) donde se envían las peticiones -->
+  <service name="NotasService">
+    <port name="NotasPort" binding="tns:NotasBinding">
+      <soap:address location="http://localhost:8000/soap"/>
+    </port>
+  </service>
+</definitions>

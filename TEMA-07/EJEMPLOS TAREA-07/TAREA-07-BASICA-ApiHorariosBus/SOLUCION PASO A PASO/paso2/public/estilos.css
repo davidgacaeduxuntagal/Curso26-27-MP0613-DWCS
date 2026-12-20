@@ -1,0 +1,103 @@
+/* estilos.css — Página de los próximos autobuses */
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+    color: #1f2933;
+    background: #f4f6f8;
+    line-height: 1.4;
+}
+
+header {
+    background: #0b5394;
+    color: #fff;
+    padding: 1rem 1.5rem;
+}
+header h1 { margin: 0; font-size: 1.6rem; }
+header p { margin: .3rem 0 0; }
+
+main {
+    max-width: 52rem;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-start;
+}
+fieldset {
+    flex: 1 1 20rem;
+    border: 1px solid #c3cfd9;
+    border-radius: .5rem;
+    background: #fff;
+    padding: .8rem 1rem;
+}
+legend { font-weight: bold; padding: 0 .3rem; }
+label { display: block; margin: .4rem 0; }
+select, input {
+    display: block;
+    width: 100%;
+    margin-top: .2rem;
+    padding: .4rem;
+    font: inherit;
+    border: 1px solid #9aa5b1;
+    border-radius: .3rem;
+}
+button {
+    font: inherit;
+    padding: .6rem 1.2rem;
+    border: 0;
+    border-radius: .4rem;
+    background: #0b5394;
+    color: #fff;
+    cursor: pointer;
+}
+button:hover { background: #073763; }
+
+.mensaje {
+    margin: 1rem 0;
+    padding: .6rem 1rem;
+    border-radius: .4rem;
+    background: #fff8e1;
+    border-left: .4rem solid #f0b429;
+}
+.mensaje.error {
+    background: #fdecea;
+    border-left-color: #c1121f;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+th, td {
+    padding: .45rem .7rem;
+    border-bottom: 1px solid #d9e2ec;
+    text-align: left;
+}
+th { background: #e4ebf1; }
+td:first-child { font-weight: bold; font-variant-numeric: tabular-nums; }
+
+.linea {
+    display: inline-block;
+    min-width: 2.4rem;
+    padding: .1rem .5rem;
+    border-radius: .3rem;
+    background: #52606d;
+    color: #fff;
+    font-weight: bold;
+    text-align: center;
+}
+
+footer {
+    max-width: 52rem;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    font-size: .9rem;
+    color: #52606d;
+}

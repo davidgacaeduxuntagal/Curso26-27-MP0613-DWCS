@@ -1,0 +1,10 @@
+body { font-family: system-ui, sans-serif; background: #eef1f4; margin: 0; }
+main { max-width: 34rem; margin: 2rem auto; background: #fff; padding: 1.5rem 2rem; border-radius: .5rem; }
+h1 { font-size: 1.4rem; }
+label { display: block; margin: .8rem 0 .2rem; }
+input, select, button { font: inherit; padding: .35rem; }
+input, select { width: 100%; box-sizing: border-box; }
+button { margin-top: 1rem; background: #1f6f43; color: #fff; border: 0; padding: .45rem 1.2rem; border-radius: .3rem; }
+.resultado { background: #e6f4ea; padding: .6rem; border-radius: .3rem; }
+.error { background: #fde8e8; color: #8a1c1c; padding: .6rem; border-radius: .3rem; }
+small { color: #555; }

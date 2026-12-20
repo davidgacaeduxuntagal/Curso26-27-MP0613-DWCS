@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  notas.wsdl: el CONTRATO del servicio SOAP de notas de la secretaría (estilo RPC/encoded), escrito a mano.
+  Léelo de abajo arriba: service (dónde) -> binding (cómo) -> portType (qué operaciones) -> message (parámetros
+  y resultados) -> types (tipos complejos). Al servirlo en /soap?wsdl, public/index.php cambia la dirección de
+  soap:address (al final) por la del servidor real.
+-->
+<!-- TODO: definitions: el documento WSDL con sus espacios de nombres (tns = urn:secretaria-rodeira) -->
+  <!-- TODO: types: los tipos complejos Alumno y Nota (mismos campos que las clases del modelo) y sus arrays -->
+  <!-- TODO: message: los parámetros (In) y el resultado (Out) de login, getAlumnos y getNotas -->
+  <!-- TODO: portType: las tres operaciones con su mensaje de entrada y de salida -->
+  <!-- TODO: binding: SOAP sobre HTTP, estilo rpc y codificación encoded en las tres operaciones -->
+  <!-- TODO: service: el puerto y la dirección (soap:address) donde se envían las peticiones -->

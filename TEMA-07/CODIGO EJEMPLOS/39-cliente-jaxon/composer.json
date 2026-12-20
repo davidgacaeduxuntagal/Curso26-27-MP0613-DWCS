@@ -1,0 +1,22 @@
+{
+    "name": "iesrodeira/cliente-jaxon-api-tienda",
+    "description": "Página con Jaxon que usa la API REST de la tienda desde el servidor (cURL)",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "authors": [{"name": "IES de Rodeira - MP0613"}],
+    "require": {
+        "php": ">=8.2",
+        "ext-curl": "*",
+        "jaxon-php/jaxon-core": "^5.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Api\\": "../09-comun-api/src/Api/"
+        },
+        "classmap": ["src/"]
+    },
+    "config": {
+        "platform": { "php": "8.2.12" },
+        "optimize-autoloader": true
+    }
+}

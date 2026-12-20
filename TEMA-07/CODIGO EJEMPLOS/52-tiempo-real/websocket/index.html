@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sala ↔ Cocina — Bar Baio</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 720px; margin: 1rem auto; padding: 0 1rem; background: #faf7f2; color: #222; }
+        h1 { font-size: 1.3rem; margin-bottom: .2rem; }
+        #estado { font-size: .85rem; color: #666; }
+        #estado.conectado { color: #2e7d32; }
+        #mensajes { list-style: none; padding: .5rem; margin: .8rem 0; height: 50vh; overflow-y: auto; background: #fff; border: 1px solid #ddd; border-radius: 8px; }
+        #mensajes li { margin: .3rem 0; }
+        #mensajes .sistema { color: #888; font-style: italic; font-size: .9rem; }
+        #mensajes .autor { font-weight: bold; color: #7b4b2a; }
+        #mensajes .hora { color: #999; font-size: .8rem; margin-left: .3rem; }
+        form { display: flex; gap: .5rem; }
+        input { flex: 1; padding: .5rem; font-size: 1rem; }
+        button { padding: .5rem 1rem; font-size: 1rem; }
+        #presentes { font-size: .85rem; color: #555; }
+    </style>
+</head>
+<body>
+<h1>Sala ↔ Cocina del Bar Baio</h1>
+<p id="estado">Conectando…</p>
+<p id="presentes"></p>
+<ul id="mensajes"></ul>
+<form id="formulario">
+    <input id="texto" maxlength="500" autocomplete="off" placeholder="Mesa 4: dúas de polbo e unha de pementos" required>
+    <button>Enviar</button>
+</form>
+
+<script>
+    // La API WebSocket del NAVEGADOR: new WebSocket(url) abre la conexión; onmessage recibe lo que
+    // manda el servidor EN CUALQUIER MOMENTO (sin que el navegador lo pida: eso es lo nuevo).
+    const nombre = new URLSearchParams(location.search).get('nombre') || '';
+    const lista = document.getElementById('mensajes');
+    const estado = document.getElementById('estado');
+    let socket;
+
+    function anotar(clase, ...partes) {
+        const li = document.createElement('li');
+        li.className = clase;
+        for (const [texto, claseParte] of partes) {
+            const span = document.createElement('span');
+            span.textContent = texto;            // textContent, NUNCA innerHTML: el texto lo escribe otra persona
+            if (claseParte) span.className = claseParte;
+            li.append(span);
+        }
+        lista.append(li);
+        lista.scrollTop = lista.scrollHeight;
+    }
+
+    function conectar() {
+        socket = new WebSocket(`ws://${location.host}/?nombre=${encodeURIComponent(nombre)}`);
+        socket.onopen = () => { estado.textContent = 'Conectado'; estado.className = 'conectado'; };
+        socket.onmessage = (evento) => {
+            const datos = JSON.parse(evento.data);
+            if (datos.tipo === 'mensaje') {
+                anotar('', [datos.autor + ': ', 'autor'], [datos.texto], [datos.hora, 'hora']);
+            } else if (datos.tipo === 'sistema') {
+                anotar('sistema', [datos.texto]);
+            } else if (datos.tipo === 'presentes') {
+                document.getElementById('presentes').textContent = 'En línea: ' + datos.nombres.join(', ');
+            }
+        };
+        socket.onclose = () => {                 // si se cae el servidor, reintentar a los 3 segundos
+            estado.textContent = 'Desconectado: reintentando…';
+            estado.className = '';
+            setTimeout(conectar, 3000);
+        };
+    }
+
+    document.getElementById('formulario').addEventListener('submit', (evento) => {
+        evento.preventDefault();
+        const caja = document.getElementById('texto');
+        if (socket.readyState === WebSocket.OPEN && caja.value.trim() !== '') {
+            socket.send(JSON.stringify({ texto: caja.value }));
+            caja.value = '';
+        }
+    });
+
+    conectar();
+</script>
+</body>
+</html>

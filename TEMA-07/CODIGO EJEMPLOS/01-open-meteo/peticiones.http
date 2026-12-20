@@ -1,0 +1,12 @@
+### Open-Meteo desde VS Code (extensión REST Client): pulsa "Send Request" y mira el código, las cabeceras y el JSON.
+### Lo mismo desde la terminal:  curl -i "https://api.open-meteo.com/v1/forecast?latitude=42.24&longitude=-8.72&current=temperature_2m"
+
+### El tiempo de ahora en Vigo
+GET https://api.open-meteo.com/v1/forecast?latitude=42.2406&longitude=-8.7207&current=temperature_2m,wind_speed_10m&timezone=Europe/Madrid
+Accept: application/json
+
+### Un parámetro imposible -> 400 Bad Request con el motivo en "reason"
+GET https://api.open-meteo.com/v1/forecast?latitude=200&longitude=-8.72&current=temperature_2m
+
+### Un recurso que no existe -> 404
+GET https://api.open-meteo.com/v1/no-existe

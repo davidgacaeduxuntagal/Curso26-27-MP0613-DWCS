@@ -1,0 +1,15 @@
+{
+    "name": "iesrodeira/prestamos-portatiles",
+    "description": "API REST de préstamos de los portátiles del IES de Rodeira (ejemplo de tarea de MP0613)",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "php": ">=8.2",
+        "ext-pdo_sqlite": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Prestamos\\": "src/"
+        }
+    }
+}

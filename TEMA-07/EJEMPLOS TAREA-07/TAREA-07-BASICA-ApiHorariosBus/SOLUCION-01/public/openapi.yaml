@@ -1,0 +1,204 @@
+openapi: 3.0.3
+# Documentación de la API de horarios del bus urbano. Se escribe ANTES que el código (es el "contrato" que
+# cumple la API) y se puede ver con Swagger Editor (https://editor.swagger.io: File > Import file) o con la
+# extensión "OpenAPI (Swagger) Editor" de Visual Studio Code.
+info:
+  title: API de horarios do bus urbano de Vilagarcía de Arousa
+  version: "1.0"
+  description: |
+    Datos abiertos (CC BY 4.0) del bus urbano: líneas, paradas y próximos autobuses.
+    API de solo lectura: todas las rutas admiten GET, HEAD y OPTIONS, y cualquier web puede usarla
+    (Access-Control-Allow-Origin: *). Los errores se devuelven como application/problem+json (RFC 9457).
+servers:
+  - url: http://localhost:8000/api/v1
+paths:
+  /lineas:
+    get:
+      summary: Lista de las líneas
+      responses:
+        "200":
+          description: Todas las líneas (Cache-Control public, max-age=3600)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total: { type: integer, example: 3 }
+                  datos:
+                    type: array
+                    items: { $ref: "#/components/schemas/ResumenLinea" }
+  /lineas/{id}:
+    get:
+      summary: Una línea con sus horas de salida de cada tipo de día
+      parameters:
+        - $ref: "#/components/parameters/IdLinea"
+      responses:
+        "200":
+          description: La línea
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/ResumenLinea"
+                  - type: object
+                    properties:
+                      salidas:
+                        type: object
+                        description: Horas de salida desde la primera parada, por tipo de día
+                        properties:
+                          laborable: { type: array, items: { type: string, example: "07:30" } }
+                          sabado: { type: array, items: { type: string } }
+                          festivo: { type: array, items: { type: string } }
+        "404":
+          $ref: "#/components/responses/NoEncontrado"
+  /lineas/{id}/paradas:
+    get:
+      summary: Las paradas de una línea, en orden
+      parameters:
+        - $ref: "#/components/parameters/IdLinea"
+      responses:
+        "200":
+          description: Paradas con los minutos que tarda el autobús desde la salida
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total: { type: integer, example: 6 }
+                  datos:
+                    type: array
+                    items:
+                      allOf:
+                        - $ref: "#/components/schemas/Parada"
+                        - type: object
+                          properties:
+                            orden: { type: integer, example: 1 }
+                            minutos: { type: integer, example: 7 }
+        "404":
+          $ref: "#/components/responses/NoEncontrado"
+  /paradas:
+    get:
+      summary: Buscar paradas por nombre (sin distinguir mayúsculas ni tildes)
+      parameters:
+        - name: nome
+          in: query
+          required: false
+          description: Texto que contiene el nombre de la parada (sin él, todas las paradas)
+          schema: { type: string, minLength: 2, maxLength: 40, example: vilaxoan }
+      responses:
+        "200":
+          description: Paradas encontradas (total 0 si no hay ninguna)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total: { type: integer, example: 1 }
+                  datos:
+                    type: array
+                    items:
+                      allOf:
+                        - $ref: "#/components/schemas/Parada"
+                        - type: object
+                          properties:
+                            lineas: { type: array, items: { type: string, example: L2 } }
+        "400":
+          $ref: "#/components/responses/ParametrosNoValidos"
+  /paradas/{id}/proximos:
+    get:
+      summary: Próximos autobuses de todas las líneas en una parada
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer, minimum: 1, example: 4 }
+        - name: dia
+          in: query
+          description: Tipo de día (por defecto, el de hoy)
+          schema: { type: string, enum: [laborable, sabado, festivo] }
+        - name: desde
+          in: query
+          description: Hora HH:MM a partir de la que se buscan los autobuses (por defecto, la hora actual)
+          schema: { type: string, pattern: "^([01][0-9]|2[0-3]):[0-5][0-9]$", example: "08:10" }
+        - name: limite
+          in: query
+          description: Número máximo de autobuses
+          schema: { type: integer, minimum: 1, maximum: 20, default: 5 }
+      responses:
+        "200":
+          description: Próximos pasos ordenados por hora (Cache-Control public, max-age=60)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  parada:
+                    type: object
+                    properties:
+                      id: { type: integer, example: 4 }
+                      nome: { type: string, example: Praza de Ravella (Concello) }
+                  dia: { type: string, example: laborable }
+                  desde: { type: string, example: "08:10" }
+                  total: { type: integer, example: 5 }
+                  datos:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        hora: { type: string, example: "08:19" }
+                        minutos: { type: integer, description: Minutos que faltan desde la hora pedida, example: 9 }
+                        linea: { type: string, example: L3 }
+                        nome_linea: { type: string, example: Centro – Hospital do Salnés }
+                        destino: { type: string, example: Hospital do Salnés }
+                        color: { type: string, example: "#2a9d8f" }
+        "400":
+          $ref: "#/components/responses/ParametrosNoValidos"
+        "404":
+          $ref: "#/components/responses/NoEncontrado"
+components:
+  parameters:
+    IdLinea:
+      name: id
+      in: path
+      required: true
+      schema: { type: integer, minimum: 1, example: 2 }
+  schemas:
+    ResumenLinea:
+      type: object
+      properties:
+        id: { type: integer, example: 2 }
+        codigo: { type: string, example: L2 }
+        nome: { type: string, example: Carril – Vilaxoán }
+        destino: { type: string, example: Peirao de Vilaxoán }
+        color: { type: string, example: "#1d4ed8" }
+        num_paradas: { type: integer, example: 6 }
+    Parada:
+      type: object
+      properties:
+        id: { type: integer, example: 10 }
+        nome: { type: string, example: Peirao de Vilaxoán }
+        lat: { type: number, example: 42.5847 }
+        lon: { type: number, example: -8.7895 }
+    Problema:
+      type: object
+      description: Detalles de un error (RFC 9457)
+      properties:
+        type: { type: string, example: "about:blank" }
+        title: { type: string, example: Parámetros no válidos }
+        status: { type: integer, example: 400 }
+        detail: { type: string }
+        errors:
+          type: object
+          additionalProperties: { type: string }
+          example: { desde: "Debe ser una hora HH:MM entre 00:00 y 23:59" }
+  responses:
+    NoEncontrado:
+      description: No existe la línea o la parada
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problema" }
+    ParametrosNoValidos:
+      description: Algún parámetro de la consulta no es válido
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problema" }

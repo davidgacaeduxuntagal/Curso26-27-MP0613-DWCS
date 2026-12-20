@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  usuarios.wsdl — Ejemplo de la sección types: tipos complejos (direccion, usuario) y un array (ArrayOfusuario).
+  En WSDL las "clases" se describen con complexType de XML Schema: xsd:all (los campos en cualquier orden) o
+  xsd:sequence (en ese orden). Los arrays de SOAP encoding se definen restringiendo soapenc:Array.
+  Operaciones: getUsuario(id) -> usuario y getUsuarios() -> ArrayOfusuario. Es solo un documento de ejemplo
+  (no hay servidor): ../leer-wsdl.php comprueba que SoapClient lo entiende.
+-->
+<definitions name="WSDLusuario"
+             targetNamespace="urn:usuarios"
+             xmlns:tns="urn:usuarios"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/"
+             xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+             xmlns="http://schemas.xmlsoap.org/wsdl/">
+
+    <types>
+        <xsd:schema targetNamespace="urn:usuarios">
+            <xsd:import namespace="http://schemas.xmlsoap.org/soap/encoding/"/>
+            <xsd:import namespace="http://schemas.xmlsoap.org/wsdl/"/>
+            <xsd:complexType name="direccion">
+                <xsd:all>
+                    <xsd:element name="ciudad" type="xsd:string"/>
+                    <xsd:element name="calle" type="xsd:string"/>
+                    <xsd:element name="numero" type="xsd:string"/>
+                    <xsd:element name="piso" type="xsd:string"/>
+                    <xsd:element name="CP" type="xsd:string"/>
+                </xsd:all>
+            </xsd:complexType>
+            <xsd:complexType name="usuario">
+                <xsd:all>
+                    <xsd:element name="id" type="xsd:int"/>
+                    <xsd:element name="nombre" type="xsd:string"/>
+                    <xsd:element name="direccion" type="tns:direccion"/>
+                    <xsd:element name="email" type="xsd:string"/>
+                </xsd:all>
+            </xsd:complexType>
+            <xsd:complexType name="ArrayOfusuario">
+                <xsd:complexContent>
+                    <xsd:restriction base="soapenc:Array">
+                        <xsd:attribute ref="soapenc:arrayType" wsdl:arrayType="tns:usuario[]"/>
+                    </xsd:restriction>
+                </xsd:complexContent>
+            </xsd:complexType>
+        </xsd:schema>
+    </types>
+
+    <message name="getUsuarioRequest">
+        <part name="id" type="xsd:int"/>
+    </message>
+    <message name="getUsuarioResponse">
+        <part name="getUsuarioReturn" type="tns:usuario"/>
+    </message>
+    <message name="getUsuariosRequest"/>
+    <message name="getUsuariosResponse">
+        <part name="getUsuariosReturn" type="tns:ArrayOfusuario"/>
+    </message>
+
+    <portType name="usuarioPortType">
+        <operation name="getUsuario">
+            <input message="tns:getUsuarioRequest"/>
+            <output message="tns:getUsuarioResponse"/>
+        </operation>
+        <operation name="getUsuarios">
+            <input message="tns:getUsuariosRequest"/>
+            <output message="tns:getUsuariosResponse"/>
+        </operation>
+    </portType>
+
+    <binding name="usuarioBinding" type="tns:usuarioPortType">
+        <soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <operation name="getUsuario">
+            <soap:operation soapAction="urn:usuarios#getUsuario"/>
+            <input>
+                <soap:body use="encoded" namespace="urn:usuarios"
+                           encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </input>
+            <output>
+                <soap:body use="encoded" namespace="urn:usuarios"
+                           encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </output>
+        </operation>
+        <operation name="getUsuarios">
+            <soap:operation soapAction="urn:usuarios#getUsuarios"/>
+            <input>
+                <soap:body use="encoded" namespace="urn:usuarios"
+                           encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </input>
+            <output>
+                <soap:body use="encoded" namespace="urn:usuarios"
+                           encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </output>
+        </operation>
+    </binding>
+
+    <service name="usuario">
+        <port name="usuarioPort" binding="tns:usuarioBinding">
+            <soap:address location="http://127.0.0.1:8000/getUsuario.php"/>
+        </port>
+    </service>
+</definitions>

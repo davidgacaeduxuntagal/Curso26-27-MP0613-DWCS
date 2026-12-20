@@ -1,0 +1,1057 @@
+<?xml version="1.0" encoding="utf-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <soap:Body>
+    <wstitulosuniResponse xmlns="http://UASI/WS_GESTDOCENTE.wsdl">
+      <wstitulosuniResult>
+        <ClaseTitulosUni>
+          <codigo>C001</codigo>
+          <nombre>GRADO EN GEOGRAFÍA Y ORDENACIÓN DEL TERRITORIO</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C001</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C001.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C002</codigo>
+          <nombre>GRADO EN HISTORIA</nombre>
+          <tipo>0</tipo>
+          <area>Artes y Humanidades</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C002</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C002.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C003</codigo>
+          <nombre>GRADO EN HUMANIDADES</nombre>
+          <tipo>0</tipo>
+          <area>Artes y Humanidades</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C003</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C003.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C004</codigo>
+          <nombre>GRADO EN TURISMO</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C004</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C004.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C005</codigo>
+          <nombre>GRADO EN ESTUDIOS ÁRABES E ISLÁMICOS</nombre>
+          <tipo>0</tipo>
+          <area>Artes y Humanidades</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C005</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C005.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C006</codigo>
+          <nombre>GRAU EN FILOLOGIA CATALANA</nombre>
+          <tipo>0</tipo>
+          <area>Artes y Humanidades</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C006</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C006.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C007</codigo>
+          <nombre>GRADO EN ESTUDIOS FRANCESES</nombre>
+          <tipo>0</tipo>
+          <area>Artes y Humanidades</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C007</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C007.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C008</codigo>
+          <nombre>GRADO EN ESPAÑOL: LENGUA Y LITERATURAS</nombre>
+          <tipo>0</tipo>
+          <area>Artes y Humanidades</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C008</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C008.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C009</codigo>
+          <nombre>GRADO EN ESTUDIOS INGLESES</nombre>
+          <tipo>0</tipo>
+          <area>Artes y Humanidades</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C009</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C009.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C010</codigo>
+          <nombre>GRADO EN TRADUCCIÓN E INTERPRETACIÓN</nombre>
+          <tipo>0</tipo>
+          <area>Artes y Humanidades</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C010</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C010.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C011</codigo>
+          <nombre>GRADO EN TRADUCCIÓN E INTERPRETACIÓN. ALEMÁN</nombre>
+          <tipo>0</tipo>
+          <area>Artes y Humanidades</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C011</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C011.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C012</codigo>
+          <nombre>GRADO EN TRADUCCIÓN E INTERPRETACIÓN. INGLÉS</nombre>
+          <tipo>0</tipo>
+          <area>Artes y Humanidades</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C012</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C012.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C013</codigo>
+          <nombre>GRADO EN TRADUCCIÓN E INTERPRETACIÓN. FRANCÉS</nombre>
+          <tipo>0</tipo>
+          <area>Artes y Humanidades</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C013</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C013.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C050</codigo>
+          <nombre>DOBLE GRADO EN FÍSICA Y MATEMÁTICAS</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C050</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C050.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C051</codigo>
+          <nombre>GRADO EN GEOLOGÍA</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C051</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C051.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C052</codigo>
+          <nombre>GRADO EN MATEMÁTICAS</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C052</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C052.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C053</codigo>
+          <nombre>GRADO EN QUÍMICA</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C053</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C053.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C054</codigo>
+          <nombre>GRADO EN BIOLOGÍA</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C054</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C054.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C055</codigo>
+          <nombre>GRADO EN CIENCIAS DEL MAR</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C055</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C055.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C056</codigo>
+          <nombre>GRADO EN ÓPTICA Y OPTOMETRÍA</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias de la Salud</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C056</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C056.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C057</codigo>
+          <nombre>GRADO EN FÍSICA</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C057</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C057.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C058</codigo>
+          <nombre>GRADO EN GASTRONOMÍA Y ARTES CULINARIAS</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C058</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C058.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C101</codigo>
+          <nombre>GRADO EN GESTIÓN Y ADMINISTRACIÓN PÚBLICA</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C101</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C101.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C102</codigo>
+          <nombre>GRADO EN DERECHO</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C102</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C102.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C103</codigo>
+          <nombre>GRADO EN CRIMINOLOGÍA</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C103</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C103.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C104</codigo>
+          <nombre>GRADO EN RELACIONES LABORALES Y RECURSOS HUMANOS</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C104</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C104.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C105</codigo>
+          <nombre>GRADO EN RELACIONES INTERNACIONALES</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C105</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C105.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C106</codigo>
+          <nombre>GRADO EN RELACIONES LABORALES Y RECURSOS HUMANOS</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C106</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C106.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C110</codigo>
+          <nombre>DOBLE GRADO EN DERECHO Y ADMINISTRACIÓN Y DIRECCIÓN DE EMPRESAS</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C110</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C110.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C111</codigo>
+          <nombre>DOBLE GRADO EN DERECHO Y CRIMINOLOGÍA</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C111</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C111.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C112</codigo>
+          <nombre>DOBLE GRADO EN DERECHO Y RELACIONES INTERNACIONALES</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C112</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C112.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C151</codigo>
+          <nombre>GRADO EN SOCIOLOGÍA</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C151</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C151.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C152</codigo>
+          <nombre>GRADO EN ADMINISTRACIÓN Y DIRECCIÓN DE EMPRESAS</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C152</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C152.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C153</codigo>
+          <nombre>GRADO EN ECONOMÍA</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C153</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C153.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C154</codigo>
+          <nombre>GRADO EN PUBLICIDAD Y RELACIONES PÚBLICAS</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C154</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C154.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C155</codigo>
+          <nombre>GRADO EN TRABAJO SOCIAL</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C155</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C155.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C156</codigo>
+          <nombre>GRADO EN MARKETING</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C156</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C156.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C160</codigo>
+          <nombre>DOBLE GRADO EN TURISMO Y ADMINISTRACIÓN Y DIRECCIÓN DE EMPRESAS</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C160</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C160.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C161</codigo>
+          <nombre>DOBLE GRADO EN INGENIERÍA INFORMÁTICA Y ADMINISTRACIÓN Y DIRECCIÓN DE EMPRESAS</nombre>
+          <tipo>0</tipo>
+          <area>Ingeniería y Arquitectura</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C161</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C161.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C201</codigo>
+          <nombre>GRADO EN INGENIERÍA EN SONIDO E IMAGEN EN TELECOMUNICACIÓN</nombre>
+          <tipo>0</tipo>
+          <area>Ingeniería y Arquitectura</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C201</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C201.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C202</codigo>
+          <nombre>GRADO EN ARQUITECTURA</nombre>
+          <tipo>0</tipo>
+          <area>Ingeniería y Arquitectura</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C202</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C202.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C203</codigo>
+          <nombre>GRADO EN INGENIERÍA INFORMÁTICA</nombre>
+          <tipo>0</tipo>
+          <area>Ingeniería y Arquitectura</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C203</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C203.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C204</codigo>
+          <nombre>GRADO EN INGENIERÍA QUÍMICA</nombre>
+          <tipo>0</tipo>
+          <area>Ingeniería y Arquitectura</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C204</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C204.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C205</codigo>
+          <nombre>GRADO EN INGENIERÍA MULTIMEDIA</nombre>
+          <tipo>0</tipo>
+          <area>Ingeniería y Arquitectura</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C205</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C205.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C206</codigo>
+          <nombre>GRADO EN ARQUITECTURA TÉCNICA</nombre>
+          <tipo>0</tipo>
+          <area>Ingeniería y Arquitectura</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C206</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C206.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C207</codigo>
+          <nombre>GRADO EN FUNDAMENTOS DE LA ARQUITECTURA</nombre>
+          <tipo>0</tipo>
+          <area>Ingeniería y Arquitectura</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C207</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C207.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C208</codigo>
+          <nombre>GRADO EN INGENIERÍA CIVIL</nombre>
+          <tipo>0</tipo>
+          <area>Ingeniería y Arquitectura</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C208</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C208.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C210</codigo>
+          <nombre>GRADO EN INGENIERÍA BIOMÉDICA</nombre>
+          <tipo>0</tipo>
+          <area>Ingeniería y Arquitectura</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C210</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C210.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C211</codigo>
+          <nombre>GRADO EN INGENIERÍA ROBÓTICA</nombre>
+          <tipo>0</tipo>
+          <area>Ingeniería y Arquitectura</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C211</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C211.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C213</codigo>
+          <nombre>GRADO EN INGENIERÍA EN INTELIGENCIA ARTIFICIAL</nombre>
+          <tipo>0</tipo>
+          <area>Ingeniería y Arquitectura</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C213</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C213.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C214</codigo>
+          <nombre>GRADO EN INGENIERÍA AEROESPACIAL</nombre>
+          <tipo>0</tipo>
+          <area>Ingeniería y Arquitectura</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C214</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C214.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C252</codigo>
+          <nombre>GRADO EN MAESTRO EN EDUCACIÓN INFANTIL</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C252</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C252.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C254</codigo>
+          <nombre>GRADO EN MAESTRO EN EDUCACIÓN PRIMARIA</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C254</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C254.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C256</codigo>
+          <nombre>GRADO EN CIENCIAS DE LA ACTIVIDAD FÍSICA Y DEL DEPORTE</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C256</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C256.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C258</codigo>
+          <nombre>GRADO EN CIENCIAS DE LA ACTIVIDAD FÍSICA Y DEL DEPORTE</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C258</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C258.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C350</codigo>
+          <nombre>GRADO EN MEDICINA</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias de la Salud</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C350</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C350.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C351</codigo>
+          <nombre>GRADO EN ENFERMERÍA</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias de la Salud</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C351</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C351.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C352</codigo>
+          <nombre>GRADO EN NUTRICIÓN HUMANA Y DIETÉTICA</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias de la Salud</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C352</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C352.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C353</codigo>
+          <nombre>GRADO EN NUTRICIÓN HUMANA Y DIETÉTICA</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias de la Salud</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C353</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C353.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C354</codigo>
+          <nombre>GRADO EN LOGOPEDIA</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias de la Salud</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C354</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C354.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C403</codigo>
+          <nombre>GRADO EN CRIMINOLOGÍA (MODALIDAD ONLINE)</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C403</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C403.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C404</codigo>
+          <nombre>GRADO EN RELACIONES LABORALES Y RECURSOS HUMANOS</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C404</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C404.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>C406</codigo>
+          <nombre>GRADO EN RELACIONES LABORALES Y RECURSOS HUMANOS</nombre>
+          <tipo>0</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=C406</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/C406.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D024</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN PROFESORADO DE EDUCACIÓN SECUNDARIA OBLIGATORIA Y BACHILLERATO, FORMACIÓN PROFESIONAL Y ENSEÑANZA DE IDIOMAS</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D024</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D024.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D027</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN INVESTIGACIÓN EDUCATIVA</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D027</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D027.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D034</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN ARQUEOLOGÍA PROFESIONAL Y GESTIÓN INTEGRAL DEL PATRIMONIO</nombre>
+          <tipo>1</tipo>
+          <area>Artes y Humanidades</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D034</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D034.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D037</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN AUTOMÁTICA Y ROBÓTICA</nombre>
+          <tipo>1</tipo>
+          <area>Ingeniería y Arquitectura</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D037</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D037.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D039</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN BIOMEDICINA</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D039</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D039.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D040</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN BIOTECNOLOGÍA PARA LA SALUD Y LA SOSTENIBILIDAD</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D040</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D040.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D041</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN CIENCIA DE MATERIALES</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D041</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D041.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D043</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN COOPERACIÓN AL DESARROLLO</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D043</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D043.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D044</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN DERECHO AMBIENTAL Y DE LA SOSTENIBILIDAD</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D044</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D044.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D045</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN DESARROLLO DE APLICACIONES Y SERVICIOS WEB</nombre>
+          <tipo>1</tipo>
+          <area>Ingeniería y Arquitectura</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D045</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D045.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D046</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN DESARROLLO LOCAL E INNOVACIÓN TERRITORIAL</nombre>
+          <tipo>1</tipo>
+          <area>Artes y Humanidades</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D046</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D046.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D048</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN ECONOMÍA APLICADA</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D048</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D048.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D049</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN ECONOMÍA CUANTITATIVA</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D049</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D049.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D050</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN ESPAÑOL E INGLÉS COMO SEGUNDAS LENGUAS, LENGUAS EXTRANJERAS</nombre>
+          <tipo>1</tipo>
+          <area>Artes y Humanidades</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D050</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D050.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D051</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN ESTUDIOS LITERARIOS</nombre>
+          <tipo>1</tipo>
+          <area>Artes y Humanidades</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D051</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D051.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D054</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN GESTIÓN SOSTENIBLE Y TECNOLOGÍAS DEL AGUA</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D054</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D054.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D057</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN INGLÉS Y ESPAÑOL PARA FINES ESPECÍFICOS</nombre>
+          <tipo>1</tipo>
+          <area>Artes y Humanidades</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D057</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D057.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D062</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN PLANIFICACIÓN Y GESTIÓN DE RIESGOS NATURALES</nombre>
+          <tipo>1</tipo>
+          <area>Artes y Humanidades</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D062</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D062.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D063</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN QUÍMICA MÉDICA</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D063</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D063.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D064</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN SISTEMA DE JUSTICIA PENAL</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D064</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D064.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D065</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN TRADUCCIÓN INSTITUCIONAL</nombre>
+          <tipo>1</tipo>
+          <area>Artes y Humanidades</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D065</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D065.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D069</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN COMUNICACIÓN E INDUSTRIAS CREATIVAS</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D069</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D069.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D070</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN GESTIÓN PESQUERA SOSTENIBLE</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D070</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D070.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D071</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN HISTORIA DE LA EUROPA CONTEMPORÁNEA: IDENTIDADES E INTEGRACIÓN</nombre>
+          <tipo>1</tipo>
+          <area>Artes y Humanidades</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D071</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D071.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D072</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN INGENIERÍA DE TELECOMUNICACIÓN</nombre>
+          <tipo>1</tipo>
+          <area>Ingeniería y Arquitectura</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D072</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D072.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D073</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN INGENIERÍA INFORMÁTICA</nombre>
+          <tipo>1</tipo>
+          <area>Ingeniería y Arquitectura</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D073</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D073.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D076</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN QUÍMICA AMBIENTAL Y SOSTENIBLE</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D076</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D076.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D077</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN ABOGACÍA</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D077</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D077.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D078</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN ADMINISTRACIÓN Y DIRECCIÓN DE EMPRESAS</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D078</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D078.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D080</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN ELECTROQUÍMICA. CIENCIA Y TECNOLOGíA</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D080</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D080.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D081</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN INGENIERÍA DE CAMINOS, CANALES Y PUERTOS</nombre>
+          <tipo>1</tipo>
+          <area>Ingeniería y Arquitectura</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D081</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D081.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D082</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN PREVENCIÓN DE RIESGOS LABORALES</nombre>
+          <tipo>1</tipo>
+          <area>Ingeniería y Arquitectura</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D082</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D082.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D084</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN SALUD PÚBLICA</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias de la Salud</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D084</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D084.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D086</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN HISTORIA DE LA CIENCIA Y COMUNICACIÓN CIENTÍFICA</nombre>
+          <tipo>1</tipo>
+          <area>Artes y Humanidades</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D086</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D086.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D087</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN HISTORIA E IDENTIDADES EN EL MEDITERRÁNEO OCCIDENTAL (SIGLOS XV-XIX)</nombre>
+          <tipo>1</tipo>
+          <area>Artes y Humanidades</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D087</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D087.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D088</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN INGENIERÍA GEOLÓGICA</nombre>
+          <tipo>1</tipo>
+          <area>Ingeniería y Arquitectura</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D088</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D088.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D089</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN INGENIERÍA QUÍMICA</nombre>
+          <tipo>1</tipo>
+          <area>Ingeniería y Arquitectura</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D089</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D089.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D090</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN OPTOMETRÍA AVANZADA Y SALUD VISUAL</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias de la Salud</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D090</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D090.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D091</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN PALEONTOLOGÍA APLICADA</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D091</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D091.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D093</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN ARQUITECTURA</nombre>
+          <tipo>1</tipo>
+          <area>Ingeniería y Arquitectura</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D093</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D093.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D094</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN INVESTIGACIÓN CRIMINAL Y CIENCIAS FORENSES</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D094</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D094.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D095</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN DERECHO DE DAÑOS</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D095</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D095.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D096</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN EMERGENCIAS Y CATÁSTROFES</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias de la Salud</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D096</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D096.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D097</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN ENVEJECIMIENTO ACTIVO Y SALUD</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias de la Salud</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D097</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D097.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D098</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN GESTIÓN ADMINISTRATIVA</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D098</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D098.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D099</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN INVESTIGACIÓN EN CIENCIAS DE LA SALUD</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias de la Salud</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D099</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D099.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D100</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN NANOCIENCIA Y NANOTECNOLOGÍA MOLECULAR</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D100</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D100.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D101</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN NUTRICIÓN Y ALIMENTACIÓN</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias de la Salud</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D101</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D101.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D102</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN HISTORIA DEL MUNDO MEDITERRÁNEO Y SUS REGIONES. DE LA PREHISTORIA A LA EDAD MEDIA</nombre>
+          <tipo>1</tipo>
+          <area>Artes y Humanidades</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D102</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D102.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D103</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN DIRECCIÓN Y PLANIFICACIÓN DEL TURISMO</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D103</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D103.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D104</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN CIBERSEGURIDAD</nombre>
+          <tipo>1</tipo>
+          <area>Ingeniería y Arquitectura</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D104</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D104.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D105</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN INNOVACIÓN SOCIAL Y DINÁMICAS DE CAMBIO</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D105</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D105.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D106</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN TURISMO CULTURAL</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D106</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D106.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D107</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN COMUNICACIÓN DIGITAL</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D107</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D107.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D108</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN CONSERVACIÓN DE LA BIODIVERSIDAD Y RESTAURACIÓN DEL MEDIO MARINO Y TERRESTRE</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D108</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D108.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D109</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN CIENCIA DE DATOS</nombre>
+          <tipo>1</tipo>
+          <area>Ingeniería y Arquitectura</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D109</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D109.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D110</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN DESARROLLO DE SOFTWARE PARA DISPOSITIVOS MÓVILES</nombre>
+          <tipo>1</tipo>
+          <area>Ingeniería y Arquitectura</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D110</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D110.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D111</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN ELECTROQUÍMICA, CIENCIA Y TECNOLOGÍA</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D111</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D111.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D112</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN HISTORIA DE LA CIENCIA Y COMUNICACIÓN CIENTÍFICA</nombre>
+          <tipo>1</tipo>
+          <area>Artes y Humanidades</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D112</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D112.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D113</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN ESTUDIOS INGLESES AVANZADOS</nombre>
+          <tipo>1</tipo>
+          <area>Artes y Humanidades</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D113</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D113.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D114</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN INTELIGENCIA ARTIFICIAL</nombre>
+          <tipo>1</tipo>
+          <area>Ingeniería y Arquitectura</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D114</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D114.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D115</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN INGENIERÍA BIOMÉDICA</nombre>
+          <tipo>1</tipo>
+          <area>Ingeniería y Arquitectura</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D115</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D115.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D116</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN CÁLCULO Y MODELIZACIÓN CIENTÍFICA</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D116</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D116.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D117</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN ABOGACÍA Y PROCURA</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D117</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D117.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D118</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN PREVENCIÓN DE LA VIOLENCIA DE GÉNERO E INTERVENCIÓN DESDE UN ENFOQUE INTERDISCIPLINAR</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D118</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D118.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D119</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN NUEVAS TECNOLOGÍAS Y EFICIENCIA ENERGÉTICA EN EDIFICACIÓN</nombre>
+          <tipo>1</tipo>
+          <area>Ingeniería y Arquitectura</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D119</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D119.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D120</codigo>
+          <nombre>MÁSTER UNIVERSITARIO EN TRABAJO SOCIAL EN EL ÁMBITO SANITARIO</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias Sociales y Jurídicas</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D120</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D120.gif</imagen>
+        </ClaseTitulosUni>
+        <ClaseTitulosUni>
+          <codigo>D123</codigo>
+          <nombre>Máster Universitario en Optometría Avanzada y Salud Visual</nombre>
+          <tipo>1</tipo>
+          <area>Ciencias de la Salud</area>
+          <url>https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?pideplan=N&amp;plan=D123</url>
+          <imagen>https://www.ua.es/oia/imagenes/cab_web/D123.gif</imagen>
+        </ClaseTitulosUni>
+      </wstitulosuniResult>
+    </wstitulosuniResponse>
+  </soap:Body>
+</soap:Envelope>

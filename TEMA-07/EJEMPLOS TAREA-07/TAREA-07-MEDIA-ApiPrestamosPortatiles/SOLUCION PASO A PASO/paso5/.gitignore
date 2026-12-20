@@ -1,0 +1,5 @@
+/vendor/
+/datos/*.sqlite
+/datos/*.sqlite-journal
+/cache/*
+!/cache/.gitkeep

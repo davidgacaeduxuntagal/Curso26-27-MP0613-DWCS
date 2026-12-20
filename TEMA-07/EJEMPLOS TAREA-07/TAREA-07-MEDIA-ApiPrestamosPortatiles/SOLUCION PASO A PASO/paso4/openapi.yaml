@@ -1,0 +1,351 @@
+# Contrato de la API de préstamos de portátiles del IES de Rodeira (OpenAPI 3.0).
+# Se escribe ANTES que el código ("API first") y la API lo sirve en GET /openapi.yaml.
+# Para verlo con formato: pégalo en https://editor.swagger.io o abre el fichero en VS Code con la extensión
+# "OpenAPI (Swagger) Editor".
+openapi: 3.0.3
+info:
+  title: API de préstamos de portátiles
+  version: 1.0.0
+  description: |
+    El profesorado del IES de Rodeira reserva los portátiles de los carros A, B y C para una sesión de clase.
+    - Todas las rutas de /api/v1, salvo POST /api/v1/tokens, exigen `Authorization: Bearer <token>`.
+    - Los errores tienen el formato `application/problem+json` (RFC 9457).
+    - El rol `docente` solo ve, cambia y anula sus préstamos; el rol `tic` (coordinación TIC), todos.
+    - Cambiar o anular un préstamo exige `If-Match` con su ETag (control de concurrencia optimista).
+servers:
+  - url: http://127.0.0.1:8000
+    description: php -S 127.0.0.1:8000 -t public public/index.php
+
+tags:
+  - name: tokens
+    description: Iniciar y cerrar sesión
+  - name: portatiles
+    description: Portátiles de los carros (solo lectura)
+  - name: prestamos
+    description: Préstamos de un portátil en una fecha y una franja
+
+security:
+  - bearer: []
+
+paths:
+  /api/v1/tokens:
+    post:
+      tags: [tokens]
+      summary: Iniciar sesión (devuelve un token que caduca a las 2 horas)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [usuario, clave]
+              properties:
+                usuario: {type: string, example: uxia}
+                clave: {type: string, format: password, example: Uxia.2026}
+      responses:
+        '201':
+          description: Sesión iniciada
+          headers:
+            Location: {schema: {type: string}, description: /api/v1/tokens/actual}
+            Cache-Control: {schema: {type: string}, description: no-store}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Sesion'}
+        '400': {$ref: '#/components/responses/JsonMalFormado'}
+        '401': {$ref: '#/components/responses/NoAutenticado'}
+        '415': {$ref: '#/components/responses/TipoNoAdmitido'}
+        '422': {$ref: '#/components/responses/DatosNoValidos'}
+
+  /api/v1/tokens/actual:
+    delete:
+      tags: [tokens]
+      summary: Cerrar sesión (el token de la petición deja de valer)
+      responses:
+        '204': {description: Sesión cerrada}
+        '401': {$ref: '#/components/responses/NoAutenticado'}
+
+  /api/v1/portatiles:
+    get:
+      tags: [portatiles]
+      summary: Lista paginada de portátiles
+      parameters:
+        - {name: estado, in: query, schema: {type: string, enum: [disponible, averiado, retirado]}}
+        - {name: carro, in: query, schema: {type: string, pattern: '^[A-Z]$'}, example: B}
+        - name: orden
+          in: query
+          description: Campo por el que se ordena; con "-" delante, de mayor a menor
+          schema: {type: string, enum: [codigo, -codigo, modelo, -modelo, carro, -carro], default: codigo}
+        - $ref: '#/components/parameters/Pagina'
+        - $ref: '#/components/parameters/PorPagina'
+      responses:
+        '200':
+          description: Una página de portátiles
+          headers:
+            X-Total-Count: {$ref: '#/components/headers/XTotalCount'}
+            Link: {$ref: '#/components/headers/Link'}
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  datos: {type: array, items: {$ref: '#/components/schemas/Portatil'}}
+                  paginacion: {$ref: '#/components/schemas/Paginacion'}
+        '400': {$ref: '#/components/responses/ParametrosNoValidos'}
+        '401': {$ref: '#/components/responses/NoAutenticado'}
+
+  /api/v1/portatiles/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      tags: [portatiles]
+      summary: Un portátil
+      parameters:
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: El portátil
+          headers:
+            ETag: {$ref: '#/components/headers/ETag'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Portatil'}
+        '304': {description: No ha cambiado desde la versión del If-None-Match (sin cuerpo)}
+        '401': {$ref: '#/components/responses/NoAutenticado'}
+        '404': {$ref: '#/components/responses/NoEncontrado'}
+
+  /api/v1/prestamos:
+    get:
+      tags: [prestamos]
+      summary: Lista paginada de préstamos (los míos; con el rol tic, todos)
+      parameters:
+        - {name: fecha, in: query, schema: {type: string, format: date}, example: '2027-01-12'}
+        - $ref: '#/components/parameters/Pagina'
+        - $ref: '#/components/parameters/PorPagina'
+      responses:
+        '200':
+          description: Una página de préstamos, por fecha y franja
+          headers:
+            X-Total-Count: {$ref: '#/components/headers/XTotalCount'}
+            Link: {$ref: '#/components/headers/Link'}
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  datos: {type: array, items: {$ref: '#/components/schemas/Prestamo'}}
+                  paginacion: {$ref: '#/components/schemas/Paginacion'}
+        '400': {$ref: '#/components/responses/ParametrosNoValidos'}
+        '401': {$ref: '#/components/responses/NoAutenticado'}
+    post:
+      tags: [prestamos]
+      summary: Pedir un portátil para una sesión
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/DatosPrestamo'}
+      responses:
+        '201':
+          description: Préstamo creado
+          headers:
+            Location: {schema: {type: string}, description: '/api/v1/prestamos/{id}'}
+            ETag: {$ref: '#/components/headers/ETag'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Prestamo'}
+        '400': {$ref: '#/components/responses/JsonMalFormado'}
+        '401': {$ref: '#/components/responses/NoAutenticado'}
+        '409': {$ref: '#/components/responses/Ocupado'}
+        '415': {$ref: '#/components/responses/TipoNoAdmitido'}
+        '422': {$ref: '#/components/responses/DatosNoValidos'}
+
+  /api/v1/prestamos/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      tags: [prestamos]
+      summary: Un préstamo
+      parameters:
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: El préstamo
+          headers:
+            ETag: {$ref: '#/components/headers/ETag'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Prestamo'}
+        '304': {description: No ha cambiado (sin cuerpo)}
+        '401': {$ref: '#/components/responses/NoAutenticado'}
+        '403': {$ref: '#/components/responses/Prohibido'}
+        '404': {$ref: '#/components/responses/NoEncontrado'}
+    patch:
+      tags: [prestamos]
+      summary: Cambiar algunos datos de un préstamo (JSON Merge Patch)
+      parameters:
+        - $ref: '#/components/parameters/IfMatch'
+      requestBody:
+        required: true
+        content:
+          application/merge-patch+json:
+            schema: {$ref: '#/components/schemas/CambiosPrestamo'}
+          application/json:
+            schema: {$ref: '#/components/schemas/CambiosPrestamo'}
+      responses:
+        '200':
+          description: Préstamo cambiado (con su ETag nuevo)
+          headers:
+            ETag: {$ref: '#/components/headers/ETag'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Prestamo'}
+        '400': {$ref: '#/components/responses/JsonMalFormado'}
+        '401': {$ref: '#/components/responses/NoAutenticado'}
+        '403': {$ref: '#/components/responses/Prohibido'}
+        '404': {$ref: '#/components/responses/NoEncontrado'}
+        '409': {$ref: '#/components/responses/Ocupado'}
+        '412': {$ref: '#/components/responses/VersionAntigua'}
+        '415': {$ref: '#/components/responses/TipoNoAdmitido'}
+        '422': {$ref: '#/components/responses/DatosNoValidos'}
+        '428': {$ref: '#/components/responses/FaltaIfMatch'}
+    delete:
+      tags: [prestamos]
+      summary: Anular un préstamo
+      parameters:
+        - $ref: '#/components/parameters/IfMatch'
+      responses:
+        '204': {description: Préstamo anulado}
+        '401': {$ref: '#/components/responses/NoAutenticado'}
+        '403': {$ref: '#/components/responses/Prohibido'}
+        '404': {$ref: '#/components/responses/NoEncontrado'}
+        '412': {$ref: '#/components/responses/VersionAntigua'}
+        '428': {$ref: '#/components/responses/FaltaIfMatch'}
+
+components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+      description: Token de POST /api/v1/tokens (64 caracteres hexadecimales)
+
+  parameters:
+    Id: {name: id, in: path, required: true, schema: {type: integer, minimum: 1}}
+    Pagina: {name: page, in: query, schema: {type: integer, minimum: 1, default: 1}}
+    PorPagina: {name: per_page, in: query, schema: {type: integer, minimum: 1, maximum: 50, default: 10}}
+    IfNoneMatch: {name: If-None-Match, in: header, schema: {type: string}, description: ETag de la copia que ya tiene el cliente}
+    IfMatch: {name: If-Match, in: header, required: true, schema: {type: string}, description: ETag de la versión que leyó el cliente}
+
+  headers:
+    ETag: {schema: {type: string}, description: 'Versión del recurso, p. ej. "3f1c9a0b5e7d2c4a6b8e"'}
+    XTotalCount: {schema: {type: integer}, description: Número total de elementos con esos filtros}
+    Link: {schema: {type: string}, description: 'Enlaces first, prev, next y last: </api/v1/portatiles?page=2&per_page=5>; rel="next"'}
+
+  schemas:
+    Sesion:
+      type: object
+      properties:
+        token: {type: string, example: 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08}
+        tipo: {type: string, example: Bearer}
+        caduca: {type: string, format: date-time}
+        usuario:
+          type: object
+          properties:
+            id: {type: integer}
+            nombre: {type: string, example: Uxía Rodal}
+            rol: {type: string, enum: [docente, tic]}
+    Portatil:
+      type: object
+      properties:
+        id: {type: integer, example: 6}
+        codigo: {type: string, example: B-01}
+        carro: {type: string, example: B}
+        modelo: {type: string, example: HP ProBook 440}
+        estado: {type: string, enum: [disponible, averiado, retirado]}
+    DatosPrestamo:
+      type: object
+      required: [portatil_id, fecha, franja, grupo]
+      properties:
+        portatil_id: {type: integer, example: 5, description: Un portátil que existe y está disponible}
+        fecha: {type: string, format: date, example: '2027-01-18', description: 'De hoy a hoy + 30 días, de lunes a viernes'}
+        franja: {type: integer, minimum: 1, maximum: 6, example: 3, description: 'Sesión: 1 08:45, 2 09:35, 3 10:25, 4 11:45, 5 12:35, 6 13:25'}
+        grupo: {type: string, minLength: 2, maxLength: 30, example: 1º DAW}
+        observaciones: {type: string, maxLength: 200, default: ''}
+    CambiosPrestamo:
+      description: Solo los campos que cambian; el resultado se valida como al crear
+      type: object
+      properties:
+        portatil_id: {type: integer}
+        fecha: {type: string, format: date}
+        franja: {type: integer, minimum: 1, maximum: 6}
+        grupo: {type: string}
+        observaciones: {type: string, nullable: true}
+    Prestamo:
+      type: object
+      properties:
+        id: {type: integer, example: 7}
+        portatil_id: {type: integer, example: 5}
+        portatil: {type: string, example: A-05}
+        usuario_id: {type: integer, example: 2}
+        profesor: {type: string, example: Uxía Rodal}
+        fecha: {type: string, format: date, example: '2027-01-18'}
+        franja: {type: integer, example: 3}
+        horario: {type: string, example: '10:25-11:15'}
+        grupo: {type: string, example: 1º DAW}
+        observaciones: {type: string, example: Prácticas de PHP}
+    Paginacion:
+      type: object
+      properties:
+        pagina: {type: integer}
+        por_pagina: {type: integer}
+        total: {type: integer}
+        paginas: {type: integer}
+    Problema:
+      description: Error con el formato application/problem+json (RFC 9457)
+      type: object
+      properties:
+        type: {type: string, example: about:blank}
+        title: {type: string, example: Datos no válidos}
+        status: {type: integer, example: 422}
+        detail: {type: string}
+        errors:
+          type: object
+          description: Un mensaje por cada campo o parámetro que no es válido
+          additionalProperties: {type: string}
+          example: {fecha: Los portátiles se prestan de lunes a viernes}
+
+  responses:
+    JsonMalFormado:
+      description: El cuerpo no es un objeto JSON válido
+      content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problema'}}}
+    ParametrosNoValidos:
+      description: Algún parámetro de la consulta no es válido (errors, uno por parámetro)
+      content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problema'}}}
+    NoAutenticado:
+      description: Falta el token, no es válido o ha caducado (o usuario y contraseña incorrectos)
+      headers:
+        WWW-Authenticate: {schema: {type: string}, description: 'Bearer realm="prestamos"'}
+      content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problema'}}}
+    Prohibido:
+      description: El préstamo es de otro profesor
+      content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problema'}}}
+    NoEncontrado:
+      description: No existe
+      content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problema'}}}
+    Ocupado:
+      description: El portátil ya está prestado en esa fecha y franja
+      content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problema'}}}
+    VersionAntigua:
+      description: El If-Match no coincide con el ETag actual (alguien lo cambió antes)
+      headers:
+        ETag: {$ref: '#/components/headers/ETag'}
+      content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problema'}}}
+    TipoNoAdmitido:
+      description: El cuerpo no se ha enviado con Content-Type application/json
+      content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problema'}}}
+    DatosNoValidos:
+      description: Algún campo no es válido (errors, uno por campo)
+      content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problema'}}}
+    FaltaIfMatch:
+      description: Falta la cabecera If-Match
+      content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problema'}}}

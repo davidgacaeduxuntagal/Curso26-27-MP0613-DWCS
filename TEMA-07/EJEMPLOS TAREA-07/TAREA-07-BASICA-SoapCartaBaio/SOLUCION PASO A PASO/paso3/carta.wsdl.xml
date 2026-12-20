@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  TAREA-07 BÁSICA: La carta del Bar Baio por SOAP
+  carta.wsdl.xml: el WSDL del servicio, escrito a mano. Estilo rpc/literal:
+    - rpc: el Body lleva un elemento con el nombre de la operación (getPlatos) y dentro un elemento por
+      parámetro (<categoria>); la respuesta, getPlatosResponse con un elemento <return>.
+    - literal: el XML sigue tal cual los tipos de <types> (XML Schema), sin atributos xsi:type.
+  Léelo de abajo arriba: service (dónde) -> binding (cómo) -> portType (qué operaciones)
+  -> message (parámetros y resultado) -> types (tipos complejos).
+  La extensión .xml es solo para que el editor lo coloree: el cliente lo pide en servicio.php?wsdl.
+-->
+<definitions name="CartaBaio"
+  targetNamespace="urn:bar-baio"
+  xmlns:tns="urn:bar-baio"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+  xmlns="http://schemas.xmlsoap.org/wsdl/">
+
+  <!-- types: los tipos complejos en XML Schema: Plato, ListaPlatos y ListaCategorias -->
+  <types>
+    <xsd:schema targetNamespace="urn:bar-baio">
+      <!-- Un plato. maxOccurs="unbounded": puede haber varios <alergeno> (o ninguno: minOccurs="0") -->
+      <xsd:complexType name="Plato">
+        <xsd:sequence>
+          <xsd:element name="codigo" type="xsd:string"/>
+          <xsd:element name="nombre" type="xsd:string"/>
+          <xsd:element name="precio" type="xsd:float"/>
+          <xsd:element name="alergeno" type="xsd:string" minOccurs="0" maxOccurs="unbounded"/>
+          <xsd:element name="disponible" type="xsd:boolean"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <!-- La lista de platos de una categoría: cero o más elementos <plato> de tipo Plato -->
+      <xsd:complexType name="ListaPlatos">
+        <xsd:sequence>
+          <xsd:element name="plato" type="tns:Plato" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <!-- La lista de categorías: cero o más elementos <categoria> con su nombre -->
+      <xsd:complexType name="ListaCategorias">
+        <xsd:sequence>
+          <xsd:element name="categoria" type="xsd:string" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+      </xsd:complexType>
+    </xsd:schema>
+  </types>
+
+  <!-- message: los parámetros (Entrada) y el resultado (Salida) de getCategorias y getPlatos -->
+  <message name="getCategoriasEntrada"/>
+  <message name="getCategoriasSalida">
+    <part name="return" type="tns:ListaCategorias"/>
+  </message>
+  <message name="getPlatosEntrada">
+    <part name="categoria" type="xsd:string"/>
+  </message>
+  <message name="getPlatosSalida">
+    <part name="return" type="tns:ListaPlatos"/>
+  </message>
+  <!-- TODO: message: el parámetro y el resultado de getPrecio -->
+
+  <!-- portType: las operaciones del servicio, cada una con su mensaje de entrada y de salida -->
+  <portType name="CartaBaioPortType">
+    <operation name="getCategorias">
+      <input message="tns:getCategoriasEntrada"/>
+      <output message="tns:getCategoriasSalida"/>
+    </operation>
+    <operation name="getPlatos">
+      <input message="tns:getPlatosEntrada"/>
+      <output message="tns:getPlatosSalida"/>
+    </operation>
+    <!-- TODO: operación getPrecio -->
+  </portType>
+
+  <!-- binding: cómo viajan las operaciones: SOAP sobre HTTP, estilo rpc y codificación literal -->
+  <binding name="CartaBaioBinding" type="tns:CartaBaioPortType">
+    <soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="getCategorias">
+      <soap:operation soapAction="urn:bar-baio#getCategorias"/>
+      <input><soap:body use="literal" namespace="urn:bar-baio"/></input>
+      <output><soap:body use="literal" namespace="urn:bar-baio"/></output>
+    </operation>
+    <operation name="getPlatos">
+      <soap:operation soapAction="urn:bar-baio#getPlatos"/>
+      <input><soap:body use="literal" namespace="urn:bar-baio"/></input>
+      <output><soap:body use="literal" namespace="urn:bar-baio"/></output>
+    </operation>
+    <!-- TODO: binding de getPrecio -->
+  </binding>
+
+  <!-- service: dónde está el servicio (servicio.php cambia esta dirección por la suya al servir el WSDL) -->
+  <service name="CartaBaioService">
+    <port name="CartaBaioPort" binding="tns:CartaBaioBinding">
+      <soap:address location="http://127.0.0.1:8000/servicio.php"/>
+    </port>
+  </service>
+</definitions>

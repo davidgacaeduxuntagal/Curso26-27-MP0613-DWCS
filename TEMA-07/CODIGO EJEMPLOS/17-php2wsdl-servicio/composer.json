@@ -1,0 +1,27 @@
+{
+    "name": "mp0613/php2wsdl-servicio",
+    "description": "Servicio SOAP con el WSDL generado a partir de la clase con php2wsdl",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "IES de Rodeira - MP0613"
+        }
+    ],
+    "require": {
+        "php": ">=8.2",
+        "ext-soap": "*",
+        "php2wsdl/php2wsdl": "^0.7.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Clases\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "platform": {
+            "php": "8.2.12"
+        }
+    }
+}

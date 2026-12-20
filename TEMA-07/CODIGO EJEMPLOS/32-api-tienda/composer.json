@@ -1,0 +1,22 @@
+{
+    "name": "iesrodeira/api-rest-tienda",
+    "description": "API REST de la tienda (familias, productos, tiendas y stock de la base de datos proyecto)",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "authors": [{"name": "IES de Rodeira - MP0613"}],
+    "require": {
+        "php": ">=8.2",
+        "ext-pdo": "*",
+        "ext-json": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Api\\": "../09-comun-api/src/Api/",
+            "Tienda\\": "src/"
+        }
+    },
+    "config": {
+        "platform": { "php": "8.2.12" },
+        "optimize-autoloader": true
+    }
+}

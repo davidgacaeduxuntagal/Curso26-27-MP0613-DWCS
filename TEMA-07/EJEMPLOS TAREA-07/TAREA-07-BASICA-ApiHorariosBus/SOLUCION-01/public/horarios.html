@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bus urbano de Vilagarcía — Próximos autobuses</title>
+    <link rel="stylesheet" href="estilos.css">
+    <!-- defer: el script se ejecuta cuando la página ya está construida -->
+    <script src="horarios.js" defer></script>
+</head>
+<body>
+<header>
+    <h1>Bus urbano de Vilagarcía</h1>
+    <p>Próximos autobuses en cada parada, con los datos abiertos del concello.</p>
+</header>
+
+<main>
+    <!-- La página no envía el formulario al servidor: horarios.js pide los datos a la API con fetch -->
+    <form id="consulta">
+        <fieldset>
+            <legend>1. Elige la parada</legend>
+            <label>Línea
+                <select id="linea">
+                    <option value="">Todas las paradas</option>
+                </select>
+            </label>
+            <label>o busca por nombre
+                <input type="search" id="buscar" maxlength="40" placeholder="ravella, vilaxoan..." autocomplete="off">
+            </label>
+            <label>Parada
+                <select id="parada"></select>
+            </label>
+        </fieldset>
+        <fieldset>
+            <legend>2. ¿Cuándo?</legend>
+            <label>Día
+                <select id="dia">
+                    <option value="laborable">Laborable (de lunes a viernes)</option>
+                    <option value="sabado">Sábado</option>
+                    <option value="festivo">Domingo o festivo</option>
+                </select>
+            </label>
+            <label>Desde las
+                <input type="time" id="desde" required>
+            </label>
+        </fieldset>
+        <button type="submit">Ver los próximos autobuses</button>
+    </form>
+
+    <p id="mensaje" class="mensaje" role="status" hidden></p>
+
+    <section id="resultado" hidden>
+        <h2 id="titulo-resultado"></h2>
+        <table>
+            <thead>
+            <tr><th>Hora</th><th>Falta</th><th>Línea</th><th>Destino</th></tr>
+            </thead>
+            <tbody id="proximos"></tbody>
+        </table>
+    </section>
+</main>
+
+<footer>
+    Datos abiertos del Concello de Vilagarcía de Arousa (CC BY 4.0) ·
+    <a href="api/v1">API v1</a> · <a href="openapi.yaml">documentación OpenAPI</a>
+</footer>
+</body>
+</html>

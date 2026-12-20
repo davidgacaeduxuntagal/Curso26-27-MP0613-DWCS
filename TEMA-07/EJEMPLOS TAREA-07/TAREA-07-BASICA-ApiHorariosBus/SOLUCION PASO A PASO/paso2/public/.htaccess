@@ -1,0 +1,4 @@
+# Con Apache (XAMPP): las rutas que no son un fichero (/api/v1/lineas...) las atiende index.php
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [QSA,L]

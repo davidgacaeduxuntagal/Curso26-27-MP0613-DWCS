@@ -1,0 +1,22 @@
+// hello.proto — Contrato (simplificado) del servicio de pruebas público grpcb.in (https://grpcb.in).
+// Lo usa 51-grpc/grpc.php para hacer una llamada gRPC "de verdad" (HTTP/2) desde PHP con cURL.
+//    protoc --proto_path=proto --php_out=src proto/hello.proto
+syntax = "proto3";
+
+package hello;
+
+option php_namespace = "Externo\\Hello";
+option php_metadata_namespace = "Externo\\Hello\\Metadata";
+
+message HelloRequest {
+  string greeting = 1;
+}
+
+message HelloResponse {
+  string reply = 1;
+}
+
+service HelloService {
+  rpc SayHello (HelloRequest) returns (HelloResponse);
+  rpc LotsOfReplies (HelloRequest) returns (stream HelloResponse);
+}

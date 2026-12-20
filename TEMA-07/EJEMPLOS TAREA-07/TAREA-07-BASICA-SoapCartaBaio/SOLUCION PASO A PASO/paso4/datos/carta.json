@@ -1,0 +1,37 @@
+{
+    "bar": "Bar Baio",
+    "categorias": [
+        {
+            "nombre": "Raciones",
+            "platos": [
+                {"codigo": "RAC01", "nombre": "Pulpo á feira", "precio": 14.5, "alergenos": ["moluscos"], "disponible": true},
+                {"codigo": "RAC02", "nombre": "Zamburiñas a la plancha", "precio": 12, "alergenos": ["moluscos"], "disponible": false},
+                {"codigo": "RAC03", "nombre": "Pimientos de Padrón", "precio": 6.5, "alergenos": [], "disponible": true},
+                {"codigo": "RAC04", "nombre": "Croquetas caseras de lacón", "precio": 8, "alergenos": ["gluten", "lácteos", "huevo"], "disponible": true},
+                {"codigo": "RAC05", "nombre": "Raxo con patatas", "precio": 9.5, "alergenos": [], "disponible": true}
+            ]
+        },
+        {
+            "nombre": "Platos",
+            "platos": [
+                {"codigo": "PLA01", "nombre": "Caldo gallego", "precio": 5, "alergenos": [], "disponible": true},
+                {"codigo": "PLA02", "nombre": "Merluza a la gallega", "precio": 16, "alergenos": ["pescado"], "disponible": true},
+                {"codigo": "PLA03", "nombre": "Churrasco de ternera", "precio": 13.5, "alergenos": [], "disponible": true}
+            ]
+        },
+        {
+            "nombre": "Postres",
+            "platos": [
+                {"codigo": "POS01", "nombre": "Filloas con crema", "precio": 4, "alergenos": ["gluten", "lácteos", "huevo"], "disponible": true},
+                {"codigo": "POS02", "nombre": "Tarta de Santiago", "precio": 4.5, "alergenos": ["huevo", "frutos de cáscara"], "disponible": true},
+                {"codigo": "POS03", "nombre": "Queso de tetilla con membrillo", "precio": 4, "alergenos": ["lácteos"], "disponible": true}
+            ]
+        },
+        {
+            "nombre": "Menú infantil",
+            "platos": [
+                {"codigo": "INF01", "nombre": "Milanesa con patatas", "precio": 7.5, "alergenos": ["gluten", "huevo"], "disponible": true}
+            ]
+        }
+    ]
+}

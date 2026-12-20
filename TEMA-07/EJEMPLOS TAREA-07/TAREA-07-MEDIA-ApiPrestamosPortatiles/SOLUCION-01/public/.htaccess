@@ -1,0 +1,7 @@
+# Solo para Apache (XAMPP): con php -S no hace falta.
+# 1) La cabecera Authorization debe llegar a PHP (algunas configuraciones de Apache la quitan).
+# 2) Todas las peticiones que no son un fichero que existe van al controlador frontal index.php.
+RewriteEngine On
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [QSA,L]
