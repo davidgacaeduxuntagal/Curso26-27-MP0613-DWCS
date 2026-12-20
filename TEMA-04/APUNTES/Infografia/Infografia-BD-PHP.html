@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bases de datos con PHP · referencia rápida</title>
+<style>
+@page { size: A3 landscape; margin: 8mm; }
+body { margin: 0 auto; max-width: 1560px; padding: 8px; background: #fff; }
+/* ===== Infografía (referencia rápida) ===== */
+.ig { font-family: Arial, Helvetica, sans-serif; font-size: 8.2pt; line-height: 1.32; color: #000; }
+.ig-titulo { background: #9999ff; border: 1px solid #5555cc; padding: 6px 10px; margin: 0 0 6px; display: flex; justify-content: space-between; align-items: baseline; }
+.ig-titulo b { font-size: 14pt; }
+.ig-titulo span { font-size: 9pt; font-style: italic; }
+.ig-flujo { column-count: 1; column-gap: 7px; }
+@media print { .ig { page-break-before: always; } }
+.ig-panel { border: 1px solid #888; background: #fff; break-inside: avoid; page-break-inside: avoid; display: inline-block; width: 100%; box-sizing: border-box; margin: 0 0 7px; }
+.ig-panel > h5 { margin: 0; padding: 3px 7px; font-size: 9.5pt; border-bottom: 1px solid #888; }
+.ig-panel > div { padding: 4px 7px 5px; }
+.ig-azul > h5 { background: #66ccff; } .ig-lila > h5 { background: #ccccff; } .ig-lima > h5 { background: #ccff66; }
+.ig-rosa > h5 { background: #ffccff; } .ig-amarillo > h5 { background: #ffffcc; } .ig-naranja > h5 { background: #ffcc99; }
+.ig-verde > h5 { background: #ccff99; } .ig-celeste > h5 { background: #ccffff; }
+.ig code { font-family: Consolas, "Courier New", monospace; font-size: 7.4pt; color: #000; font-weight: normal; background: none; }
+.ig .bloque { display: block; background: #f6f6fb; border-left: 3px solid #9999ff; padding: 3px 5px; margin: 3px 0; white-space: normal; }
+.ig .bloque .c { color: #777; font-style: italic; }
+.ig .k { color: #000099; font-weight: bold; } .ig .n { color: #c25e00; } .ig .s { color: #cc0000; } .ig .v { color: #00008b; }
+.ig table { width: 100%; border-collapse: collapse; margin: 3px 0; font-size: 7.8pt; page-break-inside: avoid; }
+.ig th { background: #ececff; } .ig th, .ig td { border: 1px solid #bbb; padding: 1px 4px; vertical-align: top; text-align: left; }
+.ig ul { margin: 2px 0; padding-left: 15px; } .ig li { margin: 1px 0; }
+.ig .nota { font-size: 7.6pt; color: #333; margin: 3px 0 0; }
+.ig .ok { color: #2e6b00; font-weight: bold; } .ig .mal { color: #b00000; font-weight: bold; }
+.ig .flujo { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; margin: 2px 0 4px; }
+.ig .flujo span { border: 1px solid #888; border-radius: 4px; padding: 1px 5px; background: #ffffcc; font-weight: bold; }
+.ig .flujo i { font-style: normal; color: #555; }
+.ig .arbol { font-family: Consolas, monospace; font-size: 7.8pt; line-height: 1.25; }
+.ig-pie { text-align: center; font-size: 7.5pt; color: #555; margin-top: 5px; }
+
+.ig { font-size: 8.6pt; page-break-before: auto !important; } .ig-flujo { column-count: 3; column-gap: 9px; }
+</style></head><body>
+<div class="ig">
+<div class="ig-titulo"><b>Bases de datos con PHP · referencia rápida</b><span>PDO y MySQLi · PHP 8.2 → 8.6 · MySQL / MariaDB</span></div>
+<div class="ig-flujo">
+
+<div class="ig-panel ig-azul"><h5>1 · Conectar y cerrar</h5><div>
+<b>PDO</b> (cualquier gestor, solo objetos)
+<code class="bloque"><span class="v">$pdo</span> = <span class="k">new</span> PDO(<span class="s">"mysql:host=localhost;port=3306;dbname=proyecto;charset=utf8mb4"</span>, <span class="s">"gestor"</span>, <span class="s">"secreto"</span>, [<br>
+&nbsp;&nbsp;<span class="n">PDO::ATTR_ERRMODE</span> =&gt; <span class="n">PDO::ERRMODE_EXCEPTION</span>,&nbsp;&nbsp;<span class="c">// por defecto desde 8.0</span><br>
+&nbsp;&nbsp;<span class="n">PDO::ATTR_DEFAULT_FETCH_MODE</span> =&gt; <span class="n">PDO::FETCH_ASSOC</span>,<br>
+&nbsp;&nbsp;<span class="n">PDO::ATTR_EMULATE_PREPARES</span> =&gt; <span class="k">false</span>]);<br>
+<span class="v">$pdo</span>-&gt;getAttribute(<span class="n">PDO::ATTR_SERVER_VERSION</span>); <span class="v">$pdo</span>-&gt;setAttribute(...);<br>
+<span class="v">$pdo</span> = <span class="k">null</span>;&nbsp;&nbsp;<span class="c">// cerrar · PDO::getAvailableDrivers()</span></code>
+<b>MySQLi</b> (solo MySQL/MariaDB, objetos o funciones)
+<code class="bloque">mysqli_report(<span class="n">MYSQLI_REPORT_ERROR</span> | <span class="n">MYSQLI_REPORT_STRICT</span>); <span class="c">// por defecto desde 8.1</span><br>
+<span class="v">$db</span> = <span class="k">new</span> mysqli(<span class="s">"localhost"</span>, <span class="s">"gestor"</span>, <span class="s">"secreto"</span>, <span class="s">"proyecto"</span>, 3306);<br>
+<span class="v">$db</span>-&gt;set_charset(<span class="s">"utf8mb4"</span>); <span class="v">$db</span>-&gt;server_info; <span class="v">$db</span>-&gt;select_db(<span class="s">"otra"</span>);<br>
+<span class="v">$db</span>-&gt;close();&nbsp;&nbsp;<span class="c">// funciones: mysqli_connect(), mysqli_close($db)...</span></code>
+<p class="nota">PHP 8.4: <code>PDO::connect($dsn, ...)</code> devuelve un <code>Pdo\Mysql</code>. PHP 8.5: <code>PDO::MYSQL_ATTR_*</code> → <code>Pdo\Mysql::ATTR_*</code>.</p>
+</div></div>
+
+<div class="ig-panel ig-lila"><h5>2 · Ejecutar SQL sin datos del usuario</h5><div>
+<table><tr><th></th><th>PDO</th><th>MySQLi</th></tr>
+<tr><td>Acción (INSERT, UPDATE, DELETE)</td><td><code>$n = $pdo-&gt;exec($sql)</code> → filas afectadas</td><td><code>$db-&gt;query($sql)</code> → true<br><code>$db-&gt;affected_rows</code></td></tr>
+<tr><td>Selección (SELECT)</td><td><code>$st = $pdo-&gt;query($sql)</code> → PDOStatement</td><td><code>$r = $db-&gt;query($sql)</code> → mysqli_result</td></tr>
+<tr><td>Otras formas</td><td>—</td><td><code>query($sql, MYSQLI_USE_RESULT)</code><br><code>real_query()</code> + <code>store_result()</code> / <code>use_result()</code></td></tr>
+<tr><td>Liberar</td><td><code>$st = null</code></td><td><code>$r-&gt;free()</code></td></tr></table>
+<p class="nota"><span class="mal">✗</span> <code>if (!$pdo-&gt;exec(...))</code>: 0 filas no es un error → compara con <code>===</code> o usa excepciones.</p>
+</div></div>
+
+<div class="ig-panel ig-lima"><h5>3 · Leer los resultados</h5><div>
+<table><tr><th>PDO · <code>$st-&gt;fetch(MODO)</code></th><th>MySQLi · <code>$r-&gt;...</code></th><th>Devuelve cada fila como</th></tr>
+<tr><td><code>FETCH_ASSOC</code></td><td><code>fetch_assoc()</code></td><td>array asociativo</td></tr>
+<tr><td><code>FETCH_NUM</code></td><td><code>fetch_row()</code></td><td>array numérico</td></tr>
+<tr><td><code>FETCH_BOTH</code> (defecto)</td><td><code>fetch_array()</code> (BOTH)</td><td>array con los dos tipos de clave</td></tr>
+<tr><td><code>FETCH_OBJ</code></td><td><code>fetch_object()</code></td><td>objeto stdClass</td></tr>
+<tr><td><code>FETCH_CLASS</code> (+ <code>FETCH_PROPS_LATE</code>)</td><td><code>fetch_object(Clase::class)</code></td><td>objeto de tu clase</td></tr>
+<tr><td><code>bindColumn(1, $v)</code> + <code>FETCH_BOUND</code></td><td><code>bind_result($v)</code> + <code>fetch()</code></td><td>valores en variables</td></tr>
+<tr><td><code>FETCH_LAZY</code> · <code>FETCH_INTO</code></td><td>—</td><td>PDORow · objeto existente</td></tr>
+<tr><td><code>fetchAll(MODO)</code></td><td><code>fetch_all(MYSQLI_ASSOC)</code></td><td>todas las filas en un array</td></tr>
+<tr><td><code>fetchAll(FETCH_KEY_PAIR)</code></td><td>—</td><td><code>[col1 =&gt; col2]</code> (para un select)</td></tr>
+<tr><td><code>fetchAll(FETCH_COLUMN)</code> · <code>FETCH_GROUP</code></td><td>—</td><td>una columna · agrupadas por la 1.ª</td></tr>
+<tr><td><code>fetchColumn()</code></td><td><code>fetch_column()</code> (8.1)</td><td>un solo valor (COUNT, MAX...)</td></tr>
+<tr><td>sin más filas: <b>false</b></td><td>sin más filas: <b>null</b></td><td><code>num_rows</code> (MySQLi)</td></tr></table>
+<p class="nota"><code>while ($f = $st-&gt;fetch())</code> o <code>foreach ($st as $f)</code> · <code>foreach ($r as $f)</code> (8.0). DECIMAL llega como <b>cadena</b>; INT como int.</p>
+</div></div>
+
+
+<div class="ig-panel ig-amarillo"><h5>4 · Consultas preparadas (¡siempre con datos del usuario!)</h5><div>
+<div class="flujo"><span>prepare</span><i>→</i><span>bind (valores)</span><i>→</i><span>execute</span><i>→</i><span>fetch</span><i>→</i><span>close / null</span></div>
+<b>PDO</b> · marcadores <code>?</code> o <code>:nombre</code> (no mezclar)
+<code class="bloque"><span class="v">$st</span> = <span class="v">$pdo</span>-&gt;prepare(<span class="s">"SELECT * FROM productos WHERE familia = :f LIMIT :n"</span>);<br>
+<span class="v">$st</span>-&gt;bindValue(<span class="s">":f"</span>, <span class="v">$fam</span>); <span class="v">$st</span>-&gt;bindValue(<span class="s">":n"</span>, 10, <span class="n">PDO::PARAM_INT</span>);<br>
+<span class="v">$st</span>-&gt;execute();&nbsp;&nbsp;<span class="c">// o: $st-&gt;execute([":f" =&gt; $fam]) (todo como cadena)</span><br>
+<span class="v">$st</span>-&gt;rowCount(); <span class="v">$pdo</span>-&gt;lastInsertId();&nbsp;&nbsp;<span class="c">// filas afectadas · último id (cadena)</span></code>
+<table><tr><th>bindParam($p, $var)</th><th>bindValue($p, $valor)</th></tr>
+<tr><td>enlaza la <b>variable</b> (referencia): se lee al ejecutar</td><td>copia el <b>valor</b> al enlazar; admite literales</td></tr></table>
+Tipos: <code>PDO::PARAM_STR</code> (defecto) · <code>PARAM_INT</code> · <code>PARAM_BOOL</code> · <code>PARAM_NULL</code>
+<p style="margin:4px 0 0"><b>MySQLi</b> · solo <code>?</code></p>
+<code class="bloque"><span class="v">$st</span> = <span class="v">$db</span>-&gt;prepare(<span class="s">"SELECT nombre, pvp FROM productos WHERE familia = ? AND pvp &lt; ?"</span>);<br>
+<span class="v">$st</span>-&gt;bind_param(<span class="s">"sd"</span>, <span class="v">$fam</span>, <span class="v">$max</span>);&nbsp;&nbsp;<span class="c">// i entero · d real · s cadena · b binario (¡variables!)</span><br>
+<span class="v">$st</span>-&gt;execute(); <span class="v">$r</span> = <span class="v">$st</span>-&gt;get_result();&nbsp;&nbsp;<span class="c">// o bind_result($a, $b) + while ($st-&gt;fetch())</span><br>
+<span class="v">$st</span>-&gt;affected_rows; <span class="v">$db</span>-&gt;insert_id; <span class="v">$st</span>-&gt;close();<br>
+<span class="v">$st</span>-&gt;execute([<span class="v">$fam</span>, <span class="v">$max</span>]);&nbsp;&nbsp;<span class="c">// PHP 8.1</span><br>
+<span class="v">$r</span> = <span class="v">$db</span>-&gt;execute_query(<span class="v">$sql</span>, [<span class="v">$fam</span>]);&nbsp;&nbsp;<span class="c">// PHP 8.2: todo en una llamada</span></code>
+<ul><li><span class="mal">✗</span> <code>stmt_init()</code> + <code>prepare()</code>: obsoleto en PHP 8.6 → <code>$db-&gt;prepare()</code>.</li>
+<li><code>LIMIT</code>/<code>OFFSET</code> con PDO emulado: <code>bindValue(..., PDO::PARAM_INT)</code>.</li>
+<li>Sin emulación no se repite <code>:x</code> (HY093). Marcadores solo para <b>valores</b>: <code>ORDER BY</code> → lista blanca.</li></ul>
+</div></div>
+
+<div class="ig-panel ig-verde"><h5>5 · Transacciones (InnoDB)</h5><div>
+<code class="bloque"><span class="k">try</span> {<br>
+&nbsp;&nbsp;<span class="v">$pdo</span>-&gt;beginTransaction();&nbsp;&nbsp;&nbsp;&nbsp;<span class="c">// MySQLi: $db-&gt;begin_transaction() o autocommit(false)</span><br>
+&nbsp;&nbsp;<span class="c">// ... varias sentencias (SELECT ... FOR UPDATE bloquea las filas leídas)</span><br>
+&nbsp;&nbsp;<span class="v">$pdo</span>-&gt;commit();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c">// MySQLi: $db-&gt;commit()</span><br>
+} <span class="k">catch</span> (Throwable <span class="v">$e</span>) {<br>
+&nbsp;&nbsp;<span class="k">if</span> (<span class="v">$pdo</span>-&gt;inTransaction()) <span class="v">$pdo</span>-&gt;rollBack();&nbsp;&nbsp;<span class="c">// MySQLi: $db-&gt;rollback()</span><br>
+}</code>
+<p class="nota"><b>ACID</b>: atomicidad, consistencia, aislamiento, durabilidad. CREATE/ALTER/DROP hacen <i>commit</i> implícito. MyISAM no deshace nada. AUTO_INCREMENT no retrocede con rollback.</p>
+</div></div>
+
+
+<div class="ig-panel ig-naranja"><h5>6 · Errores y excepciones</h5><div>
+<code class="bloque"><span class="k">try</span> { ... <span class="k">throw new</span> InvalidArgumentException(<span class="s">"..."</span>, 7); ... }<br>
+<span class="k">catch</span> (PDOException | mysqli_sql_exception <span class="v">$e</span>) { ... }&nbsp;&nbsp;<span class="c">// del más concreto...</span><br>
+<span class="k">catch</span> (Throwable <span class="v">$e</span>) { error_log(<span class="v">$e</span>-&gt;getMessage()); }&nbsp;&nbsp;<span class="c">// ...al más general</span><br>
+<span class="k">finally</span> { <span class="c">/* siempre: liberar recursos */</span> }</code>
+<div class="arbol">Throwable<br>├─ Error: TypeError, ValueError, ArgumentCountError, DivisionByZeroError<br>└─ Exception: ErrorException, InvalidArgumentException, RangeException...<br>&nbsp;&nbsp;&nbsp;└─ RuntimeException: <b>PDOException</b>, <b>mysqli_sql_exception</b></div>
+<p class="nota">Métodos: <code>getMessage()</code> · <code>getCode()</code> · <code>getFile()</code> · <code>getLine()</code> · <code>getTraceAsString()</code> · <code>getPrevious()</code></p>
+<table><tr><th></th><th>PDOException</th><th>mysqli_sql_exception</th></tr>
+<tr><td>getCode()</td><td>SQLSTATE <code>'23000'</code> (cadena)</td><td>código MySQL <code>1062</code> (int)</td></tr>
+<tr><td>código MySQL</td><td><code>$e-&gt;errorInfo[1]</code></td><td><code>$e-&gt;getCode()</code></td></tr></table>
+<table><tr><th>Código</th><th>Significado</th><th>Código</th><th>Significado</th></tr>
+<tr><td>1045</td><td>usuario/clave incorrectos</td><td>1062</td><td>clave duplicada</td></tr>
+<tr><td>2002</td><td>servidor parado / host o puerto</td><td>1451</td><td>fila padre con hijas</td></tr>
+<tr><td>1049</td><td>BD desconocida</td><td>1452</td><td>clave ajena inexistente</td></tr>
+<tr><td>1146</td><td>tabla inexistente</td><td>4025</td><td>falla un CHECK (MariaDB)</td></tr></table>
+<table><tr><th>PDO::ATTR_ERRMODE</th><th>Qué hace</th></tr>
+<tr><td><code>ERRMODE_SILENT</code></td><td>devuelve false; mirar <code>errorInfo()</code></td></tr>
+<tr><td><code>ERRMODE_WARNING</code></td><td>además, aviso E_WARNING</td></tr>
+<tr><td><code>ERRMODE_EXCEPTION</code></td><td>lanza PDOException (<b>defecto</b>)</td></tr></table>
+<b>Errores de PHP</b>: <code>E_ERROR</code> · <code>E_WARNING</code> · <code>E_NOTICE</code> · <code>E_DEPRECATED</code> · <code>E_ALL</code><br>
+<code>error_reporting(E_ALL)</code> · php.ini: <code>display_errors=Off</code> y <code>log_errors=On</code> en producción<br>
+<code>set_error_handler(fn(int $nivel, string $msj, string $fich, int $linea): bool =&gt; ...)</code> · <code>restore_error_handler()</code><br>
+Avisos → excepciones: <code>throw new ErrorException($msj, 0, $nivel, $fich, $linea)</code><br>
+<span class="mal">PHP 8:</span> <code>10 / 0</code> lanza <b>DivisionByZeroError</b> (no es un aviso).
+</div></div>
+
+<div class="ig-panel ig-rosa"><h5>7 · Seguridad: lista de comprobación</h5><div>
+<ul>
+<li><span class="ok">✓</span> Datos del usuario → <b>consultas preparadas</b> (nunca concatenar en el SQL).</li>
+<li><span class="ok">✓</span> Toda salida con <code>htmlspecialchars($v, ENT_QUOTES, 'UTF-8')</code> (también <code>PHP_SELF</code>).</li>
+<li><span class="ok">✓</span> Validar <b>todo</b>: <code>filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT, ['options' =&gt; ['min_range' =&gt; 1]])</code>; los <i>hidden</i> y los <i>select</i> también se manipulan.</li>
+<li><span class="ok">✓</span> <code>header('Location: ...'); exit;</code> · POST → redirección → GET (<b>PRG</b>).</li>
+<li><span class="ok">✓</span> Borrar y modificar solo por <b>POST</b>. Comprobar que el id existe (<code>rowCount()</code>, <code>fetch() === false</code>).</li>
+<li><span class="ok">✓</span> Usuario de BD propio con permisos mínimos (<code>GRANT SELECT</code> si solo lee). Nunca <code>root</code>.</li>
+<li><span class="ok">✓</span> Mensajes técnicos a <code>error_log()</code>; al usuario, uno claro y genérico.</li>
+<li><span class="ok">✓</span> <code>utf8mb4</code> en la BD y en la conexión. Configuración en un único <code>config.php</code>.</li>
+</ul>
+</div></div>
+
+
+<div class="ig-panel ig-celeste"><h5>8 · SQL de bolsillo (MySQL / MariaDB)</h5><div>
+<code class="bloque"><span class="k">SELECT</span> t.nombre, <span class="k">SUM</span>(s.unidades) <span class="k">AS</span> total <span class="k">FROM</span> stocks s<br>
+&nbsp;&nbsp;<span class="k">INNER JOIN</span> tiendas t <span class="k">ON</span> s.tienda = t.id&nbsp;&nbsp;<span class="c">-- LEFT JOIN: también sin pareja</span><br>
+&nbsp;&nbsp;<span class="k">WHERE</span> s.unidades &gt; 0 <span class="k">GROUP BY</span> t.id, t.nombre <span class="k">HAVING</span> total &gt; 10<br>
+&nbsp;&nbsp;<span class="k">ORDER BY</span> total <span class="k">DESC LIMIT</span> 10 <span class="k">OFFSET</span> 20;<br>
+<span class="k">INSERT INTO</span> t (a, b) <span class="k">VALUES</span> (?, ?); <span class="k">UPDATE</span> t <span class="k">SET</span> a = ? <span class="k">WHERE</span> id = ?;<br>
+<span class="k">DELETE FROM</span> t <span class="k">WHERE</span> id = ?;&nbsp;&nbsp;<span class="c">-- ¡sin WHERE afecta a todas!</span></code>
+<p class="nota"><code>LIKE '%texto%'</code> · <code>IN (1, 3)</code> · <code>BETWEEN a AND b</code> (incluye los extremos) · <code>IS NULL</code> · <code>DISTINCT</code><br>
+Agregadas: <code>COUNT(*)</code> <code>COUNT(col)</code> <code>SUM</code> <code>AVG</code> <code>MAX</code> <code>MIN</code> (ignoran NULL) · <code>ROUND</code> <code>CONCAT</code> <code>UPPER</code> <code>SUBSTRING</code> <code>CHAR_LENGTH</code> <code>NOW()</code></p>
+<code class="bloque"><span class="k">CREATE DATABASE</span> proyecto <span class="k">CHARACTER SET</span> utf8mb4 <span class="k">COLLATE</span> utf8mb4_unicode_ci;<br>
+<span class="k">CREATE USER IF NOT EXISTS</span> <span class="s">'gestor'</span>@<span class="s">'localhost'</span> <span class="k">IDENTIFIED BY</span> <span class="s">'secreto'</span>;<br>
+<span class="k">GRANT ALL PRIVILEGES ON</span> proyecto.* <span class="k">TO</span> <span class="s">'gestor'</span>@<span class="s">'localhost'</span>;<br>
+<span class="k">START TRANSACTION</span>; ... <span class="k">COMMIT</span>; <span class="c">-- o ROLLBACK · SAVEPOINT p; ROLLBACK TO p;</span></code>
+</div></div>
+
+<div class="ig-panel ig-lila"><h5>9 · Herramientas</h5><div>
+<code>mysql -u gestor -p proyecto</code> (<code>-h</code> equipo, <code>-P 3307</code> puerto) · <code>mysql -u root -p &lt; script.sql</code><br>
+Dentro de <code>mysql</code>: <code>use bd;</code> <code>source f.sql</code> <code>help</code> <code>quit</code><br>
+<code>mysqladmin status</code> · <code>mysqladmin -u root create bd</code> · <code>mysqldump -u root -p bd &gt; copia.sql</code><br>
+phpMyAdmin (<code>http://localhost/phpmyadmin</code>): Estructura, SQL, Importar, Exportar, Diseñador · Workbench · HeidiSQL · DBeaver<br>
+Puerto por defecto <b>3306</b> · configuración en <code>my.cnf</code> / <code>my.ini</code> (<code>[mysqld]</code>, <code>[client]</code>)
+</div></div>
+
+<div class="ig-panel ig-azul"><h5>10 · Mapa de clases</h5><div>
+<table><tr><th>Clase</th><th>Para qué</th><th>Lo más usado</th></tr>
+<tr><td><b>PDO</b></td><td>conexión</td><td><code>prepare</code> <code>query</code> <code>exec</code> <code>beginTransaction</code> <code>commit</code> <code>rollBack</code> <code>inTransaction</code> <code>lastInsertId</code> <code>getAttribute</code> <code>setAttribute</code> <code>errorInfo</code></td></tr>
+<tr><td><b>PDOStatement</b></td><td>sentencia / resultados</td><td><code>bindParam</code> <code>bindValue</code> <code>bindColumn</code> <code>execute</code> <code>fetch</code> <code>fetchAll</code> <code>fetchColumn</code> <code>setFetchMode</code> <code>rowCount</code></td></tr>
+<tr><td><b>PDOException</b></td><td>error de PDO</td><td><code>getMessage</code> <code>getCode</code> <code>errorInfo</code></td></tr>
+<tr><td><b>mysqli</b></td><td>conexión</td><td><code>query</code> <code>prepare</code> <code>execute_query</code> <code>real_query</code> <code>set_charset</code> <code>select_db</code> <code>begin_transaction</code> <code>commit</code> <code>rollback</code> <code>autocommit</code> <code>close</code> · <code>affected_rows</code> <code>insert_id</code> <code>server_info</code></td></tr>
+<tr><td><b>mysqli_result</b></td><td>resultados</td><td><code>fetch_assoc</code> <code>fetch_row</code> <code>fetch_array</code> <code>fetch_object</code> <code>fetch_all</code> <code>fetch_column</code> <code>free</code> · <code>num_rows</code></td></tr>
+<tr><td><b>mysqli_stmt</b></td><td>sentencia preparada</td><td><code>bind_param</code> <code>execute</code> <code>get_result</code> <code>bind_result</code> <code>fetch</code> <code>close</code> · <code>affected_rows</code></td></tr>
+<tr><td><b>mysqli_sql_exception</b></td><td>error de MySQLi</td><td><code>getMessage</code> <code>getCode</code> <code>getSqlState</code></td></tr></table>
+</div></div>
+
+<div class="ig-panel ig-amarillo"><h5>11 · Qué cambió en cada versión de PHP</h5><div>
+<table>
+<tr><td><b>7.0</b></td><td>adiós a <code>mysql_*</code></td></tr>
+<tr><td><b>8.0</b></td><td>PDO en modo excepción · <code>foreach</code> sobre mysqli_result · <code>E_ALL</code> por defecto · <code>DivisionByZeroError</code></td></tr>
+<tr><td><b>8.1</b></td><td>MySQLi lanza excepciones · <code>execute([...])</code> · <code>fetch_column()</code> · tipos nativos en PDO · <code>never</code></td></tr>
+<tr><td><b>8.2</b></td><td><code>execute_query()</code> · sin <code>mysqli.reconnect</code> · propiedades dinámicas obsoletas</td></tr>
+<tr><td><b>8.4</b></td><td><code>Pdo\Mysql</code>, <code>PDO::connect()</code> · obsoletos <code>kill()</code>, <code>refresh()</code></td></tr>
+<tr><td><b>8.5</b></td><td><code>PDO::MYSQL_ATTR_*</code> → <code>Pdo\Mysql::ATTR_*</code></td></tr>
+<tr><td><b>8.6</b></td><td>obsoletos <code>stmt_init()</code> y <code>get_charset()</code></td></tr></table>
+</div></div>
+
+</div>
+<div class="ig-pie">MP0613 Desarrollo web en entorno servidor · IES de Rodeira · Comprobado con PHP 8.2 y MariaDB 10.4</div>
+</div>
+
+</body></html>

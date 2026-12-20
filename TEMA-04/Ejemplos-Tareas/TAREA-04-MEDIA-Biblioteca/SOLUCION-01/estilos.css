@@ -1,0 +1,14 @@
+/* estilos.css — Lo que Bootstrap no trae */
+body {
+    background: #f4f1ea;
+}
+
+table {
+    background: #fff;
+}
+
+/* préstamos retrasados en rojo */
+tr.retrasado td {
+    color: #b02a37;
+    font-weight: bold;
+}

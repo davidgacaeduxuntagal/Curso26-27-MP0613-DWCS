@@ -1,0 +1,30 @@
+/* estilos.css — Servicio técnico */
+body { font-family: system-ui, sans-serif; background: #eef2f5; color: #222; margin: 0; }
+nav { background: #1f3a52; color: #fff; padding: .7rem 1.5rem; display: flex; gap: 1.5rem; align-items: center; }
+nav a { color: #cfe3f5; text-decoration: none; }
+main { max-width: 900px; margin: 1.5rem auto; background: #fff; padding: 1.2rem 2rem 2rem; border-radius: 8px;
+       box-shadow: 0 1px 4px rgba(0, 0, 0, .15); }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.15rem; color: #1f3a52; margin-top: 1.6rem; border-bottom: 1px solid #ccd; padding-bottom: .2rem; }
+h3 { font-size: 1rem; margin: 0 0 .4rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: .4rem .6rem; border-bottom: 1px solid #ddd; text-align: left; }
+button { padding: .4rem .9rem; border: 1px solid #1f3a52; background: #1f3a52; color: #fff; border-radius: 4px;
+         cursor: pointer; }
+button.peligro { background: #fff; color: #b00020; border-color: #b00020; }
+.aviso { background: #fff4d6; border-left: 4px solid #d99a00; padding: .6rem .9rem; }
+.error { color: #b00020; margin: .1rem 0 .6rem; font-size: .9rem; }
+.falta { color: #b00020; font-weight: bold; }
+.contadores a { display: inline-block; margin: 0 .3rem .4rem 0; padding: .2rem .6rem; border: 1px solid #ccd;
+                border-radius: 1rem; text-decoration: none; color: #1f3a52; font-size: .9rem; }
+.contadores a.activo { background: #1f3a52; color: #fff; }
+.estado { padding: .15rem .6rem; border-radius: 1rem; font-size: .85rem; background: #ddd; white-space: nowrap; }
+.st1 { background: #e3e8ee; } .st2 { background: #fde9b8; } .st3 { background: #cfe3f5; } .st4 { background: #f9d0c4; }
+.st5 { background: #cfeccf; } .st6 { background: #b9dfb9; } .st7 { background: #ddd; text-decoration: line-through; }
+.datos { display: grid; grid-template-columns: 7rem 1fr; gap: .3rem .8rem; }
+.datos dt { color: #666; }
+.datos dd { margin: 0; }
+.ficha { background: #f7f9fb; border: 1px solid #dde3ea; border-radius: 6px; padding: .8rem 1rem; margin: .8rem 0; }
+.ficha label { display: block; margin: .5rem 0; }
+.ficha input:not([type="number"]), .ficha textarea, .ficha select { display: block; width: 100%; max-width: 30rem; padding: .35rem; }
+.ficha input[type="number"] { width: 4rem; }

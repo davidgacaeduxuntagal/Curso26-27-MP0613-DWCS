@@ -1,0 +1,19 @@
+/* estilos.css — Duelo en red */
+body { font-family: system-ui, sans-serif; background: #f0eef6; color: #222; margin: 0; }
+main { max-width: 720px; margin: 1.5rem auto; background: #fff; padding: 1.2rem 2rem 2rem; border-radius: 8px;
+       box-shadow: 0 1px 4px rgba(0, 0, 0, .15); }
+h1 { font-size: 1.5rem; border-bottom: 3px solid #5b3fa0; padding-bottom: .4rem; }
+h2 { font-size: 1.15rem; color: #5b3fa0; margin-top: 1.5rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: .4rem .6rem; border-bottom: 1px solid #ddd; text-align: left; }
+button { padding: .4rem .9rem; border: 1px solid #5b3fa0; background: #5b3fa0; color: #fff; border-radius: 4px;
+         cursor: pointer; }
+button.jugada { font-size: 1.3rem; padding: .8rem 1.2rem; margin-right: .6rem; background: #fff; color: #222; }
+button.jugada:hover { background: #ece6fa; }
+button.peligro { background: #fff; color: #b00020; border-color: #b00020; margin-top: 1.2rem; }
+.aviso { background: #fff4d6; border-left: 4px solid #d99a00; padding: .6rem .9rem; }
+.marcador { font-size: 1.4rem; text-align: center; background: #f6f3fc; padding: .6rem; border-radius: 6px; }
+.marcador strong { margin: 0 .8rem; color: #5b3fa0; }
+.final { font-size: 1.2rem; background: #e7f4e4; padding: .8rem 1rem; border-radius: 6px; }
+.ficha label { display: block; margin: .5rem 0; }
+.ficha input { display: block; width: 100%; max-width: 16rem; padding: .35rem; }
