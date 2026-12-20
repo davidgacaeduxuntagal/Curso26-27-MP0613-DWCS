@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programación orientada a objetos en PHP · referencia rápida</title>
+<style>
+@page { size: A3 landscape; margin: 8mm; }
+body { margin: 0 auto; max-width: 1560px; padding: 8px; background: #fff; }
+/* ===== Infografía (referencia rápida) ===== */
+.ig { font-family: Arial, Helvetica, sans-serif; font-size: 8.2pt; line-height: 1.32; color: #000; }
+.ig-titulo { background: #9999ff; border: 1px solid #5555cc; padding: 6px 10px; margin: 0 0 6px; display: flex; justify-content: space-between; align-items: baseline; }
+.ig-titulo b { font-size: 14pt; }
+.ig-titulo span { font-size: 9pt; font-style: italic; }
+.ig-flujo { column-count: 1; column-gap: 7px; }
+@media print { .ig { page-break-before: always; } .ig-lamina2 { page-break-before: always; } }
+.ig-lamina2 { margin-top: 10px; }
+.ig-panel { border: 1px solid #888; background: #fff; break-inside: avoid; page-break-inside: avoid; display: inline-block; width: 100%; box-sizing: border-box; margin: 0 0 7px; }
+.ig-panel > h5 { margin: 0; padding: 3px 7px; font-size: 9.5pt; border-bottom: 1px solid #888; }
+.ig-panel > div { padding: 4px 7px 5px; }
+.ig-azul > h5 { background: #66ccff; } .ig-lila > h5 { background: #ccccff; } .ig-lima > h5 { background: #ccff66; }
+.ig-rosa > h5 { background: #ffccff; } .ig-amarillo > h5 { background: #ffffcc; } .ig-naranja > h5 { background: #ffcc99; }
+.ig-verde > h5 { background: #ccff99; } .ig-celeste > h5 { background: #ccffff; }
+.ig code { font-family: Consolas, "Courier New", monospace; font-size: 7.4pt; color: #000; font-weight: normal; background: none; }
+.ig .bloque { display: block; background: #f6f6fb; border-left: 3px solid #9999ff; padding: 3px 5px; margin: 3px 0; white-space: normal; }
+.ig .bloque .c { color: #777; font-style: italic; }
+.ig .k { color: #000099; font-weight: bold; } .ig .n { color: #c25e00; } .ig .s { color: #cc0000; } .ig .v { color: #00008b; }
+.ig table { width: 100%; border-collapse: collapse; margin: 3px 0; font-size: 7.8pt; page-break-inside: avoid; }
+.ig th { background: #ececff; } .ig th, .ig td { border: 1px solid #bbb; padding: 1px 4px; vertical-align: top; text-align: left; }
+.ig ul { margin: 2px 0; padding-left: 15px; } .ig li { margin: 1px 0; }
+.ig .nota { font-size: 7.6pt; color: #333; margin: 3px 0 0; }
+.ig .ok { color: #2e6b00; font-weight: bold; } .ig .mal { color: #b00000; font-weight: bold; }
+.ig .flujo { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; margin: 2px 0 4px; }
+.ig .flujo span { border: 1px solid #888; border-radius: 4px; padding: 1px 5px; background: #ffffcc; font-weight: bold; }
+.ig .flujo i { font-style: normal; color: #555; }
+.ig .arbol { font-family: Consolas, monospace; font-size: 7.8pt; line-height: 1.25; }
+.ig-pie { text-align: center; font-size: 7.5pt; color: #555; margin-top: 5px; }
+
+.ig { font-size: 9.2pt; page-break-before: auto !important; } .ig-flujo { column-count: 3; column-gap: 9px; } .ig code { font-size: 8.3pt; } .ig table { font-size: 8.6pt; } .ig .nota { font-size: 8.6pt; }
+</style></head><body>
+<div class="ig">
+<div class="ig-titulo"><b>Programación orientada a objetos en PHP · referencia rápida (1)</b><span>PHP 8.2 → 8.5 · clases, objetos, encapsulación, estado, herencia, interfaces y traits</span></div>
+<div class="ig-flujo">
+
+<div class="ig-panel ig-azul"><h5>1 · Clases y objetos</h5><div>
+<code class="bloque"><span class="k">class</span> Producto {&nbsp;&nbsp;<span class="c">// un fichero por clase: Producto.php</span><br>
+&nbsp;&nbsp;<span class="k">public const</span> IVA = 0.21;<br>
+&nbsp;&nbsp;<span class="k">private string</span> <span class="v">$codigo</span> = <span class="s">''</span>;&nbsp;&nbsp;<span class="k">public float</span> <span class="v">$pvp</span> = 0.0;<br>
+&nbsp;&nbsp;<span class="k">public function</span> muestra(): <span class="k">void</span> { <span class="k">echo</span> <span class="v">$this</span>-&gt;codigo; }<br>
+}<br>
+<span class="v">$p</span> = <span class="k">new</span> Producto();&nbsp;&nbsp;<span class="v">$p</span>-&gt;pvp = 10;&nbsp;&nbsp;<span class="v">$p</span>-&gt;muestra();&nbsp;&nbsp;<span class="c">// sin $ en la propiedad</span><br>
+<span class="k">new</span> <span class="v">$clase</span>()&nbsp;&nbsp;Producto::<span class="k">class</span>&nbsp;&nbsp;(<span class="v">$o</span>-&gt;funcion)()&nbsp;&nbsp;<span class="v">$c</span>-&gt;direccion?-&gt;ciudad&nbsp;&nbsp;<span class="k">new</span> stdClass()</code>
+<p class="nota"><b>$this</b>: el objeto sobre el que se llama al método. Propiedades y métodos pueden llamarse igual. Composición: una propiedad con otro objeto.</p>
+</div></div>
+
+<div class="ig-panel ig-lila"><h5>2 · Encapsulación</h5><div>
+<table><tr><th>Modificador</th><th>Accesible desde</th></tr>
+<tr><td><code>public</code></td><td>cualquier sitio</td></tr>
+<tr><td><code>protected</code></td><td>la clase y sus hijas</td></tr>
+<tr><td><code>private</code></td><td>solo la clase (también otro objeto de la misma clase)</td></tr></table>
+<code class="bloque"><span class="k">public function</span> getCodigo(): <span class="k">string</span>&nbsp;&nbsp;<span class="k">public function</span> setCodigo(<span class="k">string</span> <span class="v">$c</span>): <span class="k">bool</span><br>
+<span class="k">public readonly float</span> <span class="v">$cantidad</span>;&nbsp;&nbsp;<span class="c">// se asigna una vez (8.1)</span><br>
+<span class="k">readonly class</span> Coordenadas { ... }&nbsp;&nbsp;<span class="c">// todas readonly (8.2)</span><br>
+#[AllowDynamicProperties]&nbsp;&nbsp;<span class="c">// propiedades dinámicas sin aviso</span></code>
+<p class="nota"><span class="mal">✗</span> Propiedad no declarada → <i>Deprecated</i> (8.2). Tipada sin valor → <i>must not be accessed before initialization</i>. Mejor métodos con sentido (<code>ingresar()</code>) que un setter por propiedad.</p>
+</div></div>
+
+<div class="ig-panel ig-lima"><h5>3 · Constructores, destructores y fábricas</h5><div>
+<code class="bloque"><span class="k">public function</span> __construct(<span class="k">private string</span> <span class="v">$nombre</span>, <span class="k">private string</span> <span class="v">$perfil</span> = <span class="s">'Público'</span>) {}<br>
+<span class="c">// promoción de propiedades (8.0): declara y asigna</span><br>
+<span class="k">new</span> Persona(perfil: <span class="s">'Privado'</span>, nombre: <span class="s">'Ana'</span>);&nbsp;&nbsp;<span class="c">// argumentos con nombre</span><br>
+<span class="k">private function</span> __construct(...)&nbsp;&nbsp;<span class="k">public static function</span> desdeFahrenheit(<span class="k">float</span> <span class="v">$g</span>): <span class="k">self</span> { <span class="k">return new self</span>(...); }<br>
+<span class="k">public function</span> __destruct()&nbsp;&nbsp;<span class="c">// al quedar sin referencias o al acabar</span></code>
+<p class="nota">Un solo constructor (sin sobrecarga): valores por defecto, argumentos con nombre o métodos de fábrica. Antes: <code>func_num_args() func_get_arg() func_get_args()</code>. Constructor con el nombre de la clase: no funciona desde 8.0.</p>
+</div></div>
+
+<div class="ig-panel ig-rosa"><h5>4 · Constantes y miembros estáticos</h5><div>
+<code class="bloque"><span class="k">const</span> USUARIO = <span class="s">'gestor'</span>;&nbsp;&nbsp;DB::USUARIO&nbsp;&nbsp;<span class="k">self</span>::USUARIO&nbsp;&nbsp;<span class="v">$obj</span>::USUARIO&nbsp;&nbsp;<span class="c">// sin $</span><br>
+<span class="k">private static int</span> <span class="v">$num</span> = 0;&nbsp;&nbsp;<span class="k">self</span>::<span class="v">$num</span>++;&nbsp;&nbsp;Producto::<span class="v">$num</span>&nbsp;&nbsp;<span class="c">// con $</span><br>
+<span class="k">public static function</span> nuevo(): <span class="k">void</span>&nbsp;&nbsp;Producto::nuevo();&nbsp;&nbsp;<span class="c">// sin $this</span></code>
+<p class="nota"><code>::</code> = operador de resolución de ámbito (<i>Paamayim Nekudotayim</i>). <span class="mal">✗</span> <code>Clase::metodoNoEstatico()</code> → Error (8.0). <span class="mal">✗</span> <code>$obj-&gt;estatica</code> no es la estática.</p>
+</div></div>
+
+<div class="ig-panel ig-amarillo"><h5>5 · Objetos en memoria, comparación y utilidades</h5><div>
+<code class="bloque"><span class="v">$a</span> = <span class="v">$p</span>;&nbsp;&nbsp;<span class="c">// el MISMO objeto (identificador)</span>&nbsp;&nbsp;<span class="v">$r</span> = &amp;<span class="v">$p</span>;&nbsp;&nbsp;<span class="c">// la misma variable</span><br>
+<span class="v">$c</span> = <span class="k">clone</span> <span class="v">$p</span>;&nbsp;&nbsp;<span class="k">public function</span> __clone(): <span class="k">void</span> { <span class="v">$this</span>-&gt;dir = <span class="k">clone</span> <span class="v">$this</span>-&gt;dir; }&nbsp;&nbsp;<span class="c">// copia profunda</span><br>
+<span class="v">$a</span> == <span class="v">$b</span>&nbsp;&nbsp;<span class="c">// misma clase y mismos valores</span>&nbsp;&nbsp;<span class="v">$a</span> === <span class="v">$b</span>&nbsp;&nbsp;<span class="c">// el mismo objeto</span><br>
+<span class="k">public function</span> __toString(): <span class="k">string</span>&nbsp;&nbsp;<span class="c">// echo $obj → Stringable</span><br>
+<span class="v">$p</span> <span class="k">instanceof</span> Producto&nbsp;&nbsp;<span class="k">function</span> f(Producto <span class="v">$p</span>): <span class="k">float</span>&nbsp;&nbsp;<span class="c">// TypeError si no</span></code>
+<p class="nota">Las funciones reciben el mismo objeto (sin <code>&amp;</code>). <code>get_class class_exists get_declared_classes class_alias get_class_methods method_exists get_class_vars get_object_vars property_exists</code> (las <code>get_*</code>: solo lo accesible desde donde se llama).</p>
+</div></div>
+
+<div class="ig-panel ig-celeste"><h5>6 · Mantener el estado: serialización</h5><div>
+<code class="bloque"><span class="v">$s</span> = serialize(<span class="v">$p</span>);&nbsp;&nbsp;<span class="v">$p</span> = unserialize(<span class="v">$s</span>, [<span class="s">'allowed_classes'</span> =&gt; [Producto::<span class="k">class</span>]]);<br>
+<span class="v">$_SESSION</span>[<span class="s">'p'</span>] = <span class="v">$p</span>;&nbsp;&nbsp;<span class="c">// se serializa solo</span><br>
+<span class="k">public function</span> __serialize(): <span class="k">array</span>&nbsp;&nbsp;<span class="k">public function</span> __unserialize(<span class="k">array</span> <span class="v">$d</span>): <span class="k">void</span><br>
+__sleep(): <span class="k">array</span>&nbsp;&nbsp;<span class="c">// nombres a guardar</span>&nbsp;&nbsp;__wakeup()&nbsp;&nbsp;<span class="c">// forma antigua</span><br>
+<span class="k">class</span> Libro <span class="k">implements</span> JsonSerializable { <span class="k">function</span> jsonSerialize(): <span class="k">mixed</span> }</code>
+<p class="nota">Se guardan las privadas; <b>no</b> las estáticas ni los recursos. Hace falta la clase al deserializar (si no: <code>__PHP_Incomplete_Class</code>). <span class="mal">✗</span> Nunca <code>unserialize</code> de datos del usuario sin <code>allowed_classes</code>: usa JSON.</p>
+</div></div>
+
+<div class="ig-panel ig-naranja"><h5>7 · Herencia, final y abstract</h5><div>
+<code class="bloque"><span class="k">class</span> TV <span class="k">extends</span> Producto {&nbsp;&nbsp;<span class="c">// de UNA sola clase</span><br>
+&nbsp;&nbsp;<span class="k">public function</span> __construct(<span class="k">array</span> <span class="v">$row</span>) { <span class="k">parent</span>::__construct(<span class="v">$row</span>); ... }<br>
+&nbsp;&nbsp;#[\Override] <span class="k">public function</span> muestra(): <span class="k">void</span> { <span class="k">parent</span>::muestra(); ... }&nbsp;&nbsp;<span class="c">// 8.3</span><br>
+}<br>
+<span class="k">final public function</span> precio()&nbsp;&nbsp;<span class="k">final class</span> Moneda&nbsp;&nbsp;<span class="c">// no se redefine / no se hereda</span><br>
+<span class="k">abstract class</span> Articulo { <span class="k">abstract public function</span> muestra(): <span class="k">void</span>; }&nbsp;&nbsp;<span class="c">// sin new</span></code>
+<p class="nota">Se hereda lo <code>public</code> y <code>protected</code>. Sin constructor propio se usa el del padre; con constructor propio, llamar a <code>parent::__construct()</code>. Redefinir: firma compatible. Errores de final/abstract: al compilar (no se capturan). <code>get_parent_class is_subclass_of class_parents</code>. <b>Polimorfismo</b>: cada objeto responde según su clase real.</p>
+</div></div>
+
+<div class="ig-panel ig-verde"><h5>8 · Interfaces y traits</h5><div>
+<code class="bloque"><span class="k">interface</span> MetodoPago { <span class="k">const</span> MONEDA = <span class="s">'EUR'</span>; <span class="k">public function</span> cobrar(<span class="k">float</span> <span class="v">$i</span>): <span class="k">string</span>; }<br>
+<span class="k">interface</span> Ofertable <span class="k">extends</span> Vendible, Countable {}<br>
+<span class="k">class</span> TV <span class="k">extends</span> Producto <span class="k">implements</span> iMuestra, Countable { ... }<br>
+<span class="k">trait</span> ConLog { <span class="k">private array</span> <span class="v">$log</span> = []; <span class="k">abstract protected function</span> prefijo(): <span class="k">string</span>; }<br>
+<span class="k">class</span> Pedido { <span class="k">use</span> ConFechas, ConLog { ConFechas::fechas <span class="k">insteadof</span> ConLog; ConLog::fechas <span class="k">as</span> resumen; } }</code>
+<table><tr><th>Interfaz de PHP</th><th>Método</th><th>Permite</th></tr>
+<tr><td><code>Countable</code></td><td><code>count(): int</code></td><td><code>count($obj)</code></td></tr>
+<tr><td><code>Stringable</code></td><td><code>__toString()</code></td><td><code>echo $obj</code></td></tr>
+<tr><td><code>JsonSerializable</code></td><td><code>jsonSerialize()</code></td><td><code>json_encode($obj)</code></td></tr>
+<tr><td><code>IteratorAggregate</code> / <code>Iterator</code></td><td><code>getIterator()</code> / 5</td><td><code>foreach</code></td></tr>
+<tr><td><code>ArrayAccess</code></td><td><code>offsetGet/Set/Exists/Unset</code></td><td><code>$obj['k']</code></td></tr></table>
+<p class="nota">Interfaz: métodos públicos sin código y constantes; sin propiedades (salvo con hooks, 8.4); varias por clase. <b>Interfaz</b> = lo que sabe hacer; <b>clase abstracta</b> = lo que es, con código común. Trait: código copiado, no es un tipo. <code>interface_exists get_declared_interfaces class_implements class_uses</code>.</p>
+</div></div>
+
+</div>
+<div class="ig-titulo ig-lamina2"><b>Programación orientada a objetos en PHP · referencia rápida (2)</b><span>static, métodos mágicos, tipos, excepciones, enums, namespaces, SPL, Reflection y atributos</span></div>
+<div class="ig-flujo">
+
+<div class="ig-panel ig-azul"><h5>9 · self, parent y static (late static binding)</h5><div>
+<table><tr><th></th><th>Se refiere a</th></tr>
+<tr><td><code>self::</code> · <code>__CLASS__</code></td><td>la clase donde está ESCRITO el código</td></tr>
+<tr><td><code>parent::</code></td><td>la clase padre de esa</td></tr>
+<tr><td><code>static::</code> · <code>static::class</code> · <code>get_called_class()</code></td><td>la clase con la que se LLAMÓ (o la del objeto)</td></tr></table>
+<code class="bloque"><span class="k">public static function</span> crear(<span class="k">array</span> <span class="v">$d</span>): <span class="k">static</span> { <span class="k">return new static</span>(); }&nbsp;&nbsp;<span class="c">// Cliente::crear() → Cliente</span><br>
+forward_static_call([<span class="s">'Coche'</span>, <span class="s">'f'</span>], ...)&nbsp;&nbsp;<span class="c">// conserva la clase de la llamada</span></code>
+</div></div>
+
+<div class="ig-panel ig-lila"><h5>10 · Métodos mágicos</h5><div>
+<table><tr><th>Método</th><th>Se ejecuta cuando...</th></tr>
+<tr><td><code>__construct</code> / <code>__destruct</code></td><td>se crea / se destruye el objeto</td></tr>
+<tr><td><code>__get($n)</code> / <code>__set($n, $v)</code></td><td>se lee / escribe una propiedad inaccesible o inexistente</td></tr>
+<tr><td><code>__isset($n)</code> / <code>__unset($n)</code></td><td><code>isset()</code> / <code>unset()</code> sobre ellas</td></tr>
+<tr><td><code>__call($m, $a)</code> / <code>__callStatic</code></td><td>se llama a un método inaccesible o inexistente</td></tr>
+<tr><td><code>__toString()</code></td><td>el objeto se usa como texto</td></tr>
+<tr><td><code>__invoke(...)</code></td><td>se usa como función: <code>$obj(...)</code>, <code>array_map($obj, ...)</code></td></tr>
+<tr><td><code>__clone()</code></td><td>se clona (sobre la copia)</td></tr>
+<tr><td><code>__serialize</code> / <code>__unserialize</code> (<code>__sleep</code> / <code>__wakeup</code>)</td><td><code>serialize</code> / <code>unserialize</code></td></tr>
+<tr><td><code>__debugInfo()</code> · <code>__set_state()</code></td><td><code>var_dump</code> · al ejecutar el código de <code>var_export</code></td></tr></table>
+<p class="nota">Más lentos y sin autocompletado: úsalos con moderación y lanza excepciones si piden algo que no existe.</p>
+</div></div>
+
+<div class="ig-panel ig-lima"><h5>11 · Declaraciones de tipos</h5><div>
+<code class="bloque"><span class="k">declare</span>(strict_types=1);&nbsp;&nbsp;<span class="c">// 1.ª sentencia: sin conversiones (solo int → float)</span><br>
+<span class="k">function</span> f(?<span class="k">string</span> <span class="v">$a</span>, <span class="k">int</span>|<span class="k">float</span> <span class="v">$b</span>, Countable&amp;Stringable <span class="v">$c</span>, (A&amp;B)|<span class="k">null</span> <span class="v">$d</span>): <span class="k">static</span><br>
+<span class="k">void</span>&nbsp;&nbsp;<span class="k">never</span>&nbsp;&nbsp;<span class="k">mixed</span>&nbsp;&nbsp;<span class="k">self</span>&nbsp;&nbsp;<span class="k">iterable</span>&nbsp;&nbsp;<span class="k">callable</span>&nbsp;&nbsp;<span class="k">object</span>&nbsp;&nbsp;<span class="k">null false true</span></code>
+<p class="nota">7.0 escalares y retorno · 7.1 <code>?T</code> <code>void</code> · 7.4 propiedades tipadas · 8.0 uniones <code>mixed</code> <code>static</code> · 8.1 intersecciones <code>never</code> · 8.2 DNF y <code>null false true</code> · 8.3 constantes tipadas. Si no se cumple: <b>TypeError</b>.</p>
+</div></div>
+
+<div class="ig-panel ig-rosa"><h5>12 · Excepciones</h5><div>
+<code class="bloque"><span class="k">try</span> { ... } <span class="k">catch</span> (InvalidArgumentException <span class="v">$e</span>) { ... } <span class="k">catch</span> (JsonException | RuntimeException <span class="v">$e</span>) { ... } <span class="k">finally</span> { ... }<br>
+<span class="k">throw new</span> TiendaException(<span class="s">'No se pudo guardar'</span>, 500, <span class="v">$previa</span>);&nbsp;&nbsp;<span class="v">$x</span> = <span class="v">$a</span> ?? <span class="k">throw new</span> ...;&nbsp;&nbsp;<span class="c">// 8.0</span><br>
+<span class="k">class</span> StockException <span class="k">extends</span> RuntimeException { ... }<br>
+<span class="v">$e</span>-&gt;getMessage() getCode() getPrevious() getFile() getLine() getTraceAsString()</code>
+<ul class="nota"><li><b>Throwable</b><ul>
+<li><b>Exception</b>: <code>LogicException</code> (<code>InvalidArgumentException DomainException LengthException OutOfRangeException</code>) · <code>RuntimeException</code> (<code>OutOfBoundsException UnexpectedValueException</code>) · <code>JsonException</code> · <code>PDOException</code></li>
+<li><b>Error</b>: <code>TypeError ValueError ArgumentCountError DivisionByZeroError</code></li></ul></li></ul>
+<p class="nota">catch del más concreto al más general. <code>finally</code> siempre se ejecuta.</p>
+</div></div>
+
+<div class="ig-panel ig-amarillo"><h5>13 · Enumeraciones (8.1)</h5><div>
+<code class="bloque"><span class="k">enum</span> Palo { <span class="k">case</span> Oros; <span class="k">case</span> Copas; }&nbsp;&nbsp;<span class="c">// pura</span><br>
+<span class="k">enum</span> Estado: <span class="k">string</span> <span class="k">implements</span> X { <span class="k">case</span> Pagado = <span class="s">'pagado'</span>; <span class="k">const</span> DEF = <span class="k">self</span>::Pagado; <span class="k">public function</span> etiqueta(): <span class="k">string</span> { <span class="k">return match</span> (<span class="v">$this</span>) {...}; } }<br>
+Estado::Pagado-&gt;name&nbsp;&nbsp;-&gt;value&nbsp;&nbsp;Estado::cases()&nbsp;&nbsp;Estado::from(<span class="s">'x'</span>) <span class="c">// ValueError</span>&nbsp;&nbsp;Estado::tryFrom(<span class="s">'x'</span>) <span class="c">// null</span></code>
+<p class="nota">Casos únicos (<code>===</code>), sin <code>new</code> ni herencia; <code>json_encode</code> escribe el valor.</p>
+</div></div>
+
+<div class="ig-panel ig-celeste"><h5>14 · Espacios de nombres y autoload</h5><div>
+<code class="bloque"><span class="k">namespace</span> Tienda\Servicio;&nbsp;&nbsp;<span class="c">// 1.ª sentencia</span><br>
+<span class="k">use</span> Tienda\Modelo\{Cliente, Producto};&nbsp;&nbsp;<span class="k">use</span> Almacen\Producto <span class="k">as</span> ProductoAlmacen;<br>
+<span class="k">new</span> \DateTime()&nbsp;&nbsp;<span class="k">implements</span> \Countable&nbsp;&nbsp;<span class="c">// clases globales con \</span><br>
+spl_autoload_register(<span class="k">function</span> (<span class="k">string</span> <span class="v">$c</span>) { <span class="k">require</span> <span class="k">__DIR__</span> . <span class="s">'/src/'</span> . str_replace(<span class="s">'\\'</span>, <span class="s">'/'</span>, <span class="v">$c</span>) . <span class="s">'.php'</span>; });<br>
+{ <span class="s">"autoload"</span>: { <span class="s">"psr-4"</span>: { <span class="s">"Tienda\\"</span>: <span class="s">"src/Tienda/"</span> } } }&nbsp;&nbsp;<span class="k">require</span> <span class="s">'vendor/autoload.php'</span>;</code>
+<p class="nota"><code>use</code> no carga nada. PSR-4: espacio de nombres = carpetas. <code>spl_autoload_functions spl_autoload_unregister</code>. <span class="mal">✗</span> <code>__autoload()</code> eliminada (8.0).</p>
+</div></div>
+
+<div class="ig-panel ig-naranja"><h5>15 · SPL: iteradores, estructuras y generadores</h5><div>
+<p class="nota"><code>foreach</code> sobre un <code>Iterator</code>: <code>rewind → valid → current → key → (cuerpo) → next → valid…</code></p>
+<code class="bloque"><span class="k">class</span> C <span class="k">implements</span> IteratorAggregate { <span class="k">function</span> getIterator(): Iterator { <span class="k">return new</span> ArrayIterator(<span class="v">$this</span>-&gt;datos); } }<br>
+<span class="k">function</span> lineas(<span class="k">string</span> <span class="v">$f</span>): Generator { ... <span class="k">yield</span> <span class="v">$n</span> =&gt; <span class="v">$linea</span>; }&nbsp;&nbsp;<span class="k">yield from</span> [...]&nbsp;&nbsp;<span class="v">$gen</span>-&gt;send(<span class="v">$v</span>)<br>
+iterator_to_array(<span class="v">$it</span>, <span class="k">false</span>)&nbsp;&nbsp;<span class="k">new</span> LimitIterator(<span class="v">$it</span>, <span class="v">$desde</span>, <span class="v">$cuantos</span>)&nbsp;&nbsp;<span class="k">new</span> CallbackFilterIterator(<span class="v">$it</span>, <span class="k">fn</span>(<span class="v">$v</span>) =&gt; ...)</code>
+<p class="nota"><code>ArrayIterator ArrayObject AppendIterator FilterIterator NoRewindIterator RecursiveIteratorIterator SplFileObject SimpleXMLIterator</code> · estructuras: <code>SplStack</code> (push/pop) <code>SplQueue</code> (enqueue/dequeue) <code>SplObjectStorage</code>. Generador: no se ejecuta hasta recorrerlo; memoria mínima.</p>
+</div></div>
+
+<div class="ig-panel ig-verde"><h5>16 · Reflection API y atributos</h5><div>
+<code class="bloque"><span class="v">$r</span> = <span class="k">new</span> ReflectionClass(Autor::<span class="k">class</span>);&nbsp;&nbsp;<span class="v">$r</span>-&gt;getMethods() getProperties() getConstructor()-&gt;getParameters()<br>
+<span class="v">$r</span>-&gt;getMethod(<span class="s">'publicar'</span>)-&gt;invoke(<span class="v">$obj</span>)&nbsp;&nbsp;<span class="v">$r</span>-&gt;getProperty(<span class="s">'nombre'</span>)-&gt;getValue(<span class="v">$obj</span>)&nbsp;&nbsp;-&gt;setValue(<span class="v">$obj</span>, <span class="v">$v</span>)&nbsp;&nbsp;-&gt;newInstanceArgs([...])<br>
+#[Attribute(Attribute::<span class="n">TARGET_PROPERTY</span> | Attribute::<span class="n">IS_REPEATABLE</span>)] <span class="k">final class</span> Longitud { ... }<br>
+<span class="k">public function</span> __construct(#[Requerido, Longitud(min: 2)] <span class="k">public string</span> <span class="v">$nombre</span>) {}<br>
+<span class="v">$prop</span>-&gt;getAttributes(Regla::<span class="k">class</span>, ReflectionAttribute::<span class="n">IS_INSTANCEOF</span>)&nbsp;&nbsp;-&gt;getName() getArguments() newInstance()</code>
+<p class="nota">Clases: <code>ReflectionClass ReflectionObject ReflectionMethod ReflectionProperty ReflectionParameter ReflectionNamedType</code>. Desde 8.1 sin <code>setAccessible()</code> (obsoleto en 8.5). Un atributo no hace nada si nadie lo lee. Predefinidos: <code>#[Attribute] #[ReturnTypeWillChange] #[AllowDynamicProperties] #[SensitiveParameter] #[Override] #[Deprecated] #[NoDiscard]</code>. <span class="mal">✗</span> <code>$obj-&gt;$metodo()</code> con datos del usuario sin lista blanca.</p>
+</div></div>
+
+<div class="ig-panel ig-lila"><h5>17 · La POO de PHP, versión a versión</h5><div>
+<table>
+<tr><td><b>5</b></td><td>visibilidad · <code>__construct</code>/<code>__destruct</code> · <code>static</code> · interfaces · <code>abstract</code>/<code>final</code> · excepciones · <code>clone</code> · mágicos</td></tr>
+<tr><td><b>5.3–5.5</b></td><td>espacios de nombres · late static binding · traits (5.4) · generadores (5.5)</td></tr>
+<tr><td><b>7.0–7.4</b></td><td>tipos escalares y de retorno · <code>Error</code> · <code>?T</code> <code>void</code> · visibilidad en constantes · propiedades tipadas · <code>__serialize</code></td></tr>
+<tr><td><b>8.0</b></td><td>promoción de propiedades · argumentos con nombre · <code>?-&gt;</code> · uniones · <code>mixed</code> · <code>static</code> · <code>Stringable</code> · atributos · <code>throw</code> expresión · <span class="mal">✗</span> <code>__autoload</code> y constructores PHP 4</td></tr>
+<tr><td><b>8.1</b></td><td>enumeraciones · <code>readonly</code> · <code>never</code> · intersecciones · <code>new</code> en valores por defecto · Reflection sin <code>setAccessible</code></td></tr>
+<tr><td><b>8.2</b></td><td>clases <code>readonly</code> · <span class="mal">✗</span> propiedades dinámicas · DNF · constantes en traits · <code>#[SensitiveParameter]</code></td></tr>
+<tr><td><b>8.3</b></td><td><code>#[\Override]</code> · constantes de clase tipadas</td></tr>
+<tr><td><b>8.4</b></td><td><i>property hooks</i> (<code>get</code>/<code>set</code> en la propiedad) · visibilidad asimétrica (<code>public private(set)</code>) · <code>new Clase()-&gt;metodo()</code> sin paréntesis · <code>#[Deprecated]</code></td></tr>
+<tr><td><b>8.5</b></td><td><code>#[NoDiscard]</code> · <code>setAccessible()</code> obsoleto</td></tr></table>
+</div></div>
+
+</div>
+<div class="ig-pie">MP0613 Desarrollo web en entorno servidor · IES de Rodeira · Comprobado con PHP 8.2 y PHP 8.5</div>
+</div>
+
+</body></html>
