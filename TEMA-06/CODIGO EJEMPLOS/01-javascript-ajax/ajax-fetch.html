@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!--
+  01-javascript-ajax/ajax-fetch.html
+  Lo mismo que ajax-jquery.html, pero con fetch(), la función que traen hoy todos los navegadores: no hace
+  falta ninguna librería.
+
+  - fetch() devuelve una "promesa": con await se espera a la respuesta sin bloquear la página.
+  - respuesta.ok es true con los códigos 2xx; con un 4xx/5xx fetch NO lanza error: hay que mirarlo.
+  - fetch solo lanza una excepción si no se puede hacer la petición (sin red, servidor parado...): try/catch.
+  - URLSearchParams codifica los datos como los de un formulario (email=ana%40example.com).
+
+  Cómo probarlo: en la carpeta CODIGO EJEMPLOS, php -S localhost:8000
+  y abre http://localhost:8000/01-javascript-ajax/ajax-fetch.html
+  (F12 > Red para ver la petición).
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJAX con fetch</title>
+</head>
+<body>
+<h1>Suscripción al boletín (AJAX con fetch)</h1>
+
+<form id="formulario">
+    <label>Email: <input type="text" id="email" name="email"></label>
+    <button type="submit">Enviar</button>
+</form>
+<p id="resultado"></p>
+
+<script>
+    const formulario = document.getElementById('formulario');
+    const resultado = document.getElementById('resultado');
+
+    formulario.addEventListener('submit', async (evento) => {
+        evento.preventDefault();                        // no enviar el formulario de la forma normal
+        const valor = document.getElementById('email').value.trim();
+        try {
+            const respuesta = await fetch('email.php', {
+                method: 'POST',
+                body: new URLSearchParams({email: valor})
+            });
+            const texto = await respuesta.text();       // email.php contesta con texto plano
+            resultado.textContent = (respuesta.ok ? 'Resultado: ' : 'Error ' + respuesta.status + ': ') + texto;
+        } catch (error) {
+            resultado.textContent = 'No se ha podido contactar con el servidor.';
+        }
+    });
+</script>
+</body>
+</html>

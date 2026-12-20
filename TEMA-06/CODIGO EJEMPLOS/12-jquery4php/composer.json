@@ -1,0 +1,14 @@
+{
+    "name": "iesrodeira/ejemplo-jquery4php",
+    "description": "Validación de un formulario con jQuery4PHP (getJSON y el plugin JqValidate)",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "authors": [{"name": "IES de Rodeira - MP0613"}],
+    "require": {
+        "php": ">=8.2",
+        "yepsua/jquery4php": "^1.7"
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}

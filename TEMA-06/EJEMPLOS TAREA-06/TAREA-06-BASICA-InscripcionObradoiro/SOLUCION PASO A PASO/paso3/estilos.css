@@ -1,0 +1,129 @@
+/* estilos.css: estilos propios y sencillos (sin CDN) del obradoiro de robótica */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    color: #1f2933;
+    background: #f4f6f8;
+}
+
+header {
+    padding: 1rem 2rem;
+    color: #fff;
+    background: #1d4e89;
+}
+
+header h1 {
+    margin: 0;
+}
+
+header p {
+    margin: 0.25rem 0 0;
+    opacity: 0.85;
+}
+
+main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+    gap: 1.5rem;
+    max-width: 70rem;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+section {
+    padding: 1rem 1.5rem;
+    background: #fff;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+.flash {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 0.75rem 1rem;
+    color: #14532d;
+    background: #dcfce7;
+    border-left: 0.3rem solid #16a34a;
+    border-radius: 0.25rem;
+}
+
+.campo {
+    margin-bottom: 1rem;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 0.45rem;
+    font: inherit;
+    border: 1px solid #9aa5b1;
+    border-radius: 0.25rem;
+}
+
+/* :user-invalid: solo después de que el usuario haya tocado el campo (no nada más cargar la página) */
+input:user-invalid,
+select:user-invalid {
+    border-color: #b91c1c;
+    background: #fef2f2;
+}
+
+button {
+    padding: 0.6rem 1.4rem;
+    font: inherit;
+    color: #fff;
+    background: #1d4e89;
+    border: 0;
+    border-radius: 0.25rem;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #163d6b;
+}
+
+.error {
+    margin: 0.25rem 0 0;
+    color: #b91c1c;
+}
+
+.info {
+    margin: 0.25rem 0 0;
+    min-height: 1.5em;
+    color: #475569;
+    font-size: 0.95rem;
+}
+
+.turnos {
+    padding-left: 1.2rem;
+}
+
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabla th,
+.tabla td {
+    padding: 0.35rem 0.5rem;
+    text-align: left;
+    border-bottom: 1px solid #d9e2ec;
+}
+
+.tabla th {
+    background: #e4ebf3;
+}
+
+.tabla .num {
+    text-align: right;
+    width: 3rem;
+}

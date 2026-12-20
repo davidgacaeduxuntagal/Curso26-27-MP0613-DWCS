@@ -1,0 +1,113 @@
+/* TAREA-06 BÁSICA: El tiempo de las salidas de senderismo. Estilos propios, sin CDN. */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+    color: #1f2d24;
+    background: #f3f6f1;
+}
+
+header {
+    padding: 1rem 1.5rem;
+    color: #fff;
+    background: #2f6b3a;
+}
+
+header h1 {
+    margin: 0;
+}
+
+header p {
+    margin: .25rem 0 0;
+    opacity: .9;
+}
+
+main {
+    max-width: 46rem;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+}
+
+.salida {
+    padding: .75rem 1rem;
+    border-left: 4px solid #2f6b3a;
+    background: #fff;
+}
+
+label {
+    display: block;
+    margin-bottom: .3rem;
+    font-weight: bold;
+}
+
+select {
+    width: 100%;
+    padding: .4rem;
+    font-size: 1rem;
+}
+
+/* el párrafo de avisos no ocupa sitio cuando está vacío */
+.aviso:empty {
+    display: none;
+}
+
+.aviso {
+    padding: .6rem 1rem;
+    border-radius: .3rem;
+}
+
+.info {
+    background: #e7f0fb;
+    color: #1d4f8a;
+}
+
+.error {
+    background: #fde8e6;
+    color: #9a1c12;
+}
+
+#tempo h2 {
+    margin-bottom: .3rem;
+}
+
+.ahora {
+    font-size: 1.15rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+th,
+td {
+    padding: .5rem .6rem;
+    border-bottom: 1px solid #d5ded2;
+    text-align: left;
+}
+
+th {
+    background: #e3ece0;
+}
+
+.num {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.nota {
+    font-size: .85rem;
+    color: #5b6b60;
+}
+
+footer {
+    max-width: 46rem;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    font-size: .85rem;
+    color: #5b6b60;
+}

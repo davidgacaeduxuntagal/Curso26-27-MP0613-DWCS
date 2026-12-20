@@ -1,0 +1,14 @@
+{
+    "name": "iesrodeira/ejemplo-jaxon-validar-formulario",
+    "description": "Validación de un formulario de registro con Jaxon",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "authors": [{"name": "IES de Rodeira - MP0613"}],
+    "require": {
+        "php": ">=8.2",
+        "jaxon-php/jaxon-core": "^5.0"
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}
