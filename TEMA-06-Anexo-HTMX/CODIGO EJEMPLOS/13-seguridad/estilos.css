@@ -1,0 +1,87 @@
+/*
+ * estilos.css — Estilos sencillos, iguales en todos los ejemplos de htmx (sin Bootstrap ni librerías).
+ */
+:root {
+    --fondo: #f6f7f9;
+    --texto: #1f2933;
+    --borde: #cbd2d9;
+    --primario: #0b6e99;
+    --primario-oscuro: #08506f;
+    --exito: #1e7b34;
+    --error: #b42318;
+    --aviso: #fff4d6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0 auto;
+    max-width: 60rem;
+    padding: 1rem 1.5rem 3rem;
+    font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.5;
+    color: var(--texto);
+    background: var(--fondo);
+}
+
+h1 { font-size: 1.6rem; margin: .5rem 0 1rem; }
+h2 { font-size: 1.25rem; margin: 1.5rem 0 .5rem; }
+a { color: var(--primario); }
+code { background: #e4e7eb; padding: 0 .25rem; border-radius: 3px; }
+small, .nota { color: #52606d; }
+
+nav.menu { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: 1rem; }
+
+.caja {
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+button, .boton {
+    display: inline-block;
+    font: inherit;
+    padding: .35rem .8rem;
+    border: 1px solid var(--primario);
+    border-radius: 4px;
+    background: var(--primario);
+    color: #fff;
+    cursor: pointer;
+    text-decoration: none;
+}
+button:hover, .boton:hover { background: var(--primario-oscuro); }
+button.secundario, .boton.secundario { background: #fff; color: var(--primario); }
+button[disabled], .boton.desactivado { opacity: .5; cursor: not-allowed; pointer-events: none; }
+
+input, select, textarea { font: inherit; padding: .3rem .4rem; border: 1px solid var(--borde); border-radius: 4px; }
+label { display: inline-block; margin: .25rem 0; }
+
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: .4rem .6rem; border-bottom: 1px solid var(--borde); text-align: left; vertical-align: top; }
+th { background: #e4e7eb; }
+td.numero, th.numero { text-align: right; white-space: nowrap; }
+
+.error { color: var(--error); }
+.ok { color: var(--exito); }
+.mensaje-error { background: #fde8e6; border: 1px solid var(--error); color: var(--error); padding: .5rem .8rem; border-radius: 4px; }
+.mensaje-ok { background: #e3f4e7; border: 1px solid var(--exito); color: var(--exito); padding: .5rem .8rem; border-radius: 4px; }
+.aviso { background: var(--aviso); border: 1px solid #e0b100; padding: .5rem .8rem; border-radius: 4px; }
+
+/* Indicador de carga: htmx añade la clase htmx-request al elemento indicado mientras dura la petición.
+   htmx ya trae estos estilos (includeIndicatorStyles), pero se repiten aquí por si se desactivan. */
+.htmx-indicator { opacity: 0; transition: opacity 200ms ease-in; }
+.htmx-request .htmx-indicator, .htmx-request.htmx-indicator { opacity: 1; }
+
+/* Lo que htmx acaba de añadir (clase htmx-added) aparece poco a poco */
+.aparecer.htmx-added { opacity: 0; }
+.aparecer { opacity: 1; transition: opacity 400ms ease-out; }
+
+/* Resaltado breve (lo usan algunos ejemplos con hx-on) */
+.resaltado { outline: 3px solid #f0b429; transition: outline-color 600ms; }
+
+/* Seguridad */
+.comentario { border-bottom: 1px dashed var(--borde); padding: .35rem 0; }
+.peligro { border-left: 4px solid var(--error); padding-left: .6rem; }
+pre { background: #1f2933; color: #f5f7fa; padding: .6rem .8rem; border-radius: 4px; overflow-x: auto; }

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!--
+  04-formularios-validacion/index.html
+  Índice de las páginas de este ejemplo. Cómo probarlo: en la carpeta CODIGO EJEMPLOS, php -S localhost:8000
+  y abre http://localhost:8000/04-formularios-validacion/
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formularios y validación con htmx</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="cabecera"><strong>Formularios y validación con htmx</strong></header>
+<main>
+    <h1>Formularios y validación con htmx</h1>
+    <ul>
+        <li><a href="registro.php">registro.php</a>: el formulario de registro, validado campo a campo al salir de
+            cada uno y al enviarlo; errores con <code>422</code> y <code>responseHandling</code>.</li>
+        <li><a href="registro-200.php">registro-200.php</a>: lo mismo respondiendo <code>200</code> con los errores.</li>
+        <li><a href="boletin.php">boletin.php</a>: vaciar el formulario cuando todo va bien con
+            <code>hx-on::after-request</code>.</li>
+        <li><a href="metodos.php">metodos.php</a>: <code>hx-put</code>, <code>hx-patch</code> y <code>hx-delete</code>,
+            y cómo lee PHP sus datos.</li>
+    </ul>
+    <p class="pequeno">Prueba registro.php y boletin.php también con el JavaScript desactivado: funcionan igual,
+        recargando la página.</p>
+</main>
+</body>
+</html>

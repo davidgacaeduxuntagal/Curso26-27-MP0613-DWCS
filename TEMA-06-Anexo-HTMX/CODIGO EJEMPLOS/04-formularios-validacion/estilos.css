@@ -1,0 +1,133 @@
+/*
+ * estilos.css — Estilos sencillos, iguales en todos los ejemplos de htmx (sin Bootstrap ni Font Awesome).
+ * Al final están las clases que pone htmx durante una petición y un intercambio:
+ *   htmx-request   en el elemento que hace la petición (o en el de hx-indicator) mientras espera la respuesta
+ *   htmx-swapping  en el destino durante el retraso "swap:" de hx-swap (antes de quitar lo viejo)
+ *   htmx-added     en lo nuevo, desde que entra hasta que "se asienta" (settle, 20 ms por defecto)
+ *   htmx-settling  en el destino durante el asentamiento ("settle:")
+ */
+:root {
+    --verde: #00897b;
+    --verde-claro: #e0f2f1;
+    --rojo: #c62828;
+    --rojo-claro: #ffebee;
+    --gris: #f4f4f4;
+    --borde: #cfd8dc;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.5;
+    margin: 0;
+    background: #fafafa;
+    color: #222;
+}
+
+header.cabecera {
+    background: var(--verde);
+    color: #fff;
+    padding: .6rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+}
+
+header.cabecera a { color: #fff; }
+header.cabecera nav a { margin-right: 1rem; }
+
+main {
+    max-width: 60rem;
+    margin: 1rem auto;
+    padding: 0 1rem;
+}
+
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.25rem; margin-top: 2rem; border-bottom: 2px solid var(--verde); }
+
+section, .caja {
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    padding: .8rem 1rem;
+    margin: 1rem 0;
+}
+
+code { background: var(--gris); padding: 0 .25rem; border-radius: 3px; }
+
+button, input[type="submit"] {
+    background: var(--verde);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: .4rem .9rem;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+button.secundario { background: #607d8b; }
+button.peligro { background: var(--rojo); }
+button:disabled, input[type="submit"]:disabled { opacity: .5; cursor: wait; }
+
+input, select {
+    font-size: 1rem;
+    padding: .35rem .5rem;
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+}
+
+form .campo { margin: .6rem 0; }
+form .campo label { display: block; font-weight: 600; }
+
+table { border-collapse: collapse; width: 100%; background: #fff; }
+th, td { border: 1px solid var(--borde); padding: .35rem .5rem; text-align: left; }
+th { background: var(--verde-claro); }
+td.numero, th.numero { text-align: right; }
+
+.resultado {
+    min-height: 1.6rem;
+    padding: .3rem .5rem;
+    border-left: 4px solid var(--verde);
+    background: var(--verde-claro);
+    margin: .5rem 0;
+}
+
+.ok { color: #1b5e20; background: #e8f5e9; padding: .4rem .6rem; border-radius: 4px; }
+.error { color: var(--rojo); }
+.aviso-error { color: var(--rojo); background: var(--rojo-claro); padding: .4rem .6rem; border-radius: 4px; }
+.aviso-error:empty { display: none; }
+.pequeno { font-size: .85rem; color: #555; }
+.campo-error input, .campo-error select { border-color: var(--rojo); }
+
+/* Indicador de carga: htmx lo oculta (opacity: 0) hasta que el elemento lleva la clase htmx-request */
+.cargando { color: var(--verde); font-style: italic; }
+
+/* --- Animaciones con las clases de htmx (ejemplos 02 y 07) --- */
+
+/* Lo nuevo aparece poco a poco: entra con htmx-added (opacidad 0) y, al quitársela htmx, se ve la transición */
+.aparece { transition: opacity .8s ease-in, background-color 1.5s; }
+.aparece.htmx-added { opacity: 0; background-color: #fff59d; }
+
+/* Lo que se va a quitar se desvanece durante el retraso "swap:" (hx-swap="outerHTML swap:500ms") */
+tr.htmx-swapping, .desaparece.htmx-swapping { opacity: 0; transition: opacity .5s ease-out; }
+
+/* El destino se resalta mientras se asienta (hx-swap="innerHTML settle:1s") */
+.zona.htmx-settling { outline: 3px solid #ffb300; }
+/* El destino se atenúa durante el retraso de intercambio (hx-swap="innerHTML swap:1s") */
+.zona.htmx-swapping { opacity: .3; transition: opacity 1s; }
+
+.zona {
+    border: 2px dashed var(--verde);
+    padding: .5rem;
+    margin: .5rem 0;
+    min-height: 2.5rem;
+}
+
+.nuevo { background: #fff8e1; margin: .25rem 0; padding: .2rem .4rem; }
+
+/* Fila de la carta en edición (07) */
+tr.editando { background: #fffde7; }
+tr.editando input, tr.editando select { width: 100%; }

@@ -1,0 +1,63 @@
+/* estilos.css — Catálogo de la biblioteca del IES de Rodeira (propio, sin CDN) */
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+    color: #1f2933;
+    background: #f5f2ea;
+    line-height: 1.4;
+}
+
+header, main, footer { max-width: 60rem; margin: 0 auto; padding: 0 1rem; }
+header { padding-top: 1rem; }
+h1 { margin: 0.5rem 0 0.2rem; color: #7a3e14; }
+header p, footer p { margin: 0 0 1rem; color: #52606d; }
+footer { font-size: 0.9rem; }
+
+/* El buscador */
+#buscador {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.6rem 1rem;
+    padding: 1rem;
+    background: #fff;
+    border: 1px solid #e0d8c8;
+    border-radius: 0.5rem;
+}
+.campo { display: flex; flex-direction: column; margin: 0; flex: 1 1 14rem; }
+.campo label { font-weight: 600; margin-bottom: 0.2rem; }
+input, select, button { font: inherit; padding: 0.45rem 0.6rem; border: 1px solid #9aa5b1; border-radius: 0.35rem; }
+button, .boton {
+    background: #7a3e14;
+    color: #fff;
+    border: 0;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 0.35rem;
+}
+button:hover, .boton:hover { background: #5c2d0d; }
+
+/* Los resultados */
+.resumen, .vacio { margin: 1rem 0 0.5rem; font-weight: 600; }
+.vacio { color: #8a1c1c; }
+.libros { width: 100%; border-collapse: collapse; background: #fff; }
+.libros th, .libros td { padding: 0.45rem 0.6rem; border-bottom: 1px solid #e4e7eb; text-align: left; }
+.libros th { background: #7a3e14; color: #fff; }
+.libros tbody tr:nth-child(even) { background: #faf7f0; }
+.num { text-align: right; }
+.libros td.agotado { color: #8a1c1c; font-style: italic; }
+
+/* TODO: el indicador de htmx: oculto (también sin JavaScript) y visible mientras dura la petición (clase htmx-request) */
+
+/* TODO: la fila de «Cargar más» (mientras carga, el propio enlace lleva la clase htmx-request) */
+
+/* En el móvil, la tabla se desplaza de lado si no cabe */
+@media (max-width: 40rem) {
+    #resultados { overflow-x: auto; }
+    .libros th:nth-child(3), .libros td:nth-child(3) { display: none; }     /* sin la columna Género */
+}

@@ -1,0 +1,10 @@
+{
+    "siguienteId": 6,
+    "productos": [
+        {"id": 1, "producto": "Pan de Cea", "cantidad": 4, "unidad": "unidades", "comprado": false},
+        {"id": 2, "producto": "Pementos de Padrón", "cantidad": 2, "unidad": "kg", "comprado": false},
+        {"id": 3, "producto": "Leite", "cantidad": 12, "unidad": "l", "comprado": false},
+        {"id": 4, "producto": "Estrella Galicia", "cantidad": 3, "unidad": "cajas", "comprado": false},
+        {"id": 5, "producto": "Polbo", "cantidad": 1.5, "unidad": "kg", "comprado": true}
+    ]
+}
