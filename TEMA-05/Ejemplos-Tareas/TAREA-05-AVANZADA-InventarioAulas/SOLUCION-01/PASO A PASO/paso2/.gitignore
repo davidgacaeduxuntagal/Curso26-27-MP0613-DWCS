@@ -1,0 +1,5 @@
+# lo crea Composer (composer install)
+/vendor/
+# plantillas compiladas por Blade
+/cache/*
+!/cache/.gitignore

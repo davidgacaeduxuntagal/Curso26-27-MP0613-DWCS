@@ -1,0 +1,16 @@
+# ejemplo.htaccess — Autenticación HTTP Basic con Apache (cópialo como .htaccess en la carpeta que quieras proteger)
+#
+# 1) Crea el fichero de usuarios FUERA de la carpeta pública (htdocs), con contraseñas bcrypt (-B):
+#       Linux:    sudo htpasswd -c -B /etc/apache2/users/proyecto.pass gestor
+#       Windows:  C:\xampp\apache\bin\htpasswd -c -B C:\xampp\seguridad\proyecto.pass gestor
+#    -c CREA el fichero (y lo vacía si ya existe): úsalo solo con el primer usuario. Para añadir más, sin -c:
+#       htpasswd -B /etc/apache2/users/proyecto.pass admin
+# 2) En la configuración de Apache, la carpeta debe tener "AllowOverride AuthConfig" (o "All") para que se
+#    lea este fichero.
+
+AuthType Basic
+AuthName "Contenido restringido"
+AuthUserFile "/etc/apache2/users/proyecto.pass"
+# AuthUserFile "C:/xampp/seguridad/proyecto.pass"
+Require valid-user
+# Require user gestor admin        (solo esos usuarios)

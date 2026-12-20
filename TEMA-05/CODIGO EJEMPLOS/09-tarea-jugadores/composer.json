@@ -1,0 +1,20 @@
+{
+    "name": "iesrodeira/jugadores",
+    "description": "Jugadores de un equipo de fútbol: Composer, namespaces, Blade, Faker y códigos de barras EAN-13",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "php": ">=8.2",
+        "eftec/bladeone": "^5.0",
+        "fakerphp/faker": "^1.24",
+        "picqer/php-barcode-generator": "^3.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "Clases\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}

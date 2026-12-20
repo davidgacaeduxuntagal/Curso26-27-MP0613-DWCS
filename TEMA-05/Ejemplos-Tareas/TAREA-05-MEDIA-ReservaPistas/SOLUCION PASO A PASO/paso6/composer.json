@@ -1,0 +1,17 @@
+{
+    "name": "iesrodeira/reserva-pistas",
+    "description": "Reserva de pistas del polideportivo municipal de Cangas (aplicación web por capas con PDO y sesiones)",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "php": ">=8.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "Polideportivo\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}

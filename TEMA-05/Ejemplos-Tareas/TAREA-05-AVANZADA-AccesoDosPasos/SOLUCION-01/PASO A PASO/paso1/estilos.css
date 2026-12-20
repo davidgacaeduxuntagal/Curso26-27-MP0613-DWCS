@@ -1,0 +1,17 @@
+/* estilos.css — Acceso en dos pasos */
+body { font-family: system-ui, sans-serif; background: #eef1f6; color: #222; margin: 0; }
+main { max-width: 640px; margin: 2rem auto; background: #fff; padding: 1.2rem 2rem 2rem; border-radius: 8px;
+       box-shadow: 0 1px 4px rgba(0, 0, 0, .15); }
+h1 { font-size: 1.4rem; border-bottom: 3px solid #27408b; padding-bottom: .4rem; }
+h2 { font-size: 1.1rem; color: #27408b; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { padding: .4rem .6rem; border-bottom: 1px solid #ddd; text-align: left; }
+button { padding: .4rem .9rem; border: 1px solid #27408b; background: #27408b; color: #fff; border-radius: 4px;
+         cursor: pointer; margin-top: .4rem; }
+button.secundario { background: #fff; color: #27408b; }
+.aviso { background: #fff4d6; border-left: 4px solid #d99a00; padding: .6rem .9rem; }
+.bloqueo { background: #fde2e2; border-left: 4px solid #b00020; padding: .6rem .9rem; }
+.mensaje { background: #f3f6fb; border: 1px dashed #99a; padding: .8rem 1rem; }
+.mensaje strong { font-size: 1.3rem; letter-spacing: .15em; }
+.ficha label { display: block; margin: .5rem 0; }
+.ficha input:not([type="checkbox"]) { display: block; width: 100%; max-width: 16rem; padding: .35rem; }

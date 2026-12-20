@@ -1,0 +1,2 @@
+# Composer: vendor/ se crea con "composer install" y no se entrega
+/vendor/

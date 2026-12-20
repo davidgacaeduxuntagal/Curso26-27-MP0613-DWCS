@@ -1,0 +1,18 @@
+{
+    "name": "iesrodeira/ejemplo-blade-login",
+    "description": "Acceso con login a los listados de productos y familias (sesiones + Blade)",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "php": ">=8.2",
+        "eftec/bladeone": "^5.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Clases\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}

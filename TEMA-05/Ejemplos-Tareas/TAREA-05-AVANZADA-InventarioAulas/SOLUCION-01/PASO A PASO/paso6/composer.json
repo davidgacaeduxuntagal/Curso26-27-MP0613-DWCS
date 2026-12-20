@@ -1,0 +1,25 @@
+{
+    "name": "iesrodeira/inventario",
+    "description": "TAREA-05 AVANZADA: inventario del material informático del IES de Rodeira",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "philo/laravel-blade": "^3.1",
+        "milon/barcode": "^6.0",
+        "fzaninotto/faker": "^1.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Clases\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "allow-plugins": {
+            "kylekatarnls/update-helper": true
+        },
+        "audit": {
+            "block-insecure": false
+        }
+    }
+}
