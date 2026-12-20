@@ -1,0 +1,3 @@
+Primera línea del fichero
+Segunda línea: PHP
+Tercera línea: ficheros
