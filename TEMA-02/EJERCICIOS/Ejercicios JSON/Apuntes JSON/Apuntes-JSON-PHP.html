@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tema 2 (ampliación): JSON en PHP</title><style>
+@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+:root { --verde: #c6efa0; --verde-borde: #7cb342; --azul: #dbe9fb; --azul-borde: #5b8fd6; --amarillo: #fff6c4;
+        --amarillo-borde: #d9b200; --naranja: #ffe2c4; --naranja-borde: #e08a2e; --gris: #f1f1f1; --morado: #ece2fb; --morado-borde: #8e6bd1; }
+body { font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #222; max-width: 820px; margin: 0 auto; padding: 0 12px; background: #fff; }
+.cabecera > span { flex: 1; } .cabecera > span:last-child { text-align: right; } .cabecera .centro { flex: 2; }
+.cabecera { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #999; padding: 6px 0; margin-bottom: 14px; font-size: 9pt; }
+.cabecera .centro { text-align: center; color: #5a4fcf; font-weight: bold; font-style: italic; }
+h1 { font-size: 17pt; color: #3c3c8c; border-bottom: 3px solid #b39ddb; padding-bottom: 4px; }
+h2 { font-size: 13.5pt; background: #c9b8f0; padding: 4px 8px; margin-top: 26px; page-break-after: avoid; }
+h3 { font-size: 11.5pt; color: #3c3c8c; margin-top: 18px; page-break-after: avoid; }
+ul { margin: 4px 0 8px; padding-left: 22px; }
+li { margin: 2px 0; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; color: #6a1b9a; background: #f6f2fb; padding: 0 2px; }
+pre { background: #f7f7f9; border: 1px solid #ddd; border-left: 4px solid #8e6bd1; padding: 8px 10px; overflow-x: auto; page-break-inside: avoid; white-space: pre-wrap; overflow-wrap: anywhere; }
+pre code { color: #222; background: none; padding: 0; font-size: 9pt; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 9.5pt; page-break-inside: avoid; }
+th { background: #e8e1f7; } th, td { border: 1px solid #aaa; padding: 4px 6px; text-align: left; vertical-align: top; }
+.caja { border: 1px solid #888; border-radius: 2px; padding: 4px 12px 6px; margin: 12px 0; page-break-inside: avoid; }
+.titulo-caja { font-weight: bold; margin: 4px 0 2px; }
+.caso { background: var(--verde); border-color: var(--verde-borde); }
+.debes { background: var(--azul); border-color: var(--azul-borde); }
+.saber { background: var(--amarillo); border-color: var(--amarillo-borde); }
+.recomendacion { background: var(--naranja); border-color: var(--naranja-borde); }
+.resuelto { background: var(--gris); }
+.resuelto { page-break-inside: auto; }
+.resuelto pre { background: #fff; page-break-inside: auto; }
+.autoeval { background: var(--morado); border-color: var(--morado-borde); }
+.pie { margin-top: 30px; border-top: 1px dashed #999; font-size: 8.5pt; color: #666; text-align: center; padding-top: 6px; }
+@media print { body { max-width: none; } a { color: inherit; text-decoration: none; } }
+</style></head><body>
+<div class="cabecera"><span>CFGS Desarrollo de Aplicaciones Web</span>
+<span class="centro">Módulo Profesional MP0613 — Desarrollo web en entorno servidor<br>APUNTES: JSON EN PHP</span>
+<span>IES de Rodeira</span></div>
+<h1>Tema 2 (ampliación): JSON en PHP</h1>
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>La web del <strong>Bar Baio</strong> ya guarda las opiniones de los clientes en ficheros. Ahora el dueño quiere una aplicación para el móvil que muestre la carta y las opiniones. <strong>Juan</strong> le explica a <strong>Carlos</strong> que la aplicación del móvil no va a recibir páginas HTML: le pedirá los datos al servidor y el servidor se los enviará en un formato que entienden todos los lenguajes, <strong>JSON</strong>.</p>
+<p><strong>María</strong> añade que JSON también les vendrá muy bien para guardar en ficheros datos con estructura (una carta con categorías, productos y alérgenos) sin inventarse un formato propio.</p>
+</div>
+<p>En esta unidad aprenderás a:</p>
+<ul><li>reconocer y escribir documentos <strong>JSON</strong> correctos,
+</li><li>convertir datos de PHP a JSON con <code>json_encode()</code> y de JSON a PHP con <code>json_decode()</code>,
+</li><li>controlar la conversión con las <strong>opciones</strong> (<em>flags</em>) más útiles,
+</li><li><strong>detectar y tratar los errores</strong> de forma segura,
+</li><li>convertir <strong>objetos</strong> de tus clases a JSON,
+</li><li>guardar datos en <strong>ficheros JSON</strong> y usar JSON para comunicar el servidor con otras aplicaciones (<strong>APIs</strong>).
+</li></ul>
+<h2>1.- ¿Qué es JSON?</h2>
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>Carlos abre en el navegador la dirección de una API pública del tiempo y ve un texto lleno de llaves, corchetes y comillas. "Esto se parece a un array de PHP", piensa. María le explica que es JSON y que tiene unas reglas muy estrictas.</p>
+</div>
+<p><strong>JSON</strong> (<em>JavaScript Object Notation</em>) es un formato de <strong>texto</strong> para intercambiar datos, ligero y legible por las personas. Su sintaxis viene de JavaScript, pero hoy lo usan todos los lenguajes (está definido en el estándar RFC 8259). Ha sustituido en muchos casos a XML porque es más simple y ocupa menos.</p>
+<pre><code>{
+  "nombre": "Bar Baio",
+  "abierto": true,
+  "valoracion": 4.6,
+  "web": null,
+  "categorias": ["cafés", "tapas", "postres"],
+  "direccion": { "calle": "Rúa do Porto, 5", "cp": "15147" },
+  "opiniones": [
+    { "autor": "Ana", "nota": 5, "texto": "Muy buen café" },
+    { "autor": "Brais", "nota": 4, "texto": "El pulpo, espectacular" }
+  ]
+}</code></pre>
+<h3>1.1.- Tipos de datos</h3>
+<p>JSON solo tiene <strong>seis</strong> tipos de datos:</p>
+<table><thead><tr><th>Tipo JSON</th><th>Ejemplo</th><th>Se convierte en PHP en...</th></tr></thead><tbody><tr><td>cadena (<em>string</em>)</td><td><code>"Bar Baio"</code></td><td><code>string</code></td></tr><tr><td>número</td><td><code>5</code>, <code>4.6</code>, <code>-2</code>, <code>1e3</code></td><td><code>int</code> o <code>float</code></td></tr><tr><td>booleano</td><td><code>true</code>, <code>false</code></td><td><code>bool</code></td></tr><tr><td>nulo</td><td><code>null</code></td><td><code>null</code></td></tr><tr><td>array (lista ordenada)</td><td><code>[1, 2, 3]</code></td><td>array con índices 0, 1, 2...</td></tr><tr><td>objeto (pares clave: valor)</td><td><code>{"cp": "15147"}</code></td><td>objeto <code>stdClass</code> o array asociativo</td></tr></tbody></table>
+<h3>1.2.- Reglas de sintaxis</h3>
+<ul><li>Las claves y los textos van <strong>siempre entre comillas dobles</strong>: <code>{"nombre": "Ana"}</code>. Las comillas simples no son válidas.
+</li><li>No se permiten <strong>comas al final</strong> de la última clave ni del último elemento: <code>[1, 2, 3,]</code> no es válido.
+</li><li><strong>No hay comentarios</strong>, ni fechas, ni <code>undefined</code>, ni funciones.
+</li><li>Los números no pueden empezar por cero (<code>0612</code> no es válido; un teléfono debe ir como texto, <code>"0612"</code>).
+</li><li>El documento debe estar codificado en <strong>UTF-8</strong>.
+</li></ul>
+<div class="caja debes"><div class="titulo-caja">Debes conocer</div>
+<p>Como JSON no tiene un tipo <strong>fecha</strong>, las fechas se envían como texto con un formato estándar (por ejemplo, ISO 8601: <code>"2026-10-16T21:30:00+02:00"</code>) o como un número (marca de tiempo Unix). El receptor tiene que saber qué formato se ha usado.</p>
+</div>
+<h2>2.- Codificar: de PHP a JSON con <code>json_encode()</code></h2>
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>Para la aplicación del móvil, Carlos necesita convertir la carta del bar, que tiene en un array de PHP, en un texto JSON.</p>
+</div>
+<p><code>json_encode($valor, $opciones, $profundidad)</code> convierte casi cualquier valor de PHP en un string JSON. Devuelve el texto, o <code>false</code> si hay un error (apartado 4).</p>
+<pre><code>&lt;?php
+echo json_encode("Bar Baio");                      // "Bar Baio"
+echo json_encode(4.6);                             // 4.6
+echo json_encode([true, null]);                    // [true,null]
+echo json_encode(["cafés", "tapas"]);              // ["caf\u00e9s","tapas"]
+echo json_encode(["nombre" =&gt; "Ana", "nota" =&gt; 5]); // {"nombre":"Ana","nota":5}</code></pre>
+<h3>2.1.- Arrays: ¿lista o objeto?</h3>
+<p>PHP solo tiene un tipo de array, pero JSON tiene dos (array y objeto). La regla es:</p>
+<ul><li>si el array es una <strong>lista</strong> (claves 0, 1, 2... consecutivas y en orden), se convierte en un <strong>array JSON</strong> <code>[...]</code>,
+</li><li>en cualquier otro caso (claves de texto, claves que no empiezan en 0, huecos...), se convierte en un <strong>objeto JSON</strong> <code>{...}</code>.
+</li></ul>
+<pre><code>&lt;?php
+echo json_encode([2 =&gt; "dos", 10 =&gt; "diez"]);     // {"2":"dos","10":"diez"}
+$platos = ["pulpo", "tortilla", "empanada"];
+unset($platos[1]);                                 // queda un hueco: claves 0 y 2
+echo json_encode($platos);                         // {"0":"pulpo","2":"empanada"}  ¡un objeto!
+echo json_encode(array_values($platos));           // ["pulpo","empanada"]           una lista</code></pre>
+<div class="caja recomendacion"><div class="titulo-caja">Recomendación</div>
+<p>Antes de enviar una lista, comprueba con <code>array_is_list($array)</code> que sigue siendo una lista, o usa <code>array_values()</code> después de borrar elementos con <code>unset</code> o de filtrar con <code>array_filter</code>. Si no, la aplicación que recibe los datos esperará un array y le llegará un objeto.</p>
+</div>
+<h3>2.2.- Objetos</h3>
+<p>Al codificar un objeto, <code>json_encode</code> incluye <strong>solo sus atributos públicos</strong> (también los de los objetos que contiene). Los atributos <code>protected</code> y <code>private</code> no aparecen, y un atributo sin inicializar sale como <code>null</code>.</p>
+<pre><code>&lt;?php
+class Plato {
+    public string $nombre = "Pulpo á feira";
+    public float $precio = 12.5;
+    protected string $proveedor = "Lonja de Ribeira";   // no aparece
+    private float $coste = 6.0;                          // no aparece
+}
+echo json_encode(new Plato());      // {"nombre":"Pulpo \u00e1 feira","precio":12.5}</code></pre>
+<p>Para controlar qué se envía (por ejemplo, para incluir datos calculados u ocultar una contraseña), la clase puede implementar la interfaz <strong><code>JsonSerializable</code></strong>, cuyo método <code>jsonSerialize()</code> devuelve lo que se debe convertir. Lo verás con más detalle cuando estudies la programación orientada a objetos (tema 3).</p>
+<pre><code>&lt;?php
+class Usuario implements JsonSerializable {
+    public function __construct(private string $email, private string $password) {}
+    public function jsonSerialize(): array {
+        return ['email' =&gt; $this-&gt;email];               // nunca enviamos la contraseña
+    }
+}
+echo json_encode(new Usuario("ana@x.gal", "secreta"));  // {"email":"ana@x.gal"}</code></pre>
+<div class="caja saber"><div class="titulo-caja">Para saber más</div>
+<p>Un objeto <code>DateTime</code> se codifica como <code>{"date": "...", "timezone_type": 3, "timezone": "Europe/Madrid"}</code>, que no es un formato estándar. Es mejor convertir antes la fecha a texto: <code>$fecha-&gt;format(DATE_ATOM)</code> (ISO 8601). Los <code>enum</code> con valor (<em>backed enums</em>, PHP 8.1) se codifican con su valor. La función <code>strftime()</code>, que aparece en algunos apuntes antiguos, está obsoleta desde PHP 8.1: usa <code>date()</code> o <code>DateTime::format()</code>.</p>
+</div>
+<h3>2.3.- Opciones de <code>json_encode()</code></h3>
+<p>El segundo parámetro es una <strong>máscara de bits</strong>: varias opciones se combinan con el operador de bits <code>|</code> (no con <code>||</code> ni con <code>OR</code>, que son operadores lógicos y darían <code>true</code>, es decir, el valor 1).</p>
+<table><thead><tr><th>Opción</th><th>Efecto</th></tr></thead><tbody><tr><td><code>JSON_PRETTY_PRINT</code></td><td>Saltos de línea y sangría: legible para las personas (para ficheros y depurar; en una API ocupa más)</td></tr><tr><td><code>JSON_UNESCAPED_UNICODE</code></td><td>Escribe <code>"cafés"</code> en lugar de <code>"caf\u00e9s"</code></td></tr><tr><td><code>JSON_UNESCAPED_SLASHES</code></td><td>Escribe <code>"a/b"</code> en lugar de <code>"a\/b"</code> (útil con URLs)</td></tr><tr><td><code>JSON_THROW_ON_ERROR</code></td><td>Lanza una excepción <code>JsonException</code> si hay un error (apartado 4)</td></tr><tr><td><code>JSON_FORCE_OBJECT</code></td><td>Convierte también las listas en objetos: <code>{"0":"a","1":"b"}</code></td></tr><tr><td><code>JSON_PRESERVE_ZERO_FRACTION</code></td><td>Escribe <code>10.0</code> en lugar de <code>10</code> para los <code>float</code></td></tr><tr><td><code>JSON_NUMERIC_CHECK</code></td><td>Convierte en números los textos que lo parecen. <strong>¡Cuidado!</strong> <code>"0612345678"</code> pasa a ser <code>612345678</code></td></tr><tr><td><code>JSON_HEX_TAG</code>, <code>JSON_HEX_AMP</code>, <code>JSON_HEX_APOS</code>, <code>JSON_HEX_QUOT</code></td><td>Escapan <code>&lt; &gt;</code>, <code>&amp;</code>, <code>'</code> y <code>"</code> como <code>\u003C</code>... Necesario para incrustar JSON dentro de una página HTML (apartado 6)</td></tr><tr><td><code>JSON_INVALID_UTF8_SUBSTITUTE</code></td><td>Sustituye los caracteres que no son UTF-8 válido en lugar de dar error</td></tr><tr><td><code>JSON_PARTIAL_OUTPUT_ON_ERROR</code></td><td>Si un valor no se puede codificar, pone <code>null</code> en su lugar y sigue</td></tr></tbody></table>
+<pre><code>&lt;?php
+$carta = ['bar' =&gt; 'Bar Baio', 'web' =&gt; 'https://barbaio.gal', 'platos' =&gt; ['Pulpo á feira', 'Café']];
+echo json_encode($carta, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);</code></pre>
+<h2>3.- Decodificar: de JSON a PHP con <code>json_decode()</code></h2>
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>Ahora Carlos tiene que hacer lo contrario: la aplicación del móvil le envía un pedido en JSON y tiene que leerlo desde PHP.</p>
+</div>
+<p><code>json_decode($json, $asociativo, $profundidad, $opciones)</code> convierte un texto JSON en datos de PHP:</p>
+<ul><li>por defecto, los <strong>objetos</strong> JSON se convierten en objetos <code>stdClass</code> (se accede con <code>-&gt;</code>),
+</li><li>con el segundo parámetro a <code>true</code>, se convierten en <strong>arrays asociativos</strong> (se accede con <code>[]</code>). Es la forma más habitual de trabajar en PHP.
+</li></ul>
+<pre><code>&lt;?php
+$json = '{"mesa": 7, "platos": [{"nombre": "Pulpo", "cantidad": 2}], "pagado": false}';
+
+$objeto = json_decode($json);
+echo $objeto-&gt;platos[0]-&gt;nombre;        // "Pulpo"
+
+$array = json_decode($json, true);
+echo $array['platos'][0]['cantidad'];   // 2
+var_dump($array['pagado']);             // bool(false)</code></pre>
+<ul><li><strong>Tipos</strong>: <code>5</code> llega como <code>int</code>, <code>5.0</code> como <code>float</code>, <code>true</code> como <code>bool</code>. Los enteros demasiado grandes llegan como <code>float</code> y pierden precisión, salvo con la opción <code>JSON_BIGINT_AS_STRING</code>.
+</li><li><strong>Profundidad</strong>: el tercer parámetro (512 por defecto) limita cuántos niveles de anidamiento se aceptan. Si el documento es más profundo, <code>json_decode</code> falla. Es una protección contra documentos maliciosos.
+</li><li><strong>Objetos vacíos</strong>: con <code>true</code>, tanto <code>{}</code> como <code>[]</code> se convierten en <code>[]</code>. Si vuelves a codificarlo, el objeto vacío se habrá convertido en un array vacío.
+</li></ul>
+<div class="caja debes"><div class="titulo-caja">Debes conocer</div>
+<p><code>json_decode</code> devuelve <code>null</code> cuando el texto no es JSON válido... pero también cuando el texto es literalmente <code>null</code>, que es JSON válido. Por eso, para saber si ha habido un error <strong>no basta con comprobar si el resultado es <code>null</code></strong>: hay que consultar <code>json_last_error()</code> o usar <code>JSON_THROW_ON_ERROR</code> (apartado 4).</p>
+</div>
+<h2>4.- Errores</h2>
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>Una versión antigua de la aplicación del móvil envía los pedidos con comillas simples, y el script de Carlos los da por buenos sin avisar: los pedidos llegan vacíos a la cocina. Juan le enseña a detectar los errores de JSON.</p>
+</div>
+<p><code>json_encode</code> y <code>json_decode</code> <strong>no muestran avisos ni lanzan excepciones</strong> por defecto: si algo falla, devuelven <code>false</code> o <code>null</code> en silencio. Hay dos formas de detectar el error:</p>
+<p><strong>a) Consultar el último error</strong>: <code>json_last_error()</code> devuelve un código y <code>json_last_error_msg()</code> su descripción en inglés.</p>
+<table><thead><tr><th>Constante</th><th>Significado</th></tr></thead><tbody><tr><td><code>JSON_ERROR_NONE</code></td><td>No hay error</td></tr><tr><td><code>JSON_ERROR_SYNTAX</code></td><td>Error de sintaxis (comillas simples, comas sobrantes, texto cortado...)</td></tr><tr><td><code>JSON_ERROR_DEPTH</code></td><td>Se ha superado la profundidad máxima</td></tr><tr><td><code>JSON_ERROR_UTF8</code></td><td>Caracteres que no son UTF-8 válido (por ejemplo, un texto en ISO-8859-1)</td></tr><tr><td><code>JSON_ERROR_CTRL_CHAR</code></td><td>Caracteres de control no permitidos</td></tr><tr><td><code>JSON_ERROR_INF_OR_NAN</code></td><td>Al codificar: un valor <code>INF</code> o <code>NAN</code> (JSON no los admite)</td></tr><tr><td><code>JSON_ERROR_UNSUPPORTED_TYPE</code></td><td>Al codificar: un tipo que no se puede convertir (por ejemplo, un recurso)</td></tr></tbody></table>
+<pre><code>&lt;?php
+$pedido = json_decode("{'mesa': 7}", true);      // comillas simples: no es JSON válido
+if (json_last_error() !== JSON_ERROR_NONE) {
+    echo "Pedido no válido: " . json_last_error_msg();   // "Syntax error"
+}</code></pre>
+<p><strong>b) Excepciones (recomendado, PHP 7.3+)</strong>: con la opción <code>JSON_THROW_ON_ERROR</code>, si hay un error se lanza una excepción <code>JsonException</code> que se captura con <code>try ... catch</code>. Así es imposible olvidarse de comprobar el error.</p>
+<pre><code>&lt;?php
+try {
+    $pedido = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+} catch (JsonException $e) {
+    http_response_code(400);
+    echo "Pedido no válido: " . $e-&gt;getMessage();
+}</code></pre>
+<div class="caja recomendacion"><div class="titulo-caja">Recomendación</div>
+<p>En el material de referencia aparece una clase <code>JsonHandler</code> que comprueba el resultado con <code>if ($result)</code>. Es un error: el JSON <code>0</code>, <code>false</code>, <code>""</code> o <code>[]</code> es válido, pero su resultado es "falso" en PHP y se trataría como un error. Compara siempre con <code>=== false</code> (al codificar), consulta <code>json_last_error()</code>, o mejor, usa <code>JSON_THROW_ON_ERROR</code>. En PHP 8.3 existe además <code>json_validate()</code> para comprobar si un texto es JSON válido sin decodificarlo.</p>
+</div>
+<h2>5.- JSON y ficheros</h2>
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>La carta del bar cambia cada temporada. Carlos decide guardarla en un fichero <code>carta.json</code>, que el dueño puede incluso editar a mano con cuidado.</p>
+</div>
+<p>JSON es un formato muy cómodo para guardar en ficheros datos con estructura. Se combina con las funciones de ficheros que ya conoces:</p>
+<pre><code>&lt;?php
+const CARTA = __DIR__ . '/datos/carta.json';
+
+function cargarCarta(): array {
+    if (!is_file(CARTA)) {
+        return [];
+    }
+    return json_decode(file_get_contents(CARTA), true, 512, JSON_THROW_ON_ERROR);
+}
+
+function guardarCarta(array $carta): void {
+    $json = json_encode($carta, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+    file_put_contents(CARTA, $json, LOCK_EX);          // LOCK_EX: nadie escribe a la vez
+}</code></pre>
+<ul><li>Para <strong>modificar</strong> un dato, se carga todo el fichero, se cambia en el array y se vuelve a guardar todo.
+</li><li>Si muchos usuarios escriben a la vez, usa <code>LOCK_EX</code> (o <code>flock</code>) y, para no dejar nunca el fichero a medias, escribe en un temporal y renómbralo (lo viste en los apuntes de ficheros).
+</li><li>Para registros que solo se <strong>añaden</strong> (un historial, un log), es cómodo el formato <strong>JSON Lines</strong> (<code>.jsonl</code>): un documento JSON por línea, que se añade con <code>FILE_APPEND</code> sin tener que leer todo el fichero.
+</li></ul>
+<div class="caja debes"><div class="titulo-caja">Debes conocer</div>
+<p>Un fichero JSON con <code>JSON_PRETTY_PRINT</code> es fácil de leer y de corregir a mano, pero si alguien se equivoca (una coma de más, unas comillas simples), <code>json_decode</code> fallará. Comprueba siempre los errores al cargar y valida que los datos tienen la estructura que esperas.</p>
+</div>
+<h2>6.- JSON en la web: APIs</h2>
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>Por fin, Carlos programa <code>api/carta.php</code>: en lugar de una página HTML, devuelve la carta en JSON para la aplicación del móvil. Y <code>api/pedido.php</code>, que recibe los pedidos en JSON.</p>
+</div>
+<p>Una <strong>API web</strong> es un script que, en lugar de una página HTML, devuelve datos (normalmente en JSON) para que los use otro programa: una aplicación del móvil, el JavaScript de una página o el programa de otra empresa.</p>
+<h3>6.1.- Devolver JSON</h3>
+<ul><li>Indica el tipo de contenido con la cabecera <code>Content-Type: application/json; charset=utf-8</code> (con <code>header()</code>, <strong>antes</strong> de enviar nada).
+</li><li>Usa <code>http_response_code()</code> para el código de estado: <code>200</code> correcto, <code>201</code> creado, <code>400</code> petición incorrecta, <code>404</code> no encontrado, <code>500</code> error del servidor.
+</li><li>No envíes nada más que el JSON (ni HTML, ni espacios, ni avisos de PHP).
+</li></ul>
+<pre><code>&lt;?php
+header('Content-Type: application/json; charset=utf-8');
+$carta = json_decode(file_get_contents(__DIR__ . '/../datos/carta.json'), true);
+echo json_encode(['ok' =&gt; true, 'carta' =&gt; $carta], JSON_UNESCAPED_UNICODE);</code></pre>
+<h3>6.2.- Recibir JSON</h3>
+<p>Cuando una aplicación envía JSON en el cuerpo de una petición POST, los datos <strong>no</strong> llegan en <code>$_POST</code> (que solo se rellena con formularios). Se leen del flujo <code>php://input</code>:</p>
+<pre><code>&lt;?php
+header('Content-Type: application/json; charset=utf-8');
+try {
+    $pedido = json_decode(file_get_contents('php://input'), true, 10, JSON_THROW_ON_ERROR);
+    if (!isset($pedido['mesa'], $pedido['platos']) || !is_int($pedido['mesa']) || !is_array($pedido['platos'])) {
+        http_response_code(400);
+        exit(json_encode(['ok' =&gt; false, 'error' =&gt; 'Faltan la mesa o los platos']));
+    }
+    // ... guardar el pedido ...
+    http_response_code(201);
+    echo json_encode(['ok' =&gt; true, 'mensaje' =&gt; 'Pedido recibido']);
+} catch (JsonException $e) {
+    http_response_code(400);
+    echo json_encode(['ok' =&gt; false, 'error' =&gt; 'JSON no válido']);
+}</code></pre>
+<p>Desde JavaScript, una página puede pedir datos a la API con <code>fetch</code> (lo verás en el módulo de Desarrollo web en entorno cliente):</p>
+<pre><code>fetch('api/carta.php').then(r =&gt; r.json()).then(datos =&gt; console.log(datos.carta));</code></pre>
+<h3>6.3.- Consumir una API externa</h3>
+<p><code>file_get_contents()</code> puede leer una URL (si <code>allow_url_fopen</code> está activado). Con <code>stream_context_create()</code> se indican el método, las cabeceras o el tiempo de espera. La respuesta se decodifica con <code>json_decode</code> y, como viene de fuera, <strong>se valida</strong>.</p>
+<pre><code>&lt;?php
+$contexto = stream_context_create(['http' =&gt; ['timeout' =&gt; 5, 'header' =&gt; "Accept: application/json\r\n"]]);
+$respuesta = @file_get_contents('https://api.example.com/tiempo?ciudad=Baio', false, $contexto);
+if ($respuesta !== false) {
+    $tiempo = json_decode($respuesta, true);
+    echo $tiempo['temperatura'] ?? 'sin datos';
+}</code></pre>
+<div class="caja debes"><div class="titulo-caja">Debes conocer</div>
+<p><strong>Seguridad.</strong> Nunca te fíes de los datos JSON que llegan de fuera: comprueba que existen los campos y que tienen el tipo esperado, limita la profundidad y el tamaño, y escápalos con <code>htmlspecialchars()</code> si los vas a mostrar en una página. Si incrustas JSON dentro de una etiqueta <code>&lt;script&gt;</code> de una página, codifícalo con <code>JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT</code>: si no, un texto con <code>&lt;/script&gt;</code> podría cerrar la etiqueta e inyectar código.</p>
+</div>
+<h2>7.- Ejercicio resuelto: API de opiniones del Bar Baio</h2>
+<div class="caja resuelto"><div class="titulo-caja">Ejercicio resuelto</div>
+<p>Crea un script <code>api/opiniones.php</code> que, con una petición <strong>GET</strong>, devuelva en JSON las opiniones guardadas en <code>datos/opiniones.json</code> (de la más reciente a la más antigua) y, con una petición <strong>POST</strong> que envíe un JSON <code>{"autor": "...", "nota": 1-5, "texto": "..."}</code>, valide los datos y añada la opinión.</p>
+<pre><code>&lt;?php
+header('Content-Type: application/json; charset=utf-8');
+const FICHERO = __DIR__ . '/../datos/opiniones.json';
+
+function responder(int $codigo, array $datos): never {
+    http_response_code($codigo);
+    echo json_encode($datos, JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+function cargar(): array {
+    return is_file(FICHERO) ? json_decode(file_get_contents(FICHERO), true, 512, JSON_THROW_ON_ERROR) : [];
+}
+
+try {
+    if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+        responder(200, ['ok' =&gt; true, 'opiniones' =&gt; array_reverse(cargar())]);
+    }
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $nueva = json_decode(file_get_contents('php://input'), true, 5, JSON_THROW_ON_ERROR);
+        $autor = trim((string) ($nueva['autor'] ?? ''));
+        $texto = trim((string) ($nueva['texto'] ?? ''));
+        $nota  = $nueva['nota'] ?? null;
+        if ($autor === '' || $texto === '' || !is_int($nota) || $nota &lt; 1 || $nota &gt; 5) {
+            responder(400, ['ok' =&gt; false, 'error' =&gt; 'Datos incorrectos']);
+        }
+        $opiniones   = cargar();
+        $opiniones[] = ['fecha' =&gt; date(DATE_ATOM), 'autor' =&gt; $autor, 'nota' =&gt; $nota, 'texto' =&gt; $texto];
+        file_put_contents(FICHERO, json_encode($opiniones, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
+        responder(201, ['ok' =&gt; true]);
+    }
+    responder(405, ['ok' =&gt; false, 'error' =&gt; 'Método no permitido']);
+} catch (JsonException $e) {
+    responder(400, ['ok' =&gt; false, 'error' =&gt; 'JSON no válido: ' . $e-&gt;getMessage()]);
+}</code></pre>
+<p>Observa: todas las respuestas son JSON (también los errores) con su código HTTP, el JSON recibido se decodifica con excepción y profundidad limitada, se comprueban los campos y sus tipos, las fechas se guardan como texto ISO 8601, y el fichero se escribe con bloqueo.</p>
+</div>
+<h2>8.- Resumen de funciones</h2>
+<table><thead><tr><th>Tarea</th><th>Funciones y opciones</th></tr></thead><tbody><tr><td>Codificar</td><td><code>json_encode($valor, $opciones)</code></td></tr><tr><td>Decodificar</td><td><code>json_decode($json, true)</code> (array asociativo) o <code>json_decode($json)</code> (objetos <code>stdClass</code>)</td></tr><tr><td>Opciones de codificación</td><td><code>JSON_PRETTY_PRINT</code>, <code>JSON_UNESCAPED_UNICODE</code>, <code>JSON_UNESCAPED_SLASHES</code>, <code>JSON_FORCE_OBJECT</code>, <code>JSON_PRESERVE_ZERO_FRACTION</code>, <code>JSON_NUMERIC_CHECK</code>, <code>JSON_HEX_TAG</code>...</td></tr><tr><td>Opciones de decodificación</td><td><code>JSON_BIGINT_AS_STRING</code>, <code>JSON_OBJECT_AS_ARRAY</code>, profundidad</td></tr><tr><td>Errores</td><td><code>json_last_error()</code>, <code>json_last_error_msg()</code>, <code>JSON_THROW_ON_ERROR</code> + <code>JsonException</code></td></tr><tr><td>Objetos</td><td>atributos públicos, <code>JsonSerializable::jsonSerialize()</code>, <code>enum</code> con valor</td></tr><tr><td>Listas</td><td><code>array_is_list()</code>, <code>array_values()</code></td></tr><tr><td>Fechas</td><td><code>date(DATE_ATOM)</code>, <code>DateTime::format()</code></td></tr><tr><td>Web</td><td><code>header('Content-Type: application/json')</code>, <code>http_response_code()</code>, <code>file_get_contents('php://input')</code>, <code>stream_context_create()</code></td></tr></tbody></table>
+<div class="caja autoeval"><div class="titulo-caja">Autoevaluación</div>
+<ul><li>¿Es válido el JSON <code>{'nombre': 'Ana'}</code>? <strong>No: las claves y los textos deben ir entre comillas dobles.</strong>
+</li><li>¿Qué devuelve <code>json_encode([1 =&gt; "a", 2 =&gt; "b"])</code>? <strong>El objeto <code>{"1":"a","2":"b"}</code>, porque las claves no empiezan en 0.</strong>
+</li><li>Después de <code>unset($lista[0])</code>, ¿qué harías antes de codificar <code>$lista</code> para que siga siendo un array JSON? <strong><code>array_values($lista)</code>.</strong>
+</li><li>¿Por qué no basta con <code>if (json_decode($texto) === null)</code> para detectar un error? <strong>Porque el texto <code>"null"</code> es JSON válido y también da <code>null</code>.</strong>
+</li><li>¿Qué opción usarías para que <code>"Pulpo á feira"</code> no se escriba como <code>"Pulpo \u00e1 feira"</code>? <strong><code>JSON_UNESCAPED_UNICODE</code>.</strong>
+</li><li>¿Dónde están los datos de una petición POST que envía JSON? <strong>En el cuerpo de la petición: <code>file_get_contents('php://input')</code>, no en <code>$_POST</code>.</strong>
+</li><li>¿Qué pasa con un atributo <code>private</code> al hacer <code>json_encode</code> de un objeto? <strong>No aparece, salvo que la clase implemente <code>JsonSerializable</code> y lo incluya.</strong>
+</li></ul>
+</div>
+<h2>9.- Ejercicios para practicar</h2>
+<p>En la carpeta <strong>Ejercicios JSON</strong> tienes un fichero de ejemplos por cada parte de estos apuntes, pensados para ejecutarlos en <strong>modo depuración paso a paso</strong>, y en <code>problemas/</code> sus problemas con las soluciones:</p>
+<table><thead><tr><th>Fichero</th><th>Contenido</th><th>Apartado</th></tr></thead><tbody><tr><td><code>e01-JSON.php</code></td><td><code>json_encode</code> básico: tipos, listas frente a objetos, <code>array_is_list</code>, <code>array_values</code>, objetos</td><td>1 y 2.1-2.2</td></tr><tr><td><code>e02-JSON.php</code></td><td><code>json_decode</code>: objetos <code>stdClass</code> o arrays, tipos, profundidad, enteros grandes, <code>{}</code> y <code>[]</code></td><td>3</td></tr><tr><td><code>e03-JSON.php</code></td><td>Opciones de <code>json_encode</code></td><td>2.3</td></tr><tr><td><code>e04-JSON.php</code></td><td>Errores: <code>json_last_error</code>, <code>json_last_error_msg</code>, <code>JSON_THROW_ON_ERROR</code>, UTF-8 no válido</td><td>4</td></tr><tr><td><code>e05-JSON.php</code></td><td>Objetos y JSON: <code>JsonSerializable</code>, fechas, <code>enum</code>, crear objetos a partir de JSON</td><td>2.2</td></tr><tr><td><code>e06-JSON.php</code></td><td>JSON y ficheros: cargar, modificar y guardar; JSON Lines</td><td>5</td></tr><tr><td><code>e07-JSON.php</code></td><td>JSON en la web: respuestas de una API, leer el cuerpo de la petición, validar, incrustar JSON en HTML</td><td>6</td></tr><tr><td><code>e07-api.php</code></td><td>Una API de verdad (GET y POST) para probar con <code>php -S localhost:8000</code> y Postman o curl</td><td>6 y 7</td></tr></tbody></table>
+<div class="pie">Material elaborado a partir del material base del módulo. Ejemplos probados con PHP 8.2.</div>
+</body></html>

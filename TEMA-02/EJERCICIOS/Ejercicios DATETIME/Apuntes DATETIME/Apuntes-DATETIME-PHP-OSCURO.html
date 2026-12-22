@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tema 2 (ampliación): fecha y hora en PHP</title>
+<style>
+@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+:root { color-scheme: dark; }
+body { font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.55; color: #d8d8d8;
+       background: #1b1c1f; max-width: 860px; margin: 0 auto; padding: 0 16px 60px; }
+a { color: #8ab4f8; } a:visited { color: #b59cf0; }
+strong, b { color: #f0f0f0; }
+em { color: #e2e2e2; }
+.cabecera { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #555;
+            padding: 6px 0; margin-bottom: 14px; font-size: 9pt; gap: 8px; color: #a8a8a8; }
+.cabecera > span { flex: 1; } .cabecera > span:last-child { text-align: right; }
+.cabecera .centro { flex: 2; text-align: center; color: #b9a4f0; font-weight: bold; font-style: italic; }
+h1 { font-size: 17pt; color: #cdbdf7; border-bottom: 3px solid #5e4a9c; padding-bottom: 4px; }
+h2 { font-size: 13.5pt; background: #33294f; color: #e3dafc; padding: 4px 8px; margin-top: 26px; border-radius: 3px; }
+h3 { font-size: 11.5pt; color: #b9a4f0; margin-top: 18px; }
+h4 { font-size: 10.5pt; color: #a993ea; margin: 14px 0 4px; }
+ul, ol { margin: 4px 0 8px; padding-left: 22px; }
+li { margin: 2px 0; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; color: #d9a6f7; background: #2a2433;
+       padding: 0 3px; border-radius: 2px; }
+pre { background: #131416; border: 1px solid #333; border-left: 4px solid #8e6bd1; padding: 8px 10px; margin: 0;
+      overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+pre code { color: #d8d8d8; background: none; padding: 0; font-size: 9pt; }
+pre .c, .ig .bloque .c { color: #8aa67a; font-style: italic; }
+pre .s, .ig .s { color: #e6a27a; }
+pre .k, .ig .k { color: #d38cf2; font-weight: bold; }
+pre .v, .ig .v { color: #8cc4f5; }
+pre .f { color: #dcd38a; }
+pre .n, .ig .n { color: #d9b26f; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 9.5pt; }
+th { background: #2e2647; color: #e3dafc; } th, td { border: 1px solid #4a4a4a; padding: 4px 6px; text-align: left; vertical-align: top; }
+tr:nth-child(even) > td { background: #222326; }
+.tabla { overflow-x: auto; max-width: 100%; }
+.tabla > table { margin: 8px 0 12px; }
+blockquote { border-left: 4px solid #555; margin: 10px 0; padding: 2px 12px; color: #b8b8b8; }
+.caja { border: 1px solid #666; border-left-width: 5px; border-radius: 3px; padding: 4px 12px 6px; margin: 12px 0; }
+.caja > p:first-of-type { margin-top: 2px; }
+.titulo-caja { font-weight: bold; margin: 4px 0 2px; color: #f0f0f0; }
+.caso { background: #1d2e16; border-color: #7cb342; }
+.debes { background: #16263a; border-color: #5b8fd6; }
+.saber { background: #33300f; border-color: #d9b200; }
+.recomendacion { background: #3a2812; border-color: #e08a2e; }
+.resuelto { background: #26272b; border-color: #8a8a8a; }
+.autoeval { background: #2a213d; border-color: #8e6bd1; }
+.error { background: #3a1a1a; border-color: #d64545; }
+
+figure { margin: 12px 0; text-align: center; }
+figure svg, figure img { max-width: 100%; height: auto; background: #f2f2f5; border-radius: 6px; padding: 8px;
+       box-sizing: border-box; filter: brightness(.93); border: none !important; }
+figcaption { font-size: 9pt; color: #a0a0a0; font-style: italic; margin-top: 4px; }
+/* infografías con estilos en línea (temas 5 a 8): rejilla de dos columnas que pasa a una si no cabe */
+[style*="grid-template-columns:1fr 1fr"] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)) !important; }
+[style*="grid-column:1 / span 2"] { grid-column: 1 / -1 !important; }
+.pie { margin-top: 30px; border-top: 1px dashed #555; font-size: 8.5pt; color: #8a8a8a; text-align: center; padding-top: 6px; }
+
+/* infografía con clases (tema 4) */
+.ig { font-size: 8.6pt; line-height: 1.35; color: #d8d8d8; }
+.ig-titulo { background: #33294f; border: 1px solid #5e4a9c; padding: 6px 10px; margin: 0 0 6px; display: flex;
+       justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; border-radius: 3px; }
+.ig-titulo b { font-size: 13pt; color: #e3dafc; } .ig-titulo span { font-size: 9pt; font-style: italic; color: #c8c8c8; }
+.ig-panel { border: 1px solid #444; background: #202125; margin: 0 0 7px; border-radius: 3px; }
+.ig-panel > h5 { margin: 0; padding: 3px 7px; font-size: 9.5pt; border-bottom: 1px solid #444; color: #f0f0f0; }
+.ig-panel > div { padding: 4px 7px 5px; }
+.ig-azul > h5 { background: #16304a; } .ig-lila > h5 { background: #2e2647; } .ig-lima > h5 { background: #2a3a14; }
+.ig-rosa > h5 { background: #3d1f3d; } .ig-amarillo > h5 { background: #33300f; } .ig-naranja > h5 { background: #3a2812; }
+.ig-verde > h5 { background: #1d2e16; } .ig-celeste > h5 { background: #123236; }
+.ig code { font-size: 8pt; color: #d8d8d8; background: none; }
+.ig .bloque { display: block; background: #131416; border-left: 3px solid #8e6bd1; padding: 3px 6px; margin: 3px 0; white-space: normal; }
+.ig table { font-size: 8.2pt; margin: 3px 0; } .ig th, .ig td { padding: 1px 4px; }
+.ig ul { margin: 2px 0; padding-left: 15px; } .ig li { margin: 1px 0; }
+.ig .nota { font-size: 8pt; color: #b0b0b0; margin: 3px 0 0; }
+.ig .ok { color: #8fd16a; font-weight: bold; } .ig .mal { color: #f07a7a; font-weight: bold; }
+.ig .flujo { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; margin: 2px 0 4px; }
+.ig .flujo span { border: 1px solid #777; border-radius: 4px; padding: 1px 5px; background: #33300f; font-weight: bold; }
+.ig .flujo i { font-style: normal; color: #a0a0a0; }
+.ig .arbol { font-family: Consolas, monospace; font-size: 8pt; line-height: 1.25; }
+.ig-pie { text-align: center; font-size: 8pt; color: #a0a0a0; margin-top: 5px; }
+
+/* bloques de código plegables */
+details.codigo { margin: 10px 0; border-radius: 3px; }
+details.codigo > summary { cursor: pointer; list-style: none; user-select: none; font-size: 8.5pt; color: #b0b0b0;
+       background: #26272b; border: 1px solid #333; border-left: 4px solid #8e6bd1; padding: 3px 10px;
+       display: flex; gap: 10px; align-items: baseline; }
+details.codigo > summary::-webkit-details-marker { display: none; }
+details.codigo > summary::before { content: "\25B8"; color: #b9a4f0; display: inline-block; width: 1em;
+       transition: transform .15s; }
+details.codigo[open] > summary::before { transform: rotate(90deg); }
+details.codigo[open] > summary { border-bottom: none; }
+details.codigo > summary:hover { background: #2f3035; color: #e8e8e8; }
+details.codigo > summary .lenguaje { color: #b9a4f0; font-weight: bold; }
+details.codigo > summary .vista-previa { font-family: Consolas, "Courier New", monospace; color: #8a8a8a;
+       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; display: none; }
+details.codigo:not([open]) > summary .vista-previa { display: inline; }
+details.codigo > summary .copiar { margin-left: auto; font-size: 8pt; color: #b0b0b0; background: #34353a;
+       border: 1px solid #4a4a4a; border-radius: 3px; padding: 0 6px; cursor: pointer; }
+details.codigo > summary .copiar:hover { color: #fff; border-color: #8e6bd1; }
+.caja details.codigo > summary, .caja pre { background: #131416; }
+.barra { position: fixed; right: 14px; bottom: 14px; display: flex; gap: 6px; z-index: 10; }
+.barra button { font: 9pt Arial, sans-serif; color: #e8e8e8; background: #34353a; border: 1px solid #555;
+       border-radius: 4px; padding: 5px 10px; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.5); }
+.barra button:hover { border-color: #8e6bd1; }
+@media (max-width: 640px) { .cabecera { flex-direction: column; text-align: center; }
+                            .cabecera > span:last-child { text-align: center; } .barra { display: none; } }
+@media print { .barra, .copiar { display: none; } }
+
+/* índice lateral */
+.lateral { position: fixed; top: 0; left: 0; bottom: 0; width: 290px; background: #202125; border-right: 1px solid #333;
+           overflow-y: auto; z-index: 20; font-size: 9.5pt; transition: transform .2s; box-sizing: border-box;
+           padding: 0 10px 20px 8px; }
+.lateral-cabecera { position: sticky; top: 0; background: #202125; display: flex; align-items: center; gap: 6px;
+           padding: 10px 2px 8px; border-bottom: 1px solid #333; margin-bottom: 6px; font-weight: bold; color: #b9a4f0; }
+.lateral-cabecera .titulo-indice { flex: 1; }
+.lateral button, .abrir-indice { font: 9pt Arial, sans-serif; color: #d8d8d8; background: #34353a; border: 1px solid #4a4a4a;
+           border-radius: 3px; padding: 2px 7px; cursor: pointer; }
+.lateral button:hover, .abrir-indice:hover { border-color: #8e6bd1; color: #fff; }
+.lateral ul { list-style: none; margin: 0; padding-left: 14px; }
+.lateral > ul { padding-left: 0; }
+.lateral li { margin: 1px 0; position: relative; }
+.lateral a { display: block; color: #c8c8c8; text-decoration: none; padding: 2px 4px 2px 16px; border-radius: 3px;
+           border-left: 2px solid transparent; }
+.lateral ul ul a { color: #a8a8a8; font-size: 9pt; }
+.lateral a code { font-size: 8.5pt; background: none; color: inherit; padding: 0; }
+.lateral a:hover { background: #2c2d32; color: #fff; }
+.lateral a.activo { border-left-color: #8e6bd1; background: #2a2433; color: #cdbdf7; }
+.lateral .flecha { position: absolute; left: 0; top: 2px; width: 14px; text-align: center; cursor: pointer; color: #888;
+           user-select: none; }
+.lateral .flecha:hover { color: #b9a4f0; }
+.lateral li.cerrado > ul { display: none; }
+.abrir-indice { position: fixed; top: 10px; left: 10px; z-index: 19; box-shadow: 0 2px 6px rgba(0,0,0,.5); display: none; }
+body { transition: margin-left .2s; }
+@media (min-width: 1000px) {
+  body.con-indice { margin-left: 310px; margin-right: auto; }
+}
+body:not(.con-indice) .lateral { transform: translateX(-100%); }
+body:not(.con-indice) .abrir-indice { display: block; }
+@media (max-width: 999px) { .lateral { box-shadow: 4px 0 16px rgba(0,0,0,.6); } }
+
+.lateral-acciones { display: grid; grid-template-columns: auto 1fr 1fr; gap: 4px 6px; align-items: center;
+           padding: 2px 2px 8px; margin-bottom: 6px; border-bottom: 1px solid #333; font-size: 8.5pt; color: #a8a8a8; }
+.lateral-acciones button { width: 100%; }
+.lateral li.plegado > a { color: #7a7a7a; }
+.lateral li.plegado > a::after { content: " (plegado)"; font-size: 8pt; color: #666; }
+/* apartados plegables */
+h2[id], h3[id], h4[id] { scroll-margin-top: 14px; }
+details.apartado > summary { list-style: none; cursor: pointer; }
+details.apartado > summary::-webkit-details-marker { display: none; }
+details.apartado > summary h2 { display: flex; align-items: baseline; gap: 8px; }
+details.apartado > summary h2::before { content: "\25BE"; color: #b9a4f0; font-size: 11pt; width: 1em; flex: none; }
+details.apartado:not([open]) > summary h2::before { content: "\25B8"; }
+details.apartado:not([open]) > summary h2 { opacity: .85; }
+details.apartado > summary:hover h2 { background: #41346a; }
+@media print { .lateral, .abrir-indice { display: none !important; } body.con-indice { margin-left: auto; } }
+</style>
+</head>
+<body>
+<button type="button" class="abrir-indice" onclick="alternarIndice()" title="Mostrar el índice">&#9776; Índice</button>
+<nav class="lateral" aria-label="Índice"><div class="lateral-cabecera"><span class="titulo-indice">Índice</span><button type="button" onclick="indiceEntero(true)" title="Desplegar todo el índice">+</button><button type="button" onclick="indiceEntero(false)" title="Plegar todo el índice">&minus;</button><button type="button" onclick="alternarIndice()" title="Ocultar el índice">&laquo;</button></div><div class="lateral-acciones"><span>Apartados</span><button type="button" onclick="apartados(true)" title="Desplegar todos los apartados del documento">&#9662; Desplegar</button><button type="button" onclick="apartados(false)" title="Plegar todos los apartados del documento">&#9656; Plegar</button><span>Código</span><button type="button" onclick="plegarTodo(true)" title="Desplegar todos los bloques de código">&#9662; Desplegar</button><button type="button" onclick="plegarTodo(false)" title="Plegar todos los bloques de código">&#9656; Plegar</button></div><ul><li><a href="#ap-1">1.- La fecha y la hora en el servidor</a><ul><li><a href="#ap-2">1.1.- La marca de tiempo (timestamp) Unix</a></li><li><a href="#ap-3">1.2.- La zona horaria</a></li></ul></li><li><a href="#ap-4">2.- Funciones clásicas de fecha</a><ul><li><a href="#ap-5">2.1.- <code>date()</code>: formatear una fecha</a></li><li><a href="#ap-6">2.2.- <code>mktime()</code>, <code>checkdate()</code> y <code>strtotime()</code></a></li></ul></li><li><a href="#ap-7">3.- Las clases <code>DateTime</code> y <code>DateTimeImmutable</code></a><ul><li><a href="#ap-8">3.1.- Crear una fecha</a></li><li><a href="#ap-9">3.2.- <code>format()</code> y marcas de tiempo</a></li><li><a href="#ap-10">3.3.- Modificar una fecha</a></li><li><a href="#ap-11">3.4.- <code>DateTime</code> frente a <code>DateTimeImmutable</code></a></li><li><a href="#ap-12">3.5.- Comparar fechas</a></li></ul></li><li><a href="#ap-13">4.- Leer y validar fechas: <code>createFromFormat()</code></a></li><li><a href="#ap-14">5.- Intervalos: <code>DateInterval</code></a><ul><li><a href="#ap-15">5.1.- Diferencia entre dos fechas: <code>diff()</code></a></li><li><a href="#ap-16">5.2.- Crear intervalos y sumarlos</a></li></ul></li><li><a href="#ap-17">6.- Series de fechas: <code>DatePeriod</code></a></li><li><a href="#ap-18">7.- Zonas horarias: <code>DateTimeZone</code></a></li><li><a href="#ap-19">8.- Fechas en español: <code>IntlDateFormatter</code></a></li><li><a href="#ap-20">9.- Fechas en ficheros, bases de datos y JSON</a></li><li><a href="#ap-21">10.- Ejercicio resuelto: validar una reserva</a></li><li><a href="#ap-22">11.- Resumen de funciones</a></li><li><a href="#ap-23">12.- Ejercicios para practicar</a></li></ul></nav>
+<div class="cabecera"><span>CFGS Desarrollo de Aplicaciones Web</span>
+<span class="centro">Módulo Profesional MP0613 — Desarrollo web en entorno servidor<br>APUNTES: FECHA Y HORA EN PHP</span>
+<span>IES de Rodeira</span></div>
+<h1>Tema 2 (ampliación): fecha y hora en PHP</h1>
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>El dueño del <strong>Bar Baio</strong> quiere que los clientes puedan <strong>reservar mesa</strong> desde la web. <strong>Carlos</strong> se pone manos a la obra, pero enseguida le surgen dudas: ¿cómo compruebo que la fecha que escribe el cliente existe?, ¿cómo sé si cae en lunes, que el bar está cerrado?, ¿cómo muestro "viernes, 16 de octubre" en lugar de "Friday"?, ¿cuántos días faltan para la reserva?</p>
+<p><strong>María</strong> le dice que no intente hacer esas cuentas a mano (meses de 28, 30 o 31 días, años bisiestos, cambios de hora...): PHP tiene una API completa para trabajar con fechas. <strong>Juan</strong> añade que hay que tener cuidado con las zonas horarias, porque el servidor del bar está alojado en otro país.</p>
+</div>
+<p>En esta unidad aprenderás a:</p>
+<ul><li>obtener y mostrar la fecha y la hora con las funciones clásicas (<code>time()</code>, <code>date()</code>, <code>mktime()</code>, <code>strtotime()</code>),
+</li><li>trabajar con objetos <strong><code>DateTime</code></strong> y <strong><code>DateTimeImmutable</code></strong>: crear, formatear, modificar y comparar fechas,
+</li><li><strong>validar</strong> las fechas que llegan de un formulario con <code>createFromFormat()</code>,
+</li><li>calcular diferencias e intervalos con <strong><code>DateInterval</code></strong> y recorrer series de fechas con <strong><code>DatePeriod</code></strong>,
+</li><li>manejar las <strong>zonas horarias</strong> con <strong><code>DateTimeZone</code></strong> y los cambios de hora,
+</li><li>mostrar fechas <strong>en español</strong> (o en gallego) con <strong><code>IntlDateFormatter</code></strong>.
+</li></ul>
+<details class="apartado" open><summary><h2 id="ap-1">1.- La fecha y la hora en el servidor</h2></summary><div class="contenido-apartado">
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>Carlos escribe <code>echo date('H:i');</code> y le sale una hora menos de la que marca su reloj. Juan le explica que PHP no sabe en qué lugar del mundo está el bar si no se lo dice nadie.</p>
+</div>
+<h3 id="ap-2">1.1.- La marca de tiempo (<em>timestamp</em>) Unix</h3>
+<p>Internamente, un ordenador guarda un instante como el <strong>número de segundos</strong> transcurridos desde el 1 de enero de 1970 a las 00:00:00 <strong>UTC</strong> (la "época Unix"). A ese número se le llama <strong>marca de tiempo</strong> o <em>timestamp</em>.</p>
+<details class="codigo" open><summary><span class="lenguaje">PHP</span><span>3 líneas</span><span class="vista-previa">&lt;?php</span><span class="copiar" role="button" title="Copiar el código">Copiar</span></summary><pre><code>&lt;?php
+echo time();                     // 1792179000 (por ejemplo): segundos desde 1970
+echo date('Y-m-d H:i', 0);       // "1970-01-01 01:00" en Madrid (00:00 en UTC)</code></pre></details>
+<ul><li>Es el mismo número en cualquier lugar del mundo: lo que cambia es cómo se muestra según la zona horaria.
+</li><li>Es cómodo para guardar y comparar, pero no es legible y no sirve para fechas con calendario (meses, años...).
+</li></ul>
+<h3 id="ap-3">1.2.- La zona horaria</h3>
+<p>La zona horaria que usan <strong>todas</strong> las funciones de fecha se toma de la directiva <code>date.timezone</code> de <code>php.ini</code>. Si no está bien configurada, las horas saldrán desplazadas. Se puede consultar y cambiar en cada script:</p>
+<details class="codigo" open><summary><span class="lenguaje">PHP</span><span>3 líneas</span><span class="vista-previa">&lt;?php</span><span class="copiar" role="button" title="Copiar el código">Copiar</span></summary><pre><code>&lt;?php
+echo date_default_timezone_get();             // "Europe/Berlin", "UTC"... lo que diga php.ini
+date_default_timezone_set('Europe/Madrid');   // a partir de aquí, hora peninsular española</code></pre></details>
+<div class="caja recomendacion"><div class="titulo-caja">Recomendación</div>
+<p>Configura <code>date.timezone = Europe/Madrid</code> en el <code>php.ini</code> de XAMPP y, en las aplicaciones, establece la zona horaria al principio (en un fichero de configuración que incluyan todas las páginas). Usa siempre identificadores del tipo <strong>Continente/Ciudad</strong> (<code>Europe/Madrid</code>, <code>Atlantic/Canary</code>, <code>America/Bogota</code>) y no abreviaturas como <code>CET</code>, que no tienen en cuenta el horario de verano.</p>
+</div>
+</div></details>
+<details class="apartado" open><summary><h2 id="ap-4">2.- Funciones clásicas de fecha</h2></summary><div class="contenido-apartado">
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>Para empezar, Carlos quiere mostrar en el pie de la web "© 2026 Bar Baio" con el año actual y, en la portada, la fecha de hoy.</p>
+</div>
+<h3 id="ap-5">2.1.- <code>date()</code>: formatear una fecha</h3>
+<p><code>date($formato, $timestamp)</code> devuelve la fecha como texto según el <code>$formato</code>. Si no se indica el <code>$timestamp</code>, usa el instante actual. Cada letra del formato se sustituye por una parte de la fecha; el resto de caracteres se copian tal cual (para escribir una letra literal se escapa con <code>\</code>).</p>
+<div class="tabla"><table><thead><tr><th>Carácter</th><th>Descripción</th><th>Ejemplo (viernes 16/10/2026 21:05:09)</th></tr></thead><tbody><tr><td><code>d</code> / <code>j</code></td><td>Día del mes con / sin ceros iniciales</td><td><code>16</code> / <code>16</code> (el 5 sería <code>05</code> / <code>5</code>)</td></tr><tr><td><code>D</code> / <code>l</code> (ele)</td><td>Día de la semana en inglés, abreviado / completo</td><td><code>Fri</code> / <code>Friday</code></td></tr><tr><td><code>N</code> / <code>w</code></td><td>Día de la semana en número: ISO (1 = lunes ... 7 = domingo) / (0 = domingo ... 6 = sábado)</td><td><code>5</code> / <code>5</code></td></tr><tr><td><code>z</code></td><td>Día del año empezando en 0</td><td><code>288</code></td></tr><tr><td><code>W</code></td><td>Número de semana ISO 8601 (las semanas empiezan en lunes)</td><td><code>42</code> (de <code>01</code> a <code>53</code>)</td></tr><tr><td><code>m</code> / <code>n</code></td><td>Mes con / sin ceros iniciales</td><td><code>10</code> / <code>10</code></td></tr><tr><td><code>M</code> / <code>F</code></td><td>Mes en inglés, abreviado / completo</td><td><code>Oct</code> / <code>October</code></td></tr><tr><td><code>t</code></td><td>Número de días del mes</td><td><code>31</code></td></tr><tr><td><code>L</code></td><td>¿Año bisiesto? (1 o 0)</td><td><code>0</code></td></tr><tr><td><code>Y</code> / <code>y</code></td><td>Año con cuatro / dos dígitos</td><td><code>2026</code> / <code>26</code></td></tr><tr><td><code>H</code> / <code>G</code></td><td>Hora 00-23 con / sin ceros iniciales</td><td><code>21</code> / <code>21</code></td></tr><tr><td><code>h</code> / <code>g</code></td><td>Hora 01-12 con / sin ceros iniciales</td><td><code>09</code> / <code>9</code></td></tr><tr><td><code>A</code> / <code>a</code></td><td>AM o PM / am o pm</td><td><code>PM</code> / <code>pm</code></td></tr><tr><td><code>i</code> / <code>s</code></td><td>Minutos / segundos con ceros iniciales</td><td><code>05</code> / <code>09</code></td></tr><tr><td><code>u</code> / <code>v</code></td><td>Microsegundos / milisegundos (con <code>date()</code> siempre son 0; con objetos <code>DateTime</code> no)</td><td><code>000000</code> / <code>000</code></td></tr><tr><td><code>e</code> / <code>T</code> / <code>P</code></td><td>Zona horaria: identificador / abreviatura / diferencia con UTC</td><td><code>Europe/Madrid</code> / <code>CEST</code> / <code>+02:00</code></td></tr><tr><td><code>U</code></td><td>Marca de tiempo Unix</td><td><code>1792177509</code></td></tr><tr><td><code>c</code></td><td>Fecha ISO 8601 completa (igual que la constante <code>DATE_ATOM</code>)</td><td><code>2026-10-16T21:05:09+02:00</code></td></tr></tbody></table></div>
+<details class="codigo" open><summary><span class="lenguaje">PHP</span><span>5 líneas</span><span class="vista-previa">&lt;?php</span><span class="copiar" role="button" title="Copiar el código">Copiar</span></summary><pre><code>&lt;?php
+echo date('d/m/Y');                       // "16/10/2026"
+echo date('H:i');                         // "21:05"
+echo '© ' . date('Y') . ' Bar Baio';      // "© 2026 Bar Baio"
+echo date('\H\o\y \e\s l');               // "Hoy es Friday" (las letras escapadas no se sustituyen)</code></pre></details>
+<div class="caja debes"><div class="titulo-caja">Debes conocer</div>
+<p><code>date()</code> escribe los nombres de los días y los meses <strong>siempre en inglés</strong>. Para mostrarlos en español se usa <code>IntlDateFormatter</code> (apartado 8).</p>
+</div>
+<h3 id="ap-6">2.2.- <code>mktime()</code>, <code>checkdate()</code> y <code>strtotime()</code></h3>
+<ul><li><code>mktime($hora, $minuto, $segundo, $mes, $dia, $año)</code> devuelve la marca de tiempo de una fecha concreta. ¡Ojo con el orden: <strong>mes antes que día</strong>! Si un valor se sale de rango, PHP lo "desborda": el 30 de febrero se convierte en el 2 de marzo.
+</li><li><code>checkdate($mes, $dia, $año)</code> devuelve <code>true</code> si la fecha existe. Es la forma sencilla de comprobar una fecha formada por tres números.
+</li><li><code>strtotime($texto, $base)</code> convierte un texto en inglés en una marca de tiempo: fechas (<code>"2026-10-16"</code>) o expresiones relativas (<code>"+1 week"</code>, <code>"next monday"</code>, <code>"last day of next month"</code>). Devuelve <code>false</code> si no lo entiende.
+</li></ul>
+<details class="codigo" open><summary><span class="lenguaje">PHP</span><span>7 líneas</span><span class="vista-previa">&lt;?php</span><span class="copiar" role="button" title="Copiar el código">Copiar</span></summary><pre><code>&lt;?php
+$ts = mktime(0, 0, 0, 2, 30, 2026);                   // ¡el 30 de febrero no existe!
+echo date('Y-m-d', $ts);                              // "2026-03-02": PHP lo ha desbordado
+var_dump(checkdate(2, 29, 2026));                     // bool(false): 2026 no es bisiesto
+var_dump(checkdate(2, 29, 2028));                     // bool(true)
+echo date('Y-m-d', strtotime('next monday', strtotime('2026-10-16')));   // "2026-10-19"
+var_dump(strtotime('mañana'));                        // bool(false): solo entiende inglés</code></pre></details>
+<div class="caja saber"><div class="titulo-caja">Para saber más</div>
+<p>Las funciones clásicas trabajan con marcas de tiempo (números enteros), son fáciles de usar para cosas sencillas, pero con ellas las cuentas con meses, intervalos y zonas horarias se complican. Para todo lo demás se usan las <strong>clases</strong> de la extensión <em>Date/Time</em>, disponibles desde PHP 5.2: <code>DateTime</code>, <code>DateTimeImmutable</code>, <code>DateTimeZone</code>, <code>DateInterval</code> y <code>DatePeriod</code>.</p>
+</div>
+</div></details>
+<details class="apartado" open><summary><h2 id="ap-7">3.- Las clases <code>DateTime</code> y <code>DateTimeImmutable</code></h2></summary><div class="contenido-apartado">
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>Carlos necesita guardar en una variable la fecha de una reserva y poder preguntarle cosas: qué día de la semana es, cuántos días faltan, si es anterior a otra... María le recomienda usar objetos.</p>
+</div>
+<h3 id="ap-8">3.1.- Crear una fecha</h3>
+<p>Un objeto <code>DateTime</code> representa un <strong>instante</strong> (fecha, hora y zona horaria). El constructor recibe un texto con la fecha, en cualquiera de los formatos que entiende <code>strtotime()</code>, y opcionalmente una zona horaria:</p>
+<details class="codigo" open><summary><span class="lenguaje">PHP</span><span>8 líneas</span><span class="vista-previa">&lt;?php</span><span class="copiar" role="button" title="Copiar el código">Copiar</span></summary><pre><code>&lt;?php
+$ahora    = new DateTime();                      // fecha y hora actuales (igual que 'now')
+$reserva  = new DateTime('2026-10-16 21:30');    // fecha y hora concretas
+$soloDia  = new DateTime('2026-10-16');          // si no hay hora, las 00:00:00
+$manana   = new DateTime('tomorrow');            // mañana a las 00:00:00
+$enDiez   = new DateTime('+10 days');            // dentro de 10 días, a la hora actual
+$deUnix   = new DateTime('@1792179000');         // a partir de una marca de tiempo (en UTC)
+echo $reserva-&gt;format('d/m/Y H:i');              // "16/10/2026 21:30"</code></pre></details>
+<p>Si PHP no entiende el texto, el constructor <strong>lanza una excepción</strong> (<code>Exception</code>; en PHP 8.3, <code>DateMalformedStringException</code>), así que cuando la fecha viene de fuera hay que usar <code>try ... catch</code> o, mejor, <code>createFromFormat()</code> (apartado 4).</p>
+<div class="caja debes"><div class="titulo-caja">Debes conocer</div>
+<p>El constructor intenta entender casi cualquier cosa, y a veces entiende algo distinto de lo que queríamos. En el material de referencia aparece <code>new DateTime('2015, May 12')</code>: PHP interpreta <code>2015</code> como <strong>la hora 20:15</strong> y el año que pone es el actual (<code>2026-05-12 20:15:00</code>). Usa siempre el formato <code>AAAA-MM-DD</code> o <code>createFromFormat()</code> con un formato explícito.</p>
+</div>
+<h3 id="ap-9">3.2.- <code>format()</code> y marcas de tiempo</h3>
+<ul><li><code>$fecha-&gt;format($formato)</code> usa los mismos caracteres que <code>date()</code> (tabla del apartado 2.1). También hay constantes con los formatos estándar: <code>DATE_ATOM</code> (ISO 8601, <code>2026-10-16T21:30:00+02:00</code>), <code>DATE_RFC2822</code>, <code>DATE_COOKIE</code>...
+</li><li><code>getTimestamp()</code> devuelve la marca de tiempo y <code>setTimestamp($ts)</code> la cambia.
+</li></ul>
+<h3 id="ap-10">3.3.- Modificar una fecha</h3>
+<details class="codigo" open><summary><span class="lenguaje">PHP</span><span>7 líneas</span><span class="vista-previa">&lt;?php</span><span class="copiar" role="button" title="Copiar el código">Copiar</span></summary><pre><code>&lt;?php
+$fecha = new DateTime('2026-10-16 21:30');
+$fecha-&gt;setDate(2026, 12, 24);          // cambia el día: 2026-12-24 21:30
+$fecha-&gt;setTime(14, 0);                 // cambia la hora: 2026-12-24 14:00
+$fecha-&gt;modify('+1 day');               // expresión relativa: 2026-12-25 14:00
+$fecha-&gt;modify('next monday');          // 2026-12-28 00:00 (¡pone la hora a 00:00!)
+$fecha-&gt;modify('last day of this month');  // 2026-12-31 00:00</code></pre></details>
+<p>Como en <code>mktime()</code>, los valores fuera de rango se desbordan: <code>setDate(2015, 12, 35)</code> da el 4 de enero de 2016 y <code>setTime(25, 70)</code> pasa al día siguiente a las 02:10.</p>
+<h3 id="ap-11">3.4.- <code>DateTime</code> frente a <code>DateTimeImmutable</code></h3>
+<p>Los métodos de <code>DateTime</code> <strong>modifican el propio objeto</strong> (y además lo devuelven). Si dos variables apuntan al mismo objeto, o si se lo pasas a una función, el cambio afecta a todos. Es una fuente de errores muy habitual:</p>
+<details class="codigo" open><summary><span class="lenguaje">PHP</span><span>4 líneas</span><span class="vista-previa">&lt;?php</span><span class="copiar" role="button" title="Copiar el código">Copiar</span></summary><pre><code>&lt;?php
+$reserva = new DateTime('2026-10-16');
+$recordatorio = $reserva-&gt;modify('-1 day');   // ¡también ha cambiado $reserva!
+echo $reserva-&gt;format('d');                   // "15"</code></pre></details>
+<p><code>DateTimeImmutable</code> tiene los mismos métodos, pero <strong>nunca cambia el objeto</strong>: devuelve uno nuevo con el resultado.</p>
+<details class="codigo" open><summary><span class="lenguaje">PHP</span><span>5 líneas</span><span class="vista-previa">&lt;?php</span><span class="copiar" role="button" title="Copiar el código">Copiar</span></summary><pre><code>&lt;?php
+$reserva = new DateTimeImmutable('2026-10-16');
+$recordatorio = $reserva-&gt;modify('-1 day');   // un objeto nuevo
+echo $reserva-&gt;format('d');                   // "16": no ha cambiado
+echo $recordatorio-&gt;format('d');              // "15"</code></pre></details>
+<div class="caja recomendacion"><div class="titulo-caja">Recomendación</div>
+<p>Usa <strong><code>DateTimeImmutable</code></strong> por defecto y recuerda guardar el resultado (<code>$fecha = $fecha-&gt;modify(...)</code>). Si tienes que usar <code>DateTime</code> y no quieres modificar el original, haz una copia con <code>clone</code>. Las dos clases implementan la interfaz <code>DateTimeInterface</code>, que puedes usar como tipo en los parámetros de tus funciones.</p>
+</div>
+<h3 id="ap-12">3.5.- Comparar fechas</h3>
+<p>Los objetos de fecha se pueden comparar directamente con <code>&lt;</code>, <code>&gt;</code>, <code>==</code>, <code>&lt;=</code>, <code>&gt;=</code> (se compara el instante, aunque estén en distintas zonas horarias):</p>
+<details class="codigo" open><summary><span class="lenguaje">PHP</span><span>6 líneas</span><span class="vista-previa">&lt;?php</span><span class="copiar" role="button" title="Copiar el código">Copiar</span></summary><pre><code>&lt;?php
+$maria  = new DateTimeImmutable('1985-04-05');
+$carlos = new DateTimeImmutable('1982-08-15');
+if ($maria &gt; $carlos) {
+    echo 'María es más joven que Carlos';   // nació después
+}</code></pre></details>
+</div></details>
+<details class="apartado" open><summary><h2 id="ap-13">4.- Leer y validar fechas: <code>createFromFormat()</code></h2></summary><div class="contenido-apartado">
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>En el formulario de reservas, un cliente escribe "30/02/2026" y otro "mañana por la noche". Carlos necesita comprobar que la fecha tiene el formato correcto <strong>y</strong> que existe.</p>
+</div>
+<p><code>DateTimeImmutable::createFromFormat($formato, $texto, $zona)</code> crea una fecha a partir de un texto que debe seguir <strong>exactamente</strong> el formato indicado (con los caracteres de <code>date()</code>). Devuelve <code>false</code> si el texto no encaja.</p>
+<details class="codigo" open><summary><span class="lenguaje">PHP</span><span>5 líneas</span><span class="vista-previa">&lt;?php</span><span class="copiar" role="button" title="Copiar el código">Copiar</span></summary><pre><code>&lt;?php
+$fecha = DateTimeImmutable::createFromFormat('d/m/Y', '16/10/2026');
+echo $fecha-&gt;format('Y-m-d H:i:s');   // "2026-10-16 21:05:09": ¡con la hora ACTUAL!
+$fecha = DateTimeImmutable::createFromFormat('!d/m/Y', '16/10/2026');
+echo $fecha-&gt;format('Y-m-d H:i:s');   // "2026-10-16 00:00:00"</code></pre></details>
+<ul><li>Los campos que no aparecen en el formato se toman del <strong>momento actual</strong>. Para ponerlos a cero, empieza el formato con <code>!</code> (o termínalo con <code>|</code>).
+</li><li>Si la fecha "encaja" en el formato pero no existe (<code>30/02/2026</code>), <strong>no</strong> devuelve <code>false</code>: la desborda (2 de marzo) y anota un aviso que se consulta con <code>DateTimeImmutable::getLastErrors()</code>.
+</li></ul>
+<p>Por eso, una validación completa comprueba las dos cosas:</p>
+<details class="codigo" open><summary><span class="lenguaje">PHP</span><span>9 líneas</span><span class="vista-previa">&lt;?php</span><span class="copiar" role="button" title="Copiar el código">Copiar</span></summary><pre><code>&lt;?php
+function validarFecha(string $texto, string $formato = 'd/m/Y'): ?DateTimeImmutable {
+    $fecha = DateTimeImmutable::createFromFormat('!' . $formato, $texto);
+    $errores = DateTimeImmutable::getLastErrors();       // false si no hubo avisos (PHP 8.2)
+    if ($fecha === false || ($errores !== false &amp;&amp; $errores['warning_count'] &gt; 0)) {
+        return null;
+    }
+    return $fecha;
+}</code></pre></details>
+<p>Una comprobación más corta y también muy usada: volver a formatear la fecha y ver si coincide con el texto original (<code>$fecha-&gt;format($formato) === $texto</code>).</p>
+<div class="caja debes"><div class="titulo-caja">Debes conocer</div>
+<p>Los campos de formulario <code>&lt;input type="date"&gt;</code> y <code>&lt;input type="datetime-local"&gt;</code> envían la fecha <strong>siempre</strong> con el formato ISO (<code>2026-10-16</code> y <code>2026-10-16T21:30</code>), aunque el navegador la muestre como <code>16/10/2026</code>. Se leen con los formatos <code>Y-m-d</code> y <code>Y-m-d\TH:i</code>. Aun así, hay que validarlos: cualquiera puede enviar otra cosa.</p>
+</div>
+</div></details>
+<details class="apartado" open><summary><h2 id="ap-14">5.- Intervalos: <code>DateInterval</code></h2></summary><div class="contenido-apartado">
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>El bar regala un postre a los clientes que cumplen años en el día de la reserva, y hace descuento a los menores de 12 años. Carlos necesita calcular edades y diferencias entre fechas.</p>
+</div>
+<h3 id="ap-15">5.1.- Diferencia entre dos fechas: <code>diff()</code></h3>
+<p><code>$fecha1-&gt;diff($fecha2)</code> devuelve un objeto <code>DateInterval</code> con la diferencia:</p>
+<ul><li><code>y</code>, <code>m</code>, <code>d</code>, <code>h</code>, <code>i</code>, <code>s</code>: años, meses, días, horas, minutos y segundos (desglosados),
+</li><li><code>days</code>: el número <strong>total</strong> de días,
+</li><li><code>invert</code>: 1 si <code>$fecha2</code> es anterior a <code>$fecha1</code> (diferencia negativa).
+</li></ul>
+<details class="codigo" open><summary><span class="lenguaje">PHP</span><span>7 líneas</span><span class="vista-previa">&lt;?php</span><span class="copiar" role="button" title="Copiar el código">Copiar</span></summary><pre><code>&lt;?php
+$nacimiento = new DateTimeImmutable('2008-02-29');
+$hoy        = new DateTimeImmutable('2026-10-16');
+$edad = $nacimiento-&gt;diff($hoy);
+echo $edad-&gt;y;                                           // 18 (años cumplidos)
+echo $edad-&gt;format('%y años, %m meses y %d días');       // "18 años, 7 meses y 17 días"
+echo $edad-&gt;format('%a días en total');                  // "6804 días en total"</code></pre></details>
+<p>El método <code>format()</code> de <code>DateInterval</code> usa <strong>otros</strong> caracteres, precedidos de <code>%</code>: <code>%y</code> años, <code>%m</code> meses, <code>%d</code> días, <code>%h</code> horas, <code>%i</code> minutos, <code>%s</code> segundos, <code>%a</code> días totales, <code>%R</code> el signo (<code>+</code> o <code>-</code>). En mayúsculas (<code>%Y</code>, <code>%M</code>, <code>%D</code>, <code>%H</code>...) salen con ceros a la izquierda: <code>%Y</code> da <code>02</code> y <code>%y</code> da <code>2</code>.</p>
+<h3 id="ap-16">5.2.- Crear intervalos y sumarlos</h3>
+<p>El constructor de <code>DateInterval</code> recibe la duración en formato <strong>ISO 8601</strong>: empieza por <code>P</code> (<em>period</em>), seguido de la cantidad y la unidad: <code>Y</code> años, <code>M</code> meses, <code>W</code> semanas, <code>D</code> días; y, después de una <code>T</code> (<em>time</em>), <code>H</code> horas, <code>M</code> minutos, <code>S</code> segundos.</p>
+<div class="tabla"><table><thead><tr><th>Intervalo</th><th>Significado</th></tr></thead><tbody><tr><td><code>P1D</code></td><td>1 día</td></tr><tr><td><code>P2W</code></td><td>2 semanas</td></tr><tr><td><code>P1M</code></td><td>1 mes</td></tr><tr><td><code>PT1M</code></td><td>1 minuto (la <code>T</code> cambia el significado de la <code>M</code>)</td></tr><tr><td><code>PT1H30M</code></td><td>1 hora y 30 minutos</td></tr><tr><td><code>P1Y2M10DT2H30M</code></td><td>1 año, 2 meses, 10 días, 2 horas y 30 minutos</td></tr></tbody></table></div>
+<details class="codigo" open><summary><span class="lenguaje">PHP</span><span>5 líneas</span><span class="vista-previa">&lt;?php</span><span class="copiar" role="button" title="Copiar el código">Copiar</span></summary><pre><code>&lt;?php
+$reserva = new DateTimeImmutable('2026-10-16 21:30');
+$finCena = $reserva-&gt;add(new DateInterval('PT2H'));          // 23:30
+$recordatorio = $reserva-&gt;sub(new DateInterval('P1D'));      // 2026-10-15 21:30
+$intervalo = DateInterval::createFromDateString('3 days');   // también con texto en inglés</code></pre></details>
+<div class="caja debes"><div class="titulo-caja">Debes conocer</div>
+<p><strong>Sumar meses es traicionero</strong>: el 31 de enero + 1 mes = "31 de febrero", que PHP desborda al <strong>3 de marzo</strong>. Si lo que quieres es "el último día del mes siguiente", usa <code>modify('last day of next month')</code>. Lo mismo pasa con el 29 de febrero + 1 año.</p>
+</div>
+</div></details>
+<details class="apartado" open><summary><h2 id="ap-17">6.- Series de fechas: <code>DatePeriod</code></h2></summary><div class="contenido-apartado">
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>El bar organiza un curso de cocina todos los martes de noviembre, y Carlos quiere mostrar la lista de fechas. También necesita generar el calendario de un mes para elegir el día de la reserva.</p>
+</div>
+<p><code>new DatePeriod($inicio, $intervalo, $fin)</code> genera todas las fechas desde <code>$inicio</code>, sumando cada vez <code>$intervalo</code>, mientras sean <strong>anteriores</strong> a <code>$fin</code>. Se recorre con <code>foreach</code>, y cada elemento es un objeto fecha (del mismo tipo que <code>$inicio</code>).</p>
+<details class="codigo" open><summary><span class="lenguaje">PHP</span><span>6 líneas</span><span class="vista-previa">&lt;?php</span><span class="copiar" role="button" title="Copiar el código">Copiar</span></summary><pre><code>&lt;?php
+$inicio = new DateTimeImmutable('2026-11-03');                   // primer martes de noviembre
+$fin    = new DateTimeImmutable('2026-12-01');
+foreach (new DatePeriod($inicio, new DateInterval('P1W'), $fin) as $martes) {
+    echo $martes-&gt;format('d/m') . ' ';                           // "03/11 10/11 17/11 24/11"
+}</code></pre></details>
+<ul><li>En lugar de la fecha final se puede indicar el <strong>número de repeticiones</strong>: <code>new DatePeriod($inicio, $intervalo, 3)</code> da la fecha de inicio y 3 más (4 fechas).
+</li><li>La opción <code>DatePeriod::EXCLUDE_START_DATE</code> omite la fecha de inicio, y <code>DatePeriod::INCLUDE_END_DATE</code> (PHP 8.2) incluye la fecha final.
+</li><li><code>iterator_count($periodo)</code> cuenta las fechas sin recorrerlas a mano.
+</li></ul>
+</div></details>
+<details class="apartado" open><summary><h2 id="ap-18">7.- Zonas horarias: <code>DateTimeZone</code></h2></summary><div class="contenido-apartado">
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>Un grupo de turistas de Nueva York reserva desde su país para cuando visiten Galicia. Además, el servidor de la web está alojado en Irlanda. Juan le explica a Carlos la diferencia entre el <strong>instante</strong> y cómo se <strong>muestra</strong> en cada lugar.</p>
+</div>
+<p>Un objeto <code>DateTimeZone</code> representa una zona horaria. Se pasa como segundo parámetro al crear una fecha o se cambia con <code>setTimezone()</code>, que <strong>no cambia el instante</strong>, solo cómo se muestra:</p>
+<details class="codigo" open><summary><span class="lenguaje">PHP</span><span>6 líneas</span><span class="vista-previa">&lt;?php</span><span class="copiar" role="button" title="Copiar el código">Copiar</span></summary><pre><code>&lt;?php
+$madrid = new DateTimeZone('Europe/Madrid');
+$cena = new DateTimeImmutable('2026-10-16 21:30', $madrid);
+echo $cena-&gt;setTimezone(new DateTimeZone('America/New_York'))-&gt;format('H:i T');   // "15:30 EDT"
+echo $cena-&gt;setTimezone(new DateTimeZone('UTC'))-&gt;format('H:i');                  // "19:30"
+echo $madrid-&gt;getOffset($cena);                                                    // 7200 (segundos: +2 h)</code></pre></details>
+<ul><li><code>DateTimeZone::listIdentifiers()</code> devuelve todos los identificadores válidos (útil para un <code>&lt;select&gt;</code>).
+</li><li>Una práctica muy extendida es <strong>guardar las fechas en UTC</strong> (en la base de datos o en ficheros) y convertirlas a la zona del usuario solo al mostrarlas.
+</li></ul>
+<div class="caja debes"><div class="titulo-caja">Debes conocer</div>
+<p><strong>El cambio de hora.</strong> En España, el último domingo de octubre a las 03:00 se vuelve a las 02:00: ese día tiene <strong>25 horas</strong>, y el último domingo de marzo tiene 23. Por eso no es lo mismo sumar <code>P1D</code> (un día de calendario: la misma hora del día siguiente) que <code>PT24H</code> (24 horas exactas): alrededor del cambio de hora dan resultados distintos. Para citas y reservas usa días (<code>P1D</code>); para medir duraciones, horas o marcas de tiempo.</p>
+</div>
+</div></details>
+<details class="apartado" open><summary><h2 id="ap-19">8.- Fechas en español: <code>IntlDateFormatter</code></h2></summary><div class="contenido-apartado">
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>La web del bar está en español y en gallego. Carlos busca en Internet cómo mostrar "viernes, 16 de octubre de 2026" y encuentra ejemplos con <code>setlocale()</code> y <code>strftime()</code>. María le advierte que esa función ya no se debe usar.</p>
+</div>
+<p>La clase <code>IntlDateFormatter</code> de la extensión <strong>intl</strong> (activada en XAMPP) formatea fechas según el idioma y las costumbres de cada país (<em>locale</em>):</p>
+<details class="codigo" open><summary><span class="lenguaje">PHP</span><span>6 líneas</span><span class="vista-previa">&lt;?php</span><span class="copiar" role="button" title="Copiar el código">Copiar</span></summary><pre><code>&lt;?php
+$fecha = new DateTimeImmutable('2026-10-16 21:30');
+$f = new IntlDateFormatter('es_ES', IntlDateFormatter::FULL, IntlDateFormatter::SHORT);
+echo $f-&gt;format($fecha);       // "viernes, 16 de octubre de 2026, 21:30"
+$f = new IntlDateFormatter('gl_ES', IntlDateFormatter::FULL, IntlDateFormatter::NONE);
+echo $f-&gt;format($fecha);       // "venres, 16 de outubro de 2026"</code></pre></details>
+<ul><li>Los estilos para la fecha y para la hora son <code>FULL</code>, <code>LONG</code>, <code>MEDIUM</code>, <code>SHORT</code> y <code>NONE</code> (no mostrar). Con <code>es_ES</code> y <code>SHORT</code> la fecha sale como <code>16/10/26</code>, y con <code>LONG</code> como <code>16 de octubre de 2026</code>.
+</li><li>Para un formato a medida se indica un <strong>patrón</strong> (sexto parámetro o <code>setPattern()</code>). Los patrones son los de ICU, <strong>distintos</strong> de los de <code>date()</code>: <code>EEEE</code> día de la semana, <code>d</code> día, <code>MMMM</code> nombre del mes, <code>MM</code> mes en número, <code>y</code> año, <code>HH:mm</code> hora y minutos; el texto literal va entre comillas simples.
+</li></ul>
+<details class="codigo" open><summary><span class="lenguaje">PHP</span><span>5 líneas</span><span class="vista-previa">&lt;?php</span><span class="copiar" role="button" title="Copiar el código">Copiar</span></summary><pre><code>&lt;?php
+$f = new IntlDateFormatter('es_ES', IntlDateFormatter::NONE, IntlDateFormatter::NONE,
+                           'Europe/Madrid', IntlDateFormatter::GREGORIAN, "EEEE d 'de' MMMM");
+echo $f-&gt;format(new DateTimeImmutable('2026-10-16'));    // "viernes 16 de octubre"
+echo IntlDateFormatter::formatObject(new DateTimeImmutable('2026-10-16'), 'MMMM', 'es_ES');   // "octubre"</code></pre></details>
+<div class="caja recomendacion"><div class="titulo-caja">Recomendación</div>
+<p>En el material de referencia se usan <code>setlocale(LC_ALL, 'es_ES')</code> y <code>strftime()</code>. <strong><code>strftime()</code> está obsoleta desde PHP 8.1</strong> (y se eliminará). Además, <code>setlocale</code> depende de los idiomas instalados en el servidor (en Windows el nombre es <code>Spanish_Spain</code> y el resultado sale en la codificación Windows-1252, así que "sábado" aparece mal en una página UTF-8). Usa <code>IntlDateFormatter</code>. Si el servidor no tuviera la extensión intl, la alternativa es un array con los nombres de los días y los meses indexado por <code>format('N')</code> y <code>format('n')</code>.</p>
+</div>
+</div></details>
+<details class="apartado" open><summary><h2 id="ap-20">9.- Fechas en ficheros, bases de datos y JSON</h2></summary><div class="contenido-apartado">
+<ul><li><strong>Bases de datos</strong> (MySQL / MariaDB): las columnas <code>DATE</code> y <code>DATETIME</code> usan los formatos <code>Y-m-d</code> y <code>Y-m-d H:i:s</code>.
+</li><li><strong>JSON y APIs</strong>: como JSON no tiene tipo fecha, se envían como texto ISO 8601 (<code>$fecha-&gt;format(DATE_ATOM)</code>) o como marca de tiempo. <code>json_encode</code> de un objeto <code>DateTime</code> produce un formato propio de PHP que otros lenguajes no entienden.
+</li><li><strong>Para leerlas</strong>, se usa <code>createFromFormat()</code> con el mismo formato con el que se guardaron.
+</li></ul>
+</div></details>
+<details class="apartado" open><summary><h2 id="ap-21">10.- Ejercicio resuelto: validar una reserva</h2></summary><div class="contenido-apartado">
+<div class="caja resuelto"><div class="titulo-caja">Ejercicio resuelto</div>
+<p>El formulario de reservas envía <code>fecha</code> (<code>&lt;input type="date"&gt;</code>) y <code>hora</code> (<code>&lt;input type="time"&gt;</code>). Escribe una función que compruebe que la fecha y la hora son válidas, que la reserva es para dentro de <strong>al menos 2 horas</strong> y <strong>como mucho 60 días</strong>, que <strong>no es lunes</strong> (cerrado) y que la hora está entre las 13:00 y las 15:30 o entre las 20:30 y las 23:00. Si es correcta, devuelve la confirmación en español.</p>
+<details class="codigo" open><summary><span class="lenguaje">PHP</span><span>31 líneas</span><span class="vista-previa">&lt;?php</span><span class="copiar" role="button" title="Copiar el código">Copiar</span></summary><pre><code>&lt;?php
+date_default_timezone_set('Europe/Madrid');
+
+function validarReserva(string $fecha, string $hora, DateTimeImmutable $ahora): array {
+    $reserva = DateTimeImmutable::createFromFormat('!Y-m-d H:i', "$fecha $hora");
+    $avisos = DateTimeImmutable::getLastErrors();
+    if ($reserva === false || ($avisos !== false &amp;&amp; $avisos['warning_count'] &gt; 0)) {
+        return ['ok' =&gt; false, 'error' =&gt; 'Fecha u hora no válidas'];
+    }
+    if ($reserva &lt; $ahora-&gt;modify('+2 hours')) {
+        return ['ok' =&gt; false, 'error' =&gt; 'Reserva con al menos 2 horas de antelación'];
+    }
+    if ($reserva &gt; $ahora-&gt;add(new DateInterval('P60D'))) {
+        return ['ok' =&gt; false, 'error' =&gt; 'Como mucho, con 60 días de antelación'];
+    }
+    if ($reserva-&gt;format('N') === '1') {
+        return ['ok' =&gt; false, 'error' =&gt; 'Los lunes está cerrado'];
+    }
+    $hm = $reserva-&gt;format('H:i');          // "HH:MM" se puede comparar como texto
+    if (!(($hm &gt;= '13:00' &amp;&amp; $hm &lt;= '15:30') || ($hm &gt;= '20:30' &amp;&amp; $hm &lt;= '23:00'))) {
+        return ['ok' =&gt; false, 'error' =&gt; 'Fuera del horario de comidas y cenas'];
+    }
+    $f = new IntlDateFormatter('es_ES', IntlDateFormatter::FULL, IntlDateFormatter::SHORT);
+    $dias = $ahora-&gt;setTime(0, 0)-&gt;diff($reserva-&gt;setTime(0, 0))-&gt;days;
+    return ['ok' =&gt; true, 'mensaje' =&gt; 'Reserva para el ' . $f-&gt;format($reserva) . " (dentro de $dias días)"];
+}
+
+$ahora = new DateTimeImmutable('2026-10-16 12:00');
+print_r(validarReserva('2026-10-23', '21:30', $ahora));   // ok: "viernes, 23 de octubre de 2026, 21:30 (dentro de 7 días)"
+print_r(validarReserva('2026-10-19', '21:30', $ahora));   // "Los lunes está cerrado"
+print_r(validarReserva('2026-02-30', '21:30', $ahora));   // "Fecha u hora no válidas"</code></pre></details>
+<p>Observa: el "ahora" se pasa como parámetro (así la función se puede probar con cualquier fecha), se usa <code>DateTimeImmutable</code> para que <code>modify</code> y <code>add</code> no cambien <code>$ahora</code>, la fecha se valida con <code>!</code> y <code>getLastErrors()</code>, y los días se cuentan entre las medianoches para que no influya la hora.</p>
+</div>
+</div></details>
+<details class="apartado" open><summary><h2 id="ap-22">11.- Resumen de funciones</h2></summary><div class="contenido-apartado">
+<div class="tabla"><table><thead><tr><th>Tarea</th><th>Funciones y clases</th></tr></thead><tbody><tr><td>Instante actual y zona</td><td><code>time()</code>, <code>date_default_timezone_set()</code>, <code>date_default_timezone_get()</code></td></tr><tr><td>Funciones clásicas</td><td><code>date()</code>, <code>mktime()</code>, <code>checkdate()</code>, <code>strtotime()</code></td></tr><tr><td>Crear fechas</td><td><code>new DateTimeImmutable($texto, $zona)</code>, <code>createFromFormat($formato, $texto)</code>, <code>getLastErrors()</code></td></tr><tr><td>Mostrar</td><td><code>format()</code>, <code>DATE_ATOM</code>, <code>IntlDateFormatter</code></td></tr><tr><td>Modificar</td><td><code>modify()</code>, <code>setDate()</code>, <code>setTime()</code>, <code>setTimestamp()</code>, <code>add()</code>, <code>sub()</code></td></tr><tr><td>Comparar y diferencias</td><td><code>&lt;</code>, <code>&gt;</code>, <code>==</code>, <code>diff()</code>, <code>DateInterval::format()</code></td></tr><tr><td>Intervalos y series</td><td><code>new DateInterval('P1D')</code>, <code>DateInterval::createFromDateString()</code>, <code>new DatePeriod()</code>, <code>iterator_count()</code></td></tr><tr><td>Zonas horarias</td><td><code>new DateTimeZone()</code>, <code>setTimezone()</code>, <code>getOffset()</code>, <code>DateTimeZone::listIdentifiers()</code></td></tr></tbody></table></div>
+<div class="caja autoeval"><div class="titulo-caja">Autoevaluación</div>
+<ul><li>¿Qué devuelve <code>date('Y-m-d', mktime(0, 0, 0, 2, 30, 2026))</code>? <strong>"2026-03-02": la fecha se desborda al 2 de marzo.</strong>
+</li><li>¿Por qué <code>createFromFormat('d/m/Y', ...)</code> da una hora distinta cada vez? <strong>Porque los campos que faltan se toman del momento actual; hay que empezar el formato con <code>!</code>.</strong>
+</li><li>¿Cómo detectas que el usuario ha escrito <code>30/02/2026</code>? <strong>Con <code>getLastErrors()</code> (hay un aviso) o comparando <code>$fecha-&gt;format('d/m/Y')</code> con el texto.</strong>
+</li><li>Después de <code>$b = $a-&gt;modify('+1 day')</code> con un <code>DateTime</code>, ¿cuánto vale <code>$a</code>? <strong>También ha cambiado: <code>$a</code> y <code>$b</code> son el mismo objeto. Con <code>DateTimeImmutable</code>, <code>$a</code> no cambia.</strong>
+</li><li>¿Qué diferencia hay entre <code>P1M</code> y <code>PT1M</code>? <strong><code>P1M</code> es un mes y <code>PT1M</code> un minuto.</strong>
+</li><li>¿Qué día da <code>2026-01-31</code> + <code>P1M</code>? <strong>El 3 de marzo de 2026.</strong>
+</li><li>¿Qué usarías para mostrar "viernes, 16 de octubre de 2026"? <strong><code>IntlDateFormatter</code> con el locale <code>es_ES</code> y el estilo <code>FULL</code> (no <code>strftime</code>, que está obsoleta).</strong>
+</li></ul>
+</div>
+</div></details>
+<details class="apartado" open><summary><h2 id="ap-23">12.- Ejercicios para practicar</h2></summary><div class="contenido-apartado">
+<p>En la carpeta <strong>Ejercicios DATETIME</strong> tienes un fichero de ejemplos por cada parte de estos apuntes, pensados para ejecutarlos en <strong>modo depuración paso a paso</strong>, y en <code>problemas/</code> sus problemas con las soluciones:</p>
+<div class="tabla"><table><thead><tr><th>Fichero</th><th>Contenido</th><th>Apartado</th></tr></thead><tbody><tr><td><code>e01-DATETIME.php</code></td><td>Marca de tiempo, zona horaria y funciones clásicas: <code>time</code>, <code>date</code>, <code>mktime</code>, <code>checkdate</code>, <code>strtotime</code>, <code>hrtime</code></td><td>1 y 2</td></tr><tr><td><code>e02-DATETIME.php</code></td><td><code>DateTime</code> y <code>DateTimeImmutable</code>: crear, <code>format</code>, marcas de tiempo, modificar, comparar, mutable frente a inmutable</td><td>3</td></tr><tr><td><code>e03-DATETIME.php</code></td><td><code>createFromFormat</code>, <code>!</code>, <code>getLastErrors</code> y validación de fechas de formularios</td><td>4</td></tr><tr><td><code>e04-DATETIME.php</code></td><td><code>DateInterval</code>: <code>diff</code>, edades, <code>format</code>, crear intervalos, <code>add</code> / <code>sub</code>, el problema de fin de mes</td><td>5</td></tr><tr><td><code>e05-DATETIME.php</code></td><td><code>DatePeriod</code>: series de fechas, días laborables, calendario de un mes</td><td>6</td></tr><tr><td><code>e06-DATETIME.php</code></td><td><code>DateTimeZone</code>: convertir entre zonas, UTC, cambio de hora</td><td>7</td></tr><tr><td><code>e07-DATETIME.php</code></td><td>Fechas en español con <code>IntlDateFormatter</code>; fechas en bases de datos y JSON</td><td>8 y 9</td></tr></tbody></table></div>
+</div></details>
+<div class="pie">Material elaborado a partir del material base del módulo. Ejemplos probados con PHP 8.2.</div>
+<div class="barra">
+  <button type="button" onclick="apartados(true)" title="Desplegar todos los apartados">Desplegar apartados</button>
+  <button type="button" onclick="apartados(false)" title="Plegar todos los apartados">Plegar apartados</button>
+  <button type="button" onclick="plegarTodo(true)" title="Desplegar todos los bloques de código">Desplegar código</button>
+  <button type="button" onclick="plegarTodo(false)" title="Plegar todos los bloques de código">Plegar código</button>
+</div>
+
+<script>
+function plegarTodo(abrir) {
+  document.querySelectorAll('details.codigo').forEach(function (d) { d.open = abrir; });
+}
+document.querySelectorAll('details.codigo .copiar').forEach(function (boton) {
+  boton.addEventListener('click', function (e) {
+    e.preventDefault();                                  // que no se pliegue el bloque al copiar
+    var codigo = boton.closest('details').querySelector('pre').innerText;
+    navigator.clipboard.writeText(codigo).then(function () {
+      boton.textContent = 'Copiado';
+      setTimeout(function () { boton.textContent = 'Copiar'; }, 1200);
+    });
+  });
+});
+window.addEventListener('beforeprint', function () { plegarTodo(true); });   // al imprimir, todo desplegado
+</script>
+<script>
+(function () {
+  var cuerpo = document.body;
+  var ancho = window.matchMedia('(min-width: 1000px)');
+  // índice abierto o cerrado: se recuerda entre visitas; en pantallas estrechas empieza cerrado
+  // localStorage puede no estar disponible (algunos navegadores con ficheros locales, Moodle en un iframe...)
+  function leer() { try { return localStorage.getItem('apuntes-indice'); } catch (e) { return null; } }
+  function guardar(v) { try { localStorage.setItem('apuntes-indice', v); } catch (e) { } }
+  var guardado = leer();
+  if (guardado === null ? ancho.matches : guardado === 'abierto') cuerpo.classList.add('con-indice');
+  window.alternarIndice = function () {
+    var abierto = cuerpo.classList.toggle('con-indice');
+    guardar(abierto ? 'abierto' : 'cerrado');
+  };
+  // flechas para plegar los subapartados del índice
+  document.querySelectorAll('.lateral li').forEach(function (li) {
+    if (!li.querySelector(':scope > ul')) return;
+    var flecha = document.createElement('span');
+    flecha.className = 'flecha';
+    flecha.textContent = '\u25BE';
+    flecha.title = 'Plegar o desplegar';
+    flecha.addEventListener('click', function () {
+      var cerrado = li.classList.toggle('cerrado');
+      flecha.textContent = cerrado ? '\u25B8' : '\u25BE';
+    });
+    li.insertBefore(flecha, li.firstChild);
+  });
+  window.indiceEntero = function (abrir) {
+    document.querySelectorAll('.lateral li').forEach(function (li) {
+      var f = li.querySelector(':scope > .flecha');
+      if (!f) return;
+      li.classList.toggle('cerrado', !abrir);
+      f.textContent = abrir ? '\u25BE' : '\u25B8';
+    });
+  };
+  // abrir el apartado que contiene un destino antes de ir a él
+  function mostrar(id) {
+    var destino = document.getElementById(id);
+    if (!destino) return;
+    var d = destino.closest('details.apartado');
+    if (d) d.open = true;
+    destino.scrollIntoView({ block: 'start' });
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = decodeURIComponent(a.getAttribute('href').slice(1));
+      if (!id) return;
+      e.preventDefault();
+      history.replaceState(null, '', '#' + id);
+      mostrar(id);
+      if (!ancho.matches && a.closest('.lateral')) cuerpo.classList.remove('con-indice');
+    });
+  });
+  if (location.hash) mostrar(decodeURIComponent(location.hash.slice(1)));
+  window.apartados = function (abrir) {
+    document.querySelectorAll('details.apartado').forEach(function (d) { d.open = abrir; });
+  };
+  // resaltar en el índice el apartado que se está leyendo
+  var enlaces = {};
+  document.querySelectorAll('.lateral a[href^="#"]').forEach(function (a) {
+    enlaces[decodeURIComponent(a.getAttribute('href').slice(1))] = a;
+  });
+  var titulos = Array.prototype.filter.call(document.querySelectorAll('h2[id], h3[id], h4[id]'),
+                                            function (h) { return enlaces[h.id]; });
+  function actualizar() {
+    var actual = null;
+    for (var i = 0; i < titulos.length; i++) {
+      var d = titulos[i].closest('details.apartado');
+      if (d && !d.open && titulos[i].tagName !== 'H2') continue;   // subapartado de un apartado plegado
+      var r = titulos[i].getBoundingClientRect();
+      if (r.top < 120) actual = titulos[i]; else break;
+    }
+    document.querySelectorAll('.lateral a.activo').forEach(function (a) { a.classList.remove('activo'); });
+    if (actual) {
+      var enlace = enlaces[actual.id];
+      enlace.classList.add('activo');
+      var re = enlace.getBoundingClientRect();
+      if (re.top < 60 || re.bottom > window.innerHeight - 20) enlace.scrollIntoView({ block: 'center' });
+    }
+  }
+  window.addEventListener('scroll', actualizar, { passive: true });
+  document.addEventListener('toggle', actualizar, true);
+  actualizar();
+  // en el índice, los apartados plegados se ven más apagados
+  function marcarPlegados() {
+    document.querySelectorAll('details.apartado').forEach(function (d) {
+      var h = d.querySelector(':scope > summary h2[id]');
+      var enlace = h && enlaces[h.id];
+      if (enlace) enlace.parentElement.classList.toggle('plegado', !d.open);
+    });
+  }
+  document.addEventListener('toggle', marcarPlegados, true);
+  marcarPlegados();
+  window.addEventListener('beforeprint', function () { window.apartados(true); });
+})();
+</script>
+
+</body>
+</html>

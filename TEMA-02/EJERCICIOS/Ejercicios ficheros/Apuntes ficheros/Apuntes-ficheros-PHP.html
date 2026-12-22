@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tema 2 (ampliación): Trabajo con ficheros en PHP</title><style>
+@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+:root { --verde: #c6efa0; --verde-borde: #7cb342; --azul: #dbe9fb; --azul-borde: #5b8fd6; --amarillo: #fff6c4;
+        --amarillo-borde: #d9b200; --naranja: #ffe2c4; --naranja-borde: #e08a2e; --gris: #f1f1f1; --morado: #ece2fb; --morado-borde: #8e6bd1; }
+body { font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #222; max-width: 820px; margin: 0 auto; padding: 0 12px; background: #fff; }
+.cabecera > span { flex: 1; } .cabecera > span:last-child { text-align: right; } .cabecera .centro { flex: 2; }
+.cabecera { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #999; padding: 6px 0; margin-bottom: 14px; font-size: 9pt; }
+.cabecera .centro { text-align: center; color: #5a4fcf; font-weight: bold; font-style: italic; }
+h1 { font-size: 17pt; color: #3c3c8c; border-bottom: 3px solid #b39ddb; padding-bottom: 4px; }
+h2 { font-size: 13.5pt; background: #c9b8f0; padding: 4px 8px; margin-top: 26px; page-break-after: avoid; }
+h3 { font-size: 11.5pt; color: #3c3c8c; margin-top: 18px; page-break-after: avoid; }
+ul { margin: 4px 0 8px; padding-left: 22px; }
+li { margin: 2px 0; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; color: #6a1b9a; background: #f6f2fb; padding: 0 2px; }
+pre { background: #f7f7f9; border: 1px solid #ddd; border-left: 4px solid #8e6bd1; padding: 8px 10px; overflow-x: auto; page-break-inside: avoid; white-space: pre-wrap; overflow-wrap: anywhere; }
+pre code { color: #222; background: none; padding: 0; font-size: 9pt; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 9.5pt; page-break-inside: avoid; }
+th { background: #e8e1f7; } th, td { border: 1px solid #aaa; padding: 4px 6px; text-align: left; vertical-align: top; }
+.caja { border: 1px solid #888; border-radius: 2px; padding: 4px 12px 6px; margin: 12px 0; page-break-inside: avoid; }
+.titulo-caja { font-weight: bold; margin: 4px 0 2px; }
+.caso { background: var(--verde); border-color: var(--verde-borde); }
+.debes { background: var(--azul); border-color: var(--azul-borde); }
+.saber { background: var(--amarillo); border-color: var(--amarillo-borde); }
+.recomendacion { background: var(--naranja); border-color: var(--naranja-borde); }
+.resuelto { background: var(--gris); }
+.resuelto { page-break-inside: auto; }
+.resuelto pre { background: #fff; page-break-inside: auto; }
+.autoeval { background: var(--morado); border-color: var(--morado-borde); }
+.pie { margin-top: 30px; border-top: 1px dashed #999; font-size: 8.5pt; color: #666; text-align: center; padding-top: 6px; }
+@media print { body { max-width: none; } a { color: inherit; text-decoration: none; } }
+</style></head><body>
+<div class="cabecera"><span>CFGS Desarrollo de Aplicaciones Web</span>
+<span class="centro">Módulo Profesional MP0613 — Desarrollo web en entorno servidor<br>APUNTES: TRABAJO CON FICHEROS EN PHP</span>
+<span>IES de Rodeira</span></div>
+<h1>Tema 2 (ampliación): Trabajo con ficheros en PHP</h1>
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p><strong>Carlos</strong> ya sabe recoger datos con formularios y guardar el estado de una página en campos ocultos, pero en cuanto el usuario cierra el navegador todo se pierde. El dueño del <strong>Bar Baio</strong>, un cliente de BK Programación, quiere una página en la que sus clientes dejen opiniones, y que esas opiniones sigan ahí al día siguiente.</p>
+<p><strong>Juan</strong> le explica que todavía no van a usar una base de datos: para muchas aplicaciones pequeñas basta con guardar la información en <strong>ficheros</strong> del servidor. Le pide que estudie cómo PHP abre, lee, escribe y gestiona ficheros y directorios, y que preste atención a dos cosas que suelen olvidarse: los <strong>errores</strong> (¿y si el fichero no existe?) y la <strong>seguridad</strong> (¿y si el nombre del fichero lo escribe el usuario?).</p>
+</div>
+<p>En esta unidad aprenderás a:</p>
+<ul><li>leer y escribir ficheros de texto completos con una sola función,
+</li><li>trabajar con ficheros "a bajo nivel": abrirlos, recorrerlos con el <strong>puntero</strong>, y cerrarlos,
+</li><li>leer y escribir formatos habituales: <strong>CSV</strong>, <strong>INI</strong> y <strong>JSON</strong>,
+</li><li>obtener información de ficheros y gestionar ficheros y directorios (copiar, renombrar, borrar, listar...),
+</li><li>evitar problemas de <strong>concurrencia</strong> (dos usuarios escribiendo a la vez) y de <strong>seguridad</strong>,
+</li><li>conocer los <strong>streams</strong> de PHP (flujos), que permiten leer y escribir de la misma forma en ficheros, memoria o la red.
+</li></ul>
+<h2>1.- Ficheros en el servidor</h2>
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>Antes de escribir una línea de código, <strong>María</strong> le recuerda a Carlos algo importante: el código PHP se ejecuta en el <strong>servidor</strong>, así que los ficheros que lee y escribe están en el disco del servidor, no en el ordenador del usuario.</p>
+</div>
+<p>Cuando un script PHP trabaja con un fichero:</p>
+<ul><li>el fichero está en el <strong>sistema de ficheros del servidor</strong> (en XAMPP, tu propio disco; en producción, el disco del servidor web).
+</li><li>el script se ejecuta con los <strong>permisos del usuario del servidor web</strong> (por ejemplo, <code>www-data</code> en Linux con Apache). Si ese usuario no tiene permiso de escritura en una carpeta, <code>fopen</code> o <code>file_put_contents</code> fallarán aunque tú sí puedas escribir en ella.
+</li><li>el usuario del navegador <strong>nunca</strong> accede directamente a esos ficheros: solo ve lo que el script decida mostrar.
+</li></ul>
+<h3>1.1.- Rutas relativas, absolutas y <code>__DIR__</code></h3>
+<p>Un nombre de fichero puede indicarse con una ruta:</p>
+<ul><li><strong>absoluta</strong>: desde la raíz del disco (<code>C:\xampp\htdocs\tienda\datos\productos.txt</code> o <code>/var/www/html/tienda/datos/productos.txt</code>).
+</li><li><strong>relativa</strong>: desde el <strong>directorio de trabajo actual</strong> del script (<code>datos/productos.txt</code>), que puedes consultar con <code>getcwd()</code>.
+</li></ul>
+<p>El directorio de trabajo no siempre es la carpeta del script (por ejemplo, si un script incluye a otro de otra carpeta, o si lo ejecutas desde la terminal estando en otra carpeta). Por eso es recomendable construir las rutas a partir de la constante mágica <code>__DIR__</code>, que siempre vale la carpeta del fichero PHP en el que está escrita:</p>
+<pre><code>&lt;?php
+$ruta = __DIR__ . '/datos/productos.txt';   // siempre relativa a ESTE fichero
+echo getcwd();                               // directorio de trabajo actual (puede ser otro)</code></pre>
+<div class="caja debes"><div class="titulo-caja">Debes conocer</div>
+<ul><li>En PHP puedes usar la barra <code>/</code> en las rutas también en Windows; PHP la convierte. La constante <code>DIRECTORY_SEPARATOR</code> vale <code>\</code> en Windows y <code>/</code> en Linux.
+</li><li>La constante <code>PHP_EOL</code> es el salto de línea del sistema (<code>"\r\n"</code> en Windows, <code>"\n"</code> en Linux). Para ficheros que se van a leer en cualquier sistema suele usarse simplemente <code>"\n"</code>.
+</li><li>Los ficheros de texto deberían guardarse en <strong>UTF-8</strong>. Si un fichero viene de otro programa (por ejemplo, un CSV de Excel en Windows), puede venir en Windows-1252 y verás caracteres extraños: conviértelo con <code>mb_convert_encoding()</code>.
+</li></ul>
+</div>
+<h3>1.2.- Ficheros de texto y ficheros binarios</h3>
+<ul><li>Un fichero de <strong>texto</strong> contiene caracteres organizados en <strong>líneas</strong> separadas por saltos de línea (<code>.txt</code>, <code>.csv</code>, <code>.ini</code>, <code>.json</code>, <code>.html</code>...).
+</li><li>Un fichero <strong>binario</strong> contiene bytes que no son texto legible (imágenes, PDF, ficheros comprimidos...). No tiene sentido hablar de "líneas".
+</li></ul>
+<p>Las funciones de PHP trabajan con <strong>bytes</strong>. Recuerda que en UTF-8 una "ñ" o una vocal con tilde ocupan 2 bytes: esto es importante cuando muevas el puntero de un fichero (apartado 5).</p>
+<h2>2.- Abrir y cerrar un fichero</h2>
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>Carlos empieza por lo básico: abrir un fichero, escribir una frase y cerrarlo. Juan le insiste en que compruebe <strong>siempre</strong> si el fichero se ha podido abrir.</p>
+</div>
+<h3>2.1.- <code>fopen()</code> y <code>fclose()</code></h3>
+<p>La función <code>fopen($fichero, $modo)</code> abre un fichero y devuelve un <strong>recurso</strong> (<em>resource</em>), también llamado <strong>puntero</strong> o <strong>manejador</strong> (<em>handle</em>), que usarán después las demás funciones. Si no puede abrirlo, devuelve <code>false</code> y muestra un aviso (<em>Warning</em>).</p>
+<pre><code>&lt;?php
+$fp = fopen(__DIR__ . '/opiniones.txt', 'a');
+if ($fp === false) {
+    echo "No se ha podido abrir el fichero";
+} else {
+    fwrite($fp, "Muy buen servicio\n");
+    fclose($fp);     // libera el recurso
+}</code></pre>
+<p><code>fclose($fp)</code> cierra el fichero y libera el recurso. PHP cierra los ficheros abiertos al terminar el script, pero es una buena práctica cerrarlos en cuanto dejes de usarlos (sobre todo si usas bloqueos, apartado 8).</p>
+<div class="caja recomendacion"><div class="titulo-caja">Recomendación</div>
+<p>En el depurador, el valor de <code>$fp</code> aparece como <code>resource(5) of type (stream)</code>. Despliégalo y observa cómo cambia la posición del puntero a medida que lees o escribes.</p>
+</div>
+<h3>2.2.- Modos de apertura</h3>
+<table><thead><tr><th>Modo</th><th>Lee</th><th>Escribe</th><th>Si el fichero NO existe</th><th>Si el fichero existe</th><th>Posición inicial</th></tr></thead><tbody><tr><td><code>r</code></td><td>sí</td><td>no</td><td>error (<code>false</code>)</td><td>se abre</td><td>principio</td></tr><tr><td><code>r+</code></td><td>sí</td><td>sí</td><td>error (<code>false</code>)</td><td>se abre (no se borra)</td><td>principio</td></tr><tr><td><code>w</code></td><td>no</td><td>sí</td><td>se crea</td><td><strong>se vacía</strong></td><td>principio</td></tr><tr><td><code>w+</code></td><td>sí</td><td>sí</td><td>se crea</td><td><strong>se vacía</strong></td><td>principio</td></tr><tr><td><code>a</code></td><td>no</td><td>sí</td><td>se crea</td><td>se abre</td><td><strong>final</strong> (siempre escribe al final)</td></tr><tr><td><code>a+</code></td><td>sí</td><td>sí</td><td>se crea</td><td>se abre</td><td>final para escribir</td></tr><tr><td><code>x</code></td><td>no</td><td>sí</td><td>se crea</td><td><strong>error</strong> (<code>false</code>)</td><td>principio</td></tr><tr><td><code>x+</code></td><td>sí</td><td>sí</td><td>se crea</td><td><strong>error</strong> (<code>false</code>)</td><td>principio</td></tr><tr><td><code>c</code></td><td>no</td><td>sí</td><td>se crea</td><td>se abre (no se borra)</td><td>principio</td></tr><tr><td><code>c+</code></td><td>sí</td><td>sí</td><td>se crea</td><td>se abre (no se borra)</td><td>principio</td></tr></tbody></table>
+<ul><li><code>w</code> y <code>w+</code> <strong>borran el contenido</strong> del fichero al abrirlo. Para añadir sin borrar, usa <code>a</code>.
+</li><li><code>x</code> sirve para crear un fichero <strong>solo si no existe</strong>, sin riesgo de sobrescribir otro.
+</li><li><code>c</code> abre sin borrar; es útil cuando quieres bloquear el fichero (<code>flock</code>) <strong>antes</strong> de vaciarlo con <code>ftruncate</code>.
+</li><li>Puedes añadir <code>b</code> (<code>rb</code>, <code>wb</code>...) para indicar modo binario. En Linux no cambia nada; en Windows evita conversiones de saltos de línea. Es buena costumbre usarlo con ficheros que no sean de texto.
+</li></ul>
+<div class="caja debes"><div class="titulo-caja">Debes conocer</div>
+<p><code>fopen()</code> no solo abre ficheros del disco: también puede abrir URLs (<code>http://...</code>, si la directiva <code>allow_url_fopen</code> está activada) y otros <strong>flujos</strong> de PHP (<code>php://memory</code>, <code>php://output</code>...). Lo veremos en el apartado 10.</p>
+</div>
+<h3>2.3.- Errores al trabajar con ficheros</h3>
+<p>Cuando una función de ficheros falla, normalmente <strong>devuelve <code>false</code></strong> y <strong>genera un aviso</strong> (<em>Warning</em>). Debes comprobar siempre el valor devuelto. Algunas opciones:</p>
+<ul><li>comprobar antes con <code>file_exists()</code>, <code>is_readable()</code> o <code>is_writable()</code> (apartado 6),
+</li><li>comprobar después el resultado (<code>=== false</code>) y, si quieres el motivo, consultar <code>error_get_last()</code>,
+</li><li>evitar el aviso con el operador <code>@</code> <strong>solo</strong> si después compruebas el resultado.
+</li></ul>
+<pre><code>&lt;?php
+$contenido = @file_get_contents(__DIR__ . '/no_existe.txt');
+if ($contenido === false) {
+    $error = error_get_last();
+    echo "Error al leer: " . $error['message'];
+}</code></pre>
+<div class="caja recomendacion"><div class="titulo-caja">Recomendación</div>
+<p>Compara con <code>=== false</code> y no con <code>!</code>: una función puede devolver <code>0</code> o <code>""</code> correctamente (por ejemplo, <code>fwrite</code> de un texto vacío, o un fichero vacío), y <code>!0</code> es <code>true</code>.</p>
+</div>
+<h2>3.- Leer ficheros</h2>
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>Para mostrar las opiniones del Bar Baio, Carlos necesita leer el fichero. Descubre que PHP tiene funciones que leen todo el fichero de una vez y otras que lo leen poco a poco. ¿Cuál usar? Depende del tamaño del fichero y de lo que quiera hacer con él.</p>
+</div>
+<h3>3.1.- Leer todo el fichero de una vez</h3>
+<p>Son las más cómodas. Leen el fichero entero en memoria, así que no son adecuadas para ficheros muy grandes (cientos de MB).</p>
+<ul><li><code>file_get_contents($fichero)</code>: devuelve todo el contenido en un <strong>string</strong>. Admite leer solo un trozo: <code>file_get_contents($f, false, null, $desde, $longitud)</code>.
+</li><li><code>file($fichero, $flags)</code>: devuelve un <strong>array</strong> con una línea en cada elemento. Los <em>flags</em> más útiles son <code>FILE_IGNORE_NEW_LINES</code> (quita el salto de línea de cada línea) y <code>FILE_SKIP_EMPTY_LINES</code> (salta las vacías; solo funciona junto con el anterior).
+</li><li><code>readfile($fichero)</code>: <strong>envía</strong> el contenido directamente a la salida (al navegador) y devuelve el número de bytes. Útil para descargas.
+</li></ul>
+<pre><code>&lt;?php
+$texto  = file_get_contents(__DIR__ . '/opiniones.txt');               // un string
+$lineas = file(__DIR__ . '/opiniones.txt', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);  // un array
+echo "Hay " . count($lineas) . " opiniones";</code></pre>
+<h3>3.2.- Leer poco a poco con el puntero</h3>
+<p>Con un fichero abierto con <code>fopen</code> se puede leer por partes; así solo hay en memoria el trozo que se está procesando:</p>
+<ul><li><code>fgets($fp)</code>: lee <strong>una línea</strong> (incluido su salto de línea). Devuelve <code>false</code> al llegar al final.
+</li><li><code>fgetc($fp)</code>: lee <strong>un carácter</strong> (en realidad, un byte).
+</li><li><code>fread($fp, $bytes)</code>: lee como máximo <code>$bytes</code> bytes. Es la función para ficheros binarios.
+</li><li><code>feof($fp)</code>: devuelve <code>true</code> cuando el puntero ha llegado al final del fichero.
+</li><li><code>fpassthru($fp)</code>: envía a la salida todo lo que queda desde la posición actual.
+</li></ul>
+<pre><code>&lt;?php
+$fp = fopen(__DIR__ . '/opiniones.txt', 'r');
+while (($linea = fgets($fp)) !== false) {
+    echo htmlspecialchars(trim($linea)) . "&lt;br&gt;";
+}
+fclose($fp);</code></pre>
+<div class="caja debes"><div class="titulo-caja">Debes conocer</div>
+<p>El bucle <code>while (!feof($fp)) { $linea = fgets($fp); ... }</code> es muy habitual, pero tiene una trampa: <code>feof</code> solo es <code>true</code> <strong>después</strong> de que una lectura haya intentado pasar del final. Si el fichero termina con un salto de línea, la última vuelta del bucle obtiene <code>false</code> en lugar de una línea. Por eso es más seguro el patrón <code>while (($linea = fgets($fp)) !== false)</code>.</p>
+</div>
+<div class="caja saber"><div class="titulo-caja">Para saber más</div>
+<p>La función <code>fgetss()</code>, que aparece en muchos apuntes antiguos (leía una línea quitando las etiquetas HTML), <strong>se eliminó en PHP 8</strong>. Hoy se usa <code>strip_tags(fgets($fp))</code>.</p>
+</div>
+<h2>4.- Escribir ficheros</h2>
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>Ya sabe leer. Ahora Carlos tiene que <strong>guardar</strong> cada nueva opinión sin borrar las anteriores. Juan le recuerda la diferencia entre sobrescribir (<code>w</code>) y añadir (<code>a</code>).</p>
+</div>
+<h3>4.1.- Escribir todo de una vez: <code>file_put_contents()</code></h3>
+<p><code>file_put_contents($fichero, $datos, $flags)</code> equivale a <code>fopen</code> + <code>fwrite</code> + <code>fclose</code>. Crea el fichero si no existe y, por defecto, <strong>lo sobrescribe</strong>. Devuelve los bytes escritos (o <code>false</code>).</p>
+<ul><li><code>FILE_APPEND</code>: añade al final en lugar de sobrescribir.
+</li><li><code>LOCK_EX</code>: bloquea el fichero mientras escribe (apartado 8).
+</li><li><code>$datos</code> puede ser un string o un <strong>array</strong> (se escriben sus elementos uno tras otro).
+</li></ul>
+<pre><code>&lt;?php
+$opinion = date('d/m/Y H:i') . " | Ana | Muy buen café\n";
+file_put_contents(__DIR__ . '/opiniones.txt', $opinion, FILE_APPEND | LOCK_EX);</code></pre>
+<h3>4.2.- Escribir con el puntero: <code>fwrite()</code> / <code>fputs()</code></h3>
+<p><code>fwrite($fp, $texto)</code> (alias: <code>fputs</code>) escribe en la posición actual del puntero y lo avanza. Devuelve los bytes escritos. No añade saltos de línea: tienes que escribirlos tú.</p>
+<pre><code>&lt;?php
+$fp = fopen(__DIR__ . '/registro.log', 'a');
+fwrite($fp, "[" . date('H:i:s') . "] Usuario ana ha iniciado sesión\n");
+fclose($fp);</code></pre>
+<div class="caja recomendacion"><div class="titulo-caja">Recomendación</div>
+<p>Si escribes datos que vienen de un formulario, decide un <strong>formato</strong> (por ejemplo, un registro por línea con los campos separados por <code>|</code> o en CSV) y asegúrate de que los datos no contienen el separador ni saltos de línea, o usa un formato que los gestione por ti (CSV o JSON, apartado 4.3).</p>
+</div>
+<h3>4.3.- Formatos de datos: CSV, INI y JSON</h3>
+<p><strong>CSV</strong> (valores separados por comas, o por <code>;</code> en las hojas de cálculo en español). Las funciones <code>fputcsv</code> y <code>fgetcsv</code> se encargan de poner comillas a los campos que contienen el separador o saltos de línea:</p>
+<pre><code>&lt;?php
+$fp = fopen(__DIR__ . '/alumnos.csv', 'w');
+fputcsv($fp, ['dni', 'nombre', 'nota'], ';');
+fputcsv($fp, ['12345678Z', 'Pérez; Ana', 8.5], ';');    // el ; del nombre queda entre comillas
+fclose($fp);
+
+$fp = fopen(__DIR__ . '/alumnos.csv', 'r');
+$cabecera = fgetcsv($fp, null, ';');
+while (($fila = fgetcsv($fp, null, ';')) !== false) {
+    $alumno = array_combine($cabecera, $fila);          // ['dni' =&gt; ..., 'nombre' =&gt; ..., 'nota' =&gt; ...]
+}
+fclose($fp);</code></pre>
+<p><strong>INI</strong>: ficheros de configuración con secciones <code>[seccion]</code> y líneas <code>clave = valor</code>. <code>parse_ini_file($fichero, true)</code> los convierte en un array (con <code>true</code>, agrupado por secciones). Con el tercer parámetro <code>INI_SCANNER_TYPED</code> los valores <code>true</code>, <code>false</code>, <code>null</code> y los números se convierten a su tipo.</p>
+<pre><code>&lt;?php
+// config.ini:   [bd]  host = localhost  puerto = 3306  depuracion = true
+$config = parse_ini_file(__DIR__ . '/config.ini', true, INI_SCANNER_TYPED);
+echo $config['bd']['host'];          // "localhost"
+var_dump($config['bd']['puerto']);   // int(3306)</code></pre>
+<p><strong>JSON</strong>: hoy es el formato más usado para guardar estructuras de datos (arrays anidados). Se combina <code>json_encode</code> / <code>json_decode</code> con <code>file_put_contents</code> / <code>file_get_contents</code>:</p>
+<pre><code>&lt;?php
+$tareas = [['texto' =&gt; 'Estudiar PHP', 'hecha' =&gt; false]];
+file_put_contents(__DIR__ . '/tareas.json', json_encode($tareas, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+$tareas = json_decode(file_get_contents(__DIR__ . '/tareas.json'), true);   // true: arrays asociativos</code></pre>
+<div class="caja saber"><div class="titulo-caja">Para saber más</div>
+<p><code>fscanf($fp, $formato)</code> lee una línea y la interpreta con un formato como el de <code>sscanf</code> (por ejemplo <code>"%s %d"</code>). Es útil para ficheros con un formato muy fijo. En el tema 3 verás <code>serialize()</code>, que permite guardar objetos completos en un fichero.</p>
+</div>
+<h2>5.- El puntero del fichero</h2>
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>En un ejemplo que encontró Carlos, se modificaba un nombre dentro de un fichero "saltando" a una posición con <code>fseek</code>. Al probarlo, el resultado no era el esperado: el nombre se escribía en la línea equivocada. María le explica que las posiciones se cuentan en <strong>bytes</strong> desde el principio del fichero, no en líneas.</p>
+</div>
+<p>Cada fichero abierto tiene una <strong>posición actual</strong> (el puntero). Las lecturas y escrituras empiezan en esa posición y la avanzan.</p>
+<ul><li><code>ftell($fp)</code>: devuelve la posición actual (en bytes).
+</li><li><code>fseek($fp, $desplazamiento, $desde)</code>: mueve el puntero. <code>$desde</code> puede ser <code>SEEK_SET</code> (desde el principio, por defecto), <code>SEEK_CUR</code> (desde la posición actual) o <code>SEEK_END</code> (desde el final). Devuelve <code>0</code> si funciona y <code>-1</code> si falla.
+</li><li><code>rewind($fp)</code>: vuelve al principio (como <code>fseek($fp, 0)</code>).
+</li><li><code>ftruncate($fp, $tamano)</code>: corta el fichero al tamaño indicado (con <code>0</code>, lo vacía).
+</li></ul>
+<pre><code>&lt;?php
+// clientes.txt:  "Línea 1: Antonio\nLínea 2: María\n"
+$fp = fopen(__DIR__ . '/clientes.txt', 'r+');
+fgets($fp);                       // saltamos la primera línea completa
+echo ftell($fp);                  // 18: "Línea 1: Antonio\n" son 18 BYTES (la í ocupa 2)
+fseek($fp, strlen("Línea 2: "), SEEK_CUR);   // nos situamos sobre "María"
+fwrite($fp, "Lucía");             // sobrescribe 5... ¡bytes!
+fclose($fp);</code></pre>
+<div class="caja debes"><div class="titulo-caja">Debes conocer</div>
+<p>Escribir en mitad de un fichero (modo <code>r+</code>) <strong>sobrescribe</strong> los bytes que había, no "inserta". Si el texto nuevo es más largo, pisa lo siguiente; si es más corto, quedan restos del anterior. Además, "María" y "Lucía" tienen los dos 6 bytes por la tilde, pero no ocurre lo mismo con cualquier par de nombres. En la práctica, para modificar un registro de un fichero de texto lo habitual es <strong>leer todo, modificar en memoria y volver a escribir todo</strong> (o usar registros de longitud fija, como en los ficheros "de acceso directo").</p>
+</div>
+<h2>6.- Información y comprobaciones</h2>
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>Antes de leer un fichero, Carlos quiere saber si existe, si se puede leer y cuánto ocupa. Y para mostrar las fotos que suben los usuarios, necesita saber de qué tipo son.</p>
+</div>
+<h3>6.1.- Comprobaciones</h3>
+<table><thead><tr><th>Función</th><th>Devuelve <code>true</code> si...</th></tr></thead><tbody><tr><td><code>file_exists($ruta)</code></td><td>existe un fichero <strong>o un directorio</strong> con ese nombre</td></tr><tr><td><code>is_file($ruta)</code></td><td>existe y es un fichero normal</td></tr><tr><td><code>is_dir($ruta)</code></td><td>existe y es un directorio</td></tr><tr><td><code>is_readable($ruta)</code></td><td>existe y el script puede leerlo</td></tr><tr><td><code>is_writable($ruta)</code></td><td>existe y el script puede escribir en él</td></tr><tr><td><code>is_link($ruta)</code></td><td>es un enlace simbólico</td></tr></tbody></table>
+<h3>6.2.- Información</h3>
+<ul><li><code>filesize($f)</code>: tamaño en bytes.
+</li><li><code>filemtime($f)</code>, <code>fileatime($f)</code>, <code>filectime($f)</code>: fecha de última modificación, último acceso y último cambio (como marca de tiempo; muéstrala con <code>date()</code>).
+</li><li><code>stat($f)</code>: array con toda la información (tamaño, fechas, permisos...).
+</li><li><code>fileperms($f)</code>: permisos (por ejemplo, <code>substr(sprintf('%o', fileperms($f)), -4)</code> da <code>"0644"</code>).
+</li><li><code>pathinfo($ruta)</code>: array con <code>dirname</code>, <code>basename</code>, <code>extension</code> y <code>filename</code>. También <code>basename($ruta)</code> y <code>dirname($ruta)</code> por separado.
+</li><li><code>realpath($ruta)</code>: ruta absoluta "limpia" (resuelve <code>.</code>, <code>..</code> y enlaces), o <code>false</code> si no existe.
+</li><li>Tipo MIME real del contenido: <code>(new finfo(FILEINFO_MIME_TYPE))-&gt;file($f)</code> (extensión <em>fileinfo</em>). No te fíes de la extensión del nombre: se puede cambiar.
+</li></ul>
+<div class="caja debes"><div class="titulo-caja">Debes conocer</div>
+<p>PHP guarda en caché los resultados de <code>filesize</code>, <code>file_exists</code>, <code>filemtime</code>... dentro de un mismo script. Si el fichero cambia mientras el script se ejecuta (por ejemplo, después de escribir en él), llama a <code>clearstatcache()</code> antes de volver a preguntar.</p>
+</div>
+<h2>7.- Gestión de ficheros y directorios</h2>
+<h3>7.1.- Ficheros</h3>
+<ul><li><code>copy($origen, $destino)</code>, <code>rename($antiguo, $nuevo)</code> (también sirve para <strong>mover</strong>), <code>unlink($fichero)</code> (borrar; ¡no hay papelera!).
+</li><li><code>touch($fichero)</code>: crea un fichero vacío o actualiza su fecha de modificación.
+</li><li><code>tempnam(sys_get_temp_dir(), 'prefijo')</code>: crea un fichero temporal con un nombre único; <code>tmpfile()</code> lo crea abierto y se borra solo al cerrarlo.
+</li><li><code>chmod($f, 0644)</code>: cambia los permisos (en Windows solo afecta a "solo lectura").
+</li><li><code>move_uploaded_file()</code>: mueve un fichero <strong>subido</strong> por un formulario (ya lo viste en el apartado de formularios del tema 2).
+</li></ul>
+<h3>7.2.- Directorios</h3>
+<ul><li><code>mkdir($dir, 0777, true)</code>: crea un directorio (con <code>true</code>, crea también los intermedios). <code>rmdir($dir)</code>: lo borra (<strong>solo si está vacío</strong>).
+</li><li><code>getcwd()</code> y <code>chdir($dir)</code>: directorio de trabajo actual.
+</li><li><code>scandir($dir)</code>: array con los nombres de su contenido (incluye <code>.</code> y <code>..</code>).
+</li><li><code>glob($patron)</code>: array con las rutas que cumplen un patrón (<code>datos/*.txt</code>).
+</li><li><code>opendir</code>, <code>readdir</code>, <code>closedir</code> y <code>rewinddir</code>: recorrer un directorio entrada a entrada (útil con directorios muy grandes).
+</li></ul>
+<pre><code>&lt;?php
+$imagenes = glob(__DIR__ . '/fotos/*.{jpg,png}', GLOB_BRACE);
+foreach ($imagenes as $ruta) {
+    echo basename($ruta) . " (" . round(filesize($ruta) / 1024) . " KB)&lt;br&gt;";
+}</code></pre>
+<div class="caja saber"><div class="titulo-caja">Para saber más</div>
+<p>Los apuntes de referencia también describen funciones de enlaces (<code>symlink</code>, <code>link</code>, <code>readlink</code>...) y de propietario y grupo (<code>chown</code>, <code>chgrp</code>). En Windows muchas de ellas no están disponibles o necesitan permisos de administrador.</p>
+</div>
+<h2>8.- Acceso concurrente: bloqueos</h2>
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>El contador de visitas de la web del bar a veces "pierde" visitas. Juan le explica a Carlos que, si dos personas abren la página a la vez, los dos scripts pueden leer el mismo número, sumarle uno y guardarlo: una de las dos visitas se pierde.</p>
+</div>
+<p>En un servidor web se ejecutan <strong>muchos scripts a la vez</strong>. Si dos escriben en el mismo fichero al mismo tiempo, el resultado puede quedar mezclado o perderse. La función <code>flock($fp, $operacion)</code> bloquea un fichero abierto:</p>
+<ul><li><code>LOCK_SH</code>: bloqueo <strong>compartido</strong>, para leer (varios lectores a la vez).
+</li><li><code>LOCK_EX</code>: bloqueo <strong>exclusivo</strong>, para escribir (nadie más puede bloquearlo hasta que termines).
+</li><li><code>LOCK_UN</code>: libera el bloqueo (también se libera al cerrar el fichero).
+</li></ul>
+<pre><code>&lt;?php
+$fp = fopen(__DIR__ . '/visitas.txt', 'c+');   // c+: lo crea si no existe y NO lo vacía
+flock($fp, LOCK_EX);                           // esperamos hasta tener el fichero solo para nosotros
+$visitas = (int) stream_get_contents($fp) + 1;
+ftruncate($fp, 0);
+rewind($fp);
+fwrite($fp, (string) $visitas);
+flock($fp, LOCK_UN);
+fclose($fp);</code></pre>
+<div class="caja debes"><div class="titulo-caja">Debes conocer</div>
+<p>Los bloqueos de <code>flock</code> son <strong>cooperativos</strong>: solo funcionan si <strong>todos</strong> los scripts que usan el fichero también llaman a <code>flock</code>. Para escrituras sencillas, <code>file_put_contents($f, $datos, LOCK_EX)</code> ya bloquea durante la escritura.</p>
+</div>
+<h2>9.- Seguridad</h2>
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>Carlos programa una página <code>ver.php?fichero=opiniones.txt</code> que muestra el fichero indicado. Juan escribe en la barra de direcciones <code>ver.php?fichero=../../config.php</code> y aparece el código con la contraseña de la base de datos. Carlos acaba de descubrir el ataque de <strong>recorrido de directorios</strong> (<em>path traversal</em>).</p>
+</div>
+<p>Normas básicas:</p>
+<ul><li><strong>Nunca</strong> uses directamente un nombre de fichero que venga del usuario (<code>$_GET</code>, <code>$_POST</code>, el nombre de un fichero subido...). Usa una <strong>lista blanca</strong> de nombres permitidos, o quédate solo con <code>basename()</code> y comprueba con <code>realpath()</code> que la ruta final está dentro de la carpeta permitida.
+</li><li>Guarda los ficheros de datos <strong>fuera de la carpeta pública</strong> del servidor web (o protégelos), para que no se puedan descargar escribiendo su URL.
+</li><li>Al <strong>mostrar</strong> el contenido de un fichero en una página, escápalo con <code>htmlspecialchars()</code>: puede contener HTML o JavaScript que escribió un usuario.
+</li><li>Comprueba el tipo real (<code>finfo</code>) y el tamaño de los ficheros que suben los usuarios, y genera tú el nombre con el que se guardan.
+</li></ul>
+<pre><code>&lt;?php
+$carpeta = realpath(__DIR__ . '/publicos');
+$pedido  = basename($_GET['fichero'] ?? '');          // quita cualquier ruta: "../../config.php" -&gt; "config.php"
+$ruta    = realpath($carpeta . '/' . $pedido);
+if ($ruta === false || !str_starts_with($ruta, $carpeta . DIRECTORY_SEPARATOR)) {
+    exit("Fichero no permitido");
+}
+echo nl2br(htmlspecialchars(file_get_contents($ruta)));</code></pre>
+<h2>10.- Flujos (streams)</h2>
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>María le cuenta a Carlos un secreto de PHP: casi todas las funciones de ficheros (<code>fopen</code>, <code>fgets</code>, <code>file_get_contents</code>...) funcionan igual con <strong>cualquier origen de datos</strong>: un fichero, una zona de memoria, la salida al navegador o incluso una página web.</p>
+</div>
+<p>Un <strong>stream</strong> (flujo) es cualquier recurso del que se pueden leer o en el que se pueden escribir datos de forma secuencial. Se indica con un <strong>envoltorio</strong> (<em>wrapper</em>) al principio de la ruta:</p>
+<table><thead><tr><th>Envoltorio</th><th>Qué es</th></tr></thead><tbody><tr><td><code>file://</code></td><td>ficheros del disco (es el que se usa si no pones ninguno)</td></tr><tr><td><code>php://memory</code> y <code>php://temp</code></td><td>un "fichero" en memoria (<code>temp</code> pasa a disco si crece mucho). Ideal para pruebas</td></tr><tr><td><code>php://output</code></td><td>la salida del script (lo que se envía al navegador)</td></tr><tr><td><code>php://input</code></td><td>el cuerpo de la petición HTTP (por ejemplo, un JSON enviado por <code>fetch</code>)</td></tr><tr><td><code>php://stdin</code>, <code>php://stdout</code>, <code>php://stderr</code></td><td>entrada y salida estándar en la terminal</td></tr><tr><td><code>php://filter</code></td><td>aplica filtros al leer o escribir (<code>string.toupper</code>, <code>convert.base64-encode</code>...)</td></tr><tr><td><code>data://</code></td><td>datos escritos en la propia ruta (<code>data://text/plain,hola</code>)</td></tr><tr><td><code>http://</code>, <code>https://</code>, <code>ftp://</code></td><td>recursos de la red</td></tr></tbody></table>
+<pre><code>&lt;?php
+$fp = fopen('php://memory', 'w+');
+fwrite($fp, "línea 1\nlínea 2\n");
+rewind($fp);
+echo stream_get_contents($fp);                // lee todo lo que queda
+print_r(stream_get_meta_data($fp));           // información del flujo (modo, posición...)
+
+$enMayusculas = file_get_contents('php://filter/read=string.toupper/resource=' . __DIR__ . '/opiniones.txt');</code></pre>
+<p>Las funciones <code>stream_context_create()</code> y <code>stream_get_contents()</code> permiten, por ejemplo, hacer una petición HTTP con cabecera propia o un tiempo máximo de espera, que se pasa como contexto a <code>file_get_contents()</code> o <code>fopen()</code>.</p>
+<div class="caja saber"><div class="titulo-caja">Para saber más</div>
+<p>Los <strong>sockets</strong> (<code>stream_socket_client</code>, <code>stream_socket_server</code>) permiten comunicarse directamente con otros programas por la red usando TCP o UDP. Se describen en el material de referencia; para las aplicaciones web de este curso no los necesitarás.</p>
+</div>
+<h2>11.- Ejercicio resuelto: libro de opiniones del Bar Baio</h2>
+<div class="caja resuelto"><div class="titulo-caja">Ejercicio resuelto</div>
+<p>Crea una página con un formulario (nombre, email y opinión) que guarde cada opinión en un fichero y muestre todas las opiniones guardadas, de la más reciente a la más antigua.</p>
+<pre><code>&lt;?php
+const FICHERO = __DIR__ . '/datos/opiniones.csv';
+$errores = [];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $nombre  = trim($_POST['nombre'] ?? '');
+    $email   = trim($_POST['email'] ?? '');
+    $opinion = trim($_POST['opinion'] ?? '');
+    if ($nombre === '' || $opinion === '') {
+        $errores[] = "El nombre y la opinión son obligatorios";
+    }
+    if ($email !== '' &amp;&amp; filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+        $errores[] = "El email no es válido";
+    }
+    if (count($errores) === 0) {
+        if (!is_dir(dirname(FICHERO))) {
+            mkdir(dirname(FICHERO), 0777, true);
+        }
+        $fp = fopen(FICHERO, 'a');
+        flock($fp, LOCK_EX);
+        fputcsv($fp, [date('Y-m-d H:i'), $nombre, $email, $opinion]);   // CSV: no importa si hay comas o saltos
+        flock($fp, LOCK_UN);
+        fclose($fp);
+        header('Location: ' . $_SERVER['PHP_SELF']);   // evita que al recargar se repita el envío
+        exit;
+    }
+}
+
+$opiniones = [];
+if (is_readable(FICHERO)) {
+    $fp = fopen(FICHERO, 'r');
+    while (($fila = fgetcsv($fp)) !== false) {
+        $opiniones[] = $fila;
+    }
+    fclose($fp);
+}
+$opiniones = array_reverse($opiniones);
+?&gt;
+&lt;!-- ... formulario con los campos nombre, email y opinion ... --&gt;
+&lt;?php foreach ($opiniones as [$fecha, $nombre, $email, $opinion]): ?&gt;
+    &lt;p&gt;&lt;strong&gt;&lt;?= htmlspecialchars($nombre) ?&gt;&lt;/strong&gt; (&lt;?= $fecha ?&gt;):&lt;br&gt;
+       &lt;?= nl2br(htmlspecialchars($opinion)) ?&gt;&lt;/p&gt;
+&lt;?php endforeach; ?&gt;</code></pre>
+<p>Observa: la ruta se construye con <code>__DIR__</code>, la carpeta se crea si no existe, se bloquea el fichero al escribir, se usa CSV para no tener problemas con comas o saltos de línea en las opiniones, y todo lo que se muestra pasa por <code>htmlspecialchars</code>.</p>
+</div>
+<h2>12.- Resumen de funciones</h2>
+<table><thead><tr><th>Tarea</th><th>Funciones</th></tr></thead><tbody><tr><td>Leer todo</td><td><code>file_get_contents</code>, <code>file</code>, <code>readfile</code></td></tr><tr><td>Escribir todo</td><td><code>file_put_contents</code> (<code>FILE_APPEND</code>, <code>LOCK_EX</code>)</td></tr><tr><td>Abrir / cerrar</td><td><code>fopen</code> (modos <code>r</code>, <code>w</code>, <code>a</code>, <code>x</code>, <code>c</code> y sus <code>+</code>), <code>fclose</code></td></tr><tr><td>Leer por partes</td><td><code>fgets</code>, <code>fgetc</code>, <code>fread</code>, <code>feof</code>, <code>fpassthru</code>, <code>stream_get_contents</code>, <code>fscanf</code></td></tr><tr><td>Escribir por partes</td><td><code>fwrite</code> / <code>fputs</code></td></tr><tr><td>Formatos</td><td><code>fgetcsv</code>, <code>fputcsv</code>, <code>parse_ini_file</code>, <code>json_encode</code> / <code>json_decode</code></td></tr><tr><td>Puntero</td><td><code>ftell</code>, <code>fseek</code> (<code>SEEK_SET</code>, <code>SEEK_CUR</code>, <code>SEEK_END</code>), <code>rewind</code>, <code>ftruncate</code></td></tr><tr><td>Comprobaciones</td><td><code>file_exists</code>, <code>is_file</code>, <code>is_dir</code>, <code>is_readable</code>, <code>is_writable</code>, <code>is_link</code></td></tr><tr><td>Información</td><td><code>filesize</code>, <code>filemtime</code>, <code>fileatime</code>, <code>stat</code>, <code>fileperms</code>, <code>pathinfo</code>, <code>basename</code>, <code>dirname</code>, <code>realpath</code>, <code>finfo</code>, <code>clearstatcache</code></td></tr><tr><td>Ficheros</td><td><code>copy</code>, <code>rename</code>, <code>unlink</code>, <code>touch</code>, <code>tempnam</code>, <code>tmpfile</code>, <code>chmod</code>, <code>move_uploaded_file</code></td></tr><tr><td>Directorios</td><td><code>mkdir</code>, <code>rmdir</code>, <code>scandir</code>, <code>glob</code>, <code>opendir</code> / <code>readdir</code> / <code>closedir</code>, <code>getcwd</code>, <code>chdir</code></td></tr><tr><td>Concurrencia</td><td><code>flock</code> (<code>LOCK_SH</code>, <code>LOCK_EX</code>, <code>LOCK_UN</code>)</td></tr><tr><td>Flujos</td><td><code>php://memory</code>, <code>php://temp</code>, <code>php://output</code>, <code>php://filter</code>, <code>stream_get_meta_data</code>, <code>stream_context_create</code></td></tr></tbody></table>
+<div class="caja autoeval"><div class="titulo-caja">Autoevaluación</div>
+<ul><li>Abres con <code>fopen($f, 'w')</code> un fichero que ya tiene 100 líneas. ¿Qué pasa con ellas?
+<ul><li>a) Se conservan y lo nuevo se escribe al final.
+</li><li>b) Se borran al abrir el fichero. <strong>(correcta)</strong>
+</li><li>c) PHP da un error porque el fichero ya existe.
+</li></ul>
+</li><li>¿Qué modo de <code>fopen</code> usarías para crear un fichero <strong>solo si no existe</strong>? <strong><code>x</code></strong>
+</li><li>¿Qué devuelve <code>file('datos.txt', FILE_IGNORE_NEW_LINES)</code> si el fichero tiene 3 líneas? <strong>Un array de 3 strings sin los saltos de línea.</strong>
+</li><li>Un fichero contiene <code>"Peña\n"</code>. ¿Qué devuelve <code>ftell($fp)</code> después de un <code>fgets($fp)</code>? <strong>6 (P, e, ñ (2 bytes), a y el salto de línea).</strong>
+</li><li>¿Por qué no basta con <code>if (!file_get_contents($f))</code> para saber si ha fallado la lectura? <strong>Porque un fichero vacío devuelve <code>""</code>, que también es falso: hay que comparar con <code>=== false</code>.</strong>
+</li><li>¿Qué función usarías para que dos usuarios que escriben a la vez en el mismo fichero no mezclen sus datos? <strong><code>flock</code> con <code>LOCK_EX</code>, o <code>file_put_contents</code> con <code>LOCK_EX</code>.</strong>
+</li></ul>
+</div>
+<h2>13.- Ejercicios para practicar</h2>
+<p>En la carpeta <strong>Ejercicios ficheros</strong> tienes un fichero de ejemplos por cada parte de estos apuntes, pensados para ejecutarlos en <strong>modo depuración paso a paso</strong>, y en <code>problemas/</code> sus problemas con las soluciones:</p>
+<table><thead><tr><th>Fichero</th><th>Contenido</th><th>Apartado</th></tr></thead><tbody><tr><td><code>e01-ficheros.php</code></td><td>Leer y escribir un fichero completo: <code>file_put_contents</code>, <code>file_get_contents</code>, <code>file</code>, <code>file_exists</code>, <code>filesize</code>, <code>readfile</code></td><td>3.1 y 4.1</td></tr><tr><td><code>e02-ficheros.php</code></td><td>Abrir y cerrar: <code>fopen</code> y sus modos, <code>fwrite</code> / <code>fputs</code>, <code>fclose</code>, errores con <code>error_get_last</code></td><td>2 y 4.2</td></tr><tr><td><code>e03-ficheros.php</code></td><td>Leer por partes: <code>fgets</code>, <code>feof</code> (y su trampa), <code>fgetc</code>, <code>fread</code>, <code>fpassthru</code>, <code>stream_get_contents</code></td><td>3.2</td></tr><tr><td><code>e04-ficheros.php</code></td><td>El puntero: <code>ftell</code>, <code>fseek</code>, <code>rewind</code>, <code>ftruncate</code> y modificar con <code>r+</code></td><td>5</td></tr><tr><td><code>e05-ficheros.php</code></td><td>Formatos: CSV, INI, <code>fscanf</code> y JSON</td><td>4.3</td></tr><tr><td><code>e06-ficheros.php</code></td><td>Comprobaciones e información: <code>is_file</code>, <code>is_dir</code>, <code>is_readable</code>, <code>stat</code>, <code>clearstatcache</code>, <code>pathinfo</code>, <code>realpath</code>, <code>finfo</code></td><td>6</td></tr><tr><td><code>e07-ficheros.php</code></td><td>Gestión de ficheros y directorios: <code>mkdir</code>, <code>copy</code>, <code>rename</code>, <code>unlink</code>, <code>scandir</code>, <code>glob</code>, <code>opendir</code>, <code>tempnam</code>...</td><td>7</td></tr><tr><td><code>e08-ficheros.php</code></td><td>Concurrencia y seguridad: <code>flock</code>, <code>LOCK_EX</code>, escritura atómica, recorrido de directorios</td><td>8 y 9</td></tr><tr><td><code>e09-ficheros.php</code></td><td>Flujos: <code>php://memory</code>, <code>php://output</code>, <code>php://filter</code>, <code>data://</code>, contextos</td><td>10</td></tr></tbody></table>
+<div class="pie">Material elaborado a partir del material base de ficheros del módulo. Ejemplos probados con PHP 8.2.</div>
+</body></html>

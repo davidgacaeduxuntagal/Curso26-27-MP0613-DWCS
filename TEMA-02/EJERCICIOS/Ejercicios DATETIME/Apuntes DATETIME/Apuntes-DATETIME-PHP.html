@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tema 2 (ampliación): fecha y hora en PHP</title><style>
+@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+:root { --verde: #c6efa0; --verde-borde: #7cb342; --azul: #dbe9fb; --azul-borde: #5b8fd6; --amarillo: #fff6c4;
+        --amarillo-borde: #d9b200; --naranja: #ffe2c4; --naranja-borde: #e08a2e; --gris: #f1f1f1; --morado: #ece2fb; --morado-borde: #8e6bd1; }
+body { font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #222; max-width: 820px; margin: 0 auto; padding: 0 12px; background: #fff; }
+.cabecera > span { flex: 1; } .cabecera > span:last-child { text-align: right; } .cabecera .centro { flex: 2; }
+.cabecera { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #999; padding: 6px 0; margin-bottom: 14px; font-size: 9pt; }
+.cabecera .centro { text-align: center; color: #5a4fcf; font-weight: bold; font-style: italic; }
+h1 { font-size: 17pt; color: #3c3c8c; border-bottom: 3px solid #b39ddb; padding-bottom: 4px; }
+h2 { font-size: 13.5pt; background: #c9b8f0; padding: 4px 8px; margin-top: 26px; page-break-after: avoid; }
+h3 { font-size: 11.5pt; color: #3c3c8c; margin-top: 18px; page-break-after: avoid; }
+ul { margin: 4px 0 8px; padding-left: 22px; }
+li { margin: 2px 0; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; color: #6a1b9a; background: #f6f2fb; padding: 0 2px; }
+pre { background: #f7f7f9; border: 1px solid #ddd; border-left: 4px solid #8e6bd1; padding: 8px 10px; overflow-x: auto; page-break-inside: avoid; white-space: pre-wrap; overflow-wrap: anywhere; }
+pre code { color: #222; background: none; padding: 0; font-size: 9pt; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 9.5pt; page-break-inside: avoid; }
+th { background: #e8e1f7; } th, td { border: 1px solid #aaa; padding: 4px 6px; text-align: left; vertical-align: top; }
+.caja { border: 1px solid #888; border-radius: 2px; padding: 4px 12px 6px; margin: 12px 0; page-break-inside: avoid; }
+.titulo-caja { font-weight: bold; margin: 4px 0 2px; }
+.caso { background: var(--verde); border-color: var(--verde-borde); }
+.debes { background: var(--azul); border-color: var(--azul-borde); }
+.saber { background: var(--amarillo); border-color: var(--amarillo-borde); }
+.recomendacion { background: var(--naranja); border-color: var(--naranja-borde); }
+.resuelto { background: var(--gris); }
+.resuelto { page-break-inside: auto; }
+.resuelto pre { background: #fff; page-break-inside: auto; }
+.autoeval { background: var(--morado); border-color: var(--morado-borde); }
+.pie { margin-top: 30px; border-top: 1px dashed #999; font-size: 8.5pt; color: #666; text-align: center; padding-top: 6px; }
+@media print { body { max-width: none; } a { color: inherit; text-decoration: none; } }
+</style></head><body>
+<div class="cabecera"><span>CFGS Desarrollo de Aplicaciones Web</span>
+<span class="centro">Módulo Profesional MP0613 — Desarrollo web en entorno servidor<br>APUNTES: FECHA Y HORA EN PHP</span>
+<span>IES de Rodeira</span></div>
+<h1>Tema 2 (ampliación): fecha y hora en PHP</h1>
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>El dueño del <strong>Bar Baio</strong> quiere que los clientes puedan <strong>reservar mesa</strong> desde la web. <strong>Carlos</strong> se pone manos a la obra, pero enseguida le surgen dudas: ¿cómo compruebo que la fecha que escribe el cliente existe?, ¿cómo sé si cae en lunes, que el bar está cerrado?, ¿cómo muestro "viernes, 16 de octubre" en lugar de "Friday"?, ¿cuántos días faltan para la reserva?</p>
+<p><strong>María</strong> le dice que no intente hacer esas cuentas a mano (meses de 28, 30 o 31 días, años bisiestos, cambios de hora...): PHP tiene una API completa para trabajar con fechas. <strong>Juan</strong> añade que hay que tener cuidado con las zonas horarias, porque el servidor del bar está alojado en otro país.</p>
+</div>
+<p>En esta unidad aprenderás a:</p>
+<ul><li>obtener y mostrar la fecha y la hora con las funciones clásicas (<code>time()</code>, <code>date()</code>, <code>mktime()</code>, <code>strtotime()</code>),
+</li><li>trabajar con objetos <strong><code>DateTime</code></strong> y <strong><code>DateTimeImmutable</code></strong>: crear, formatear, modificar y comparar fechas,
+</li><li><strong>validar</strong> las fechas que llegan de un formulario con <code>createFromFormat()</code>,
+</li><li>calcular diferencias e intervalos con <strong><code>DateInterval</code></strong> y recorrer series de fechas con <strong><code>DatePeriod</code></strong>,
+</li><li>manejar las <strong>zonas horarias</strong> con <strong><code>DateTimeZone</code></strong> y los cambios de hora,
+</li><li>mostrar fechas <strong>en español</strong> (o en gallego) con <strong><code>IntlDateFormatter</code></strong>.
+</li></ul>
+<h2>1.- La fecha y la hora en el servidor</h2>
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>Carlos escribe <code>echo date('H:i');</code> y le sale una hora menos de la que marca su reloj. Juan le explica que PHP no sabe en qué lugar del mundo está el bar si no se lo dice nadie.</p>
+</div>
+<h3>1.1.- La marca de tiempo (<em>timestamp</em>) Unix</h3>
+<p>Internamente, un ordenador guarda un instante como el <strong>número de segundos</strong> transcurridos desde el 1 de enero de 1970 a las 00:00:00 <strong>UTC</strong> (la "época Unix"). A ese número se le llama <strong>marca de tiempo</strong> o <em>timestamp</em>.</p>
+<pre><code>&lt;?php
+echo time();                     // 1792179000 (por ejemplo): segundos desde 1970
+echo date('Y-m-d H:i', 0);       // "1970-01-01 01:00" en Madrid (00:00 en UTC)</code></pre>
+<ul><li>Es el mismo número en cualquier lugar del mundo: lo que cambia es cómo se muestra según la zona horaria.
+</li><li>Es cómodo para guardar y comparar, pero no es legible y no sirve para fechas con calendario (meses, años...).
+</li></ul>
+<h3>1.2.- La zona horaria</h3>
+<p>La zona horaria que usan <strong>todas</strong> las funciones de fecha se toma de la directiva <code>date.timezone</code> de <code>php.ini</code>. Si no está bien configurada, las horas saldrán desplazadas. Se puede consultar y cambiar en cada script:</p>
+<pre><code>&lt;?php
+echo date_default_timezone_get();             // "Europe/Berlin", "UTC"... lo que diga php.ini
+date_default_timezone_set('Europe/Madrid');   // a partir de aquí, hora peninsular española</code></pre>
+<div class="caja recomendacion"><div class="titulo-caja">Recomendación</div>
+<p>Configura <code>date.timezone = Europe/Madrid</code> en el <code>php.ini</code> de XAMPP y, en las aplicaciones, establece la zona horaria al principio (en un fichero de configuración que incluyan todas las páginas). Usa siempre identificadores del tipo <strong>Continente/Ciudad</strong> (<code>Europe/Madrid</code>, <code>Atlantic/Canary</code>, <code>America/Bogota</code>) y no abreviaturas como <code>CET</code>, que no tienen en cuenta el horario de verano.</p>
+</div>
+<h2>2.- Funciones clásicas de fecha</h2>
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>Para empezar, Carlos quiere mostrar en el pie de la web "© 2026 Bar Baio" con el año actual y, en la portada, la fecha de hoy.</p>
+</div>
+<h3>2.1.- <code>date()</code>: formatear una fecha</h3>
+<p><code>date($formato, $timestamp)</code> devuelve la fecha como texto según el <code>$formato</code>. Si no se indica el <code>$timestamp</code>, usa el instante actual. Cada letra del formato se sustituye por una parte de la fecha; el resto de caracteres se copian tal cual (para escribir una letra literal se escapa con <code>\</code>).</p>
+<table><thead><tr><th>Carácter</th><th>Descripción</th><th>Ejemplo (viernes 16/10/2026 21:05:09)</th></tr></thead><tbody><tr><td><code>d</code> / <code>j</code></td><td>Día del mes con / sin ceros iniciales</td><td><code>16</code> / <code>16</code> (el 5 sería <code>05</code> / <code>5</code>)</td></tr><tr><td><code>D</code> / <code>l</code> (ele)</td><td>Día de la semana en inglés, abreviado / completo</td><td><code>Fri</code> / <code>Friday</code></td></tr><tr><td><code>N</code> / <code>w</code></td><td>Día de la semana en número: ISO (1 = lunes ... 7 = domingo) / (0 = domingo ... 6 = sábado)</td><td><code>5</code> / <code>5</code></td></tr><tr><td><code>z</code></td><td>Día del año empezando en 0</td><td><code>288</code></td></tr><tr><td><code>W</code></td><td>Número de semana ISO 8601 (las semanas empiezan en lunes)</td><td><code>42</code> (de <code>01</code> a <code>53</code>)</td></tr><tr><td><code>m</code> / <code>n</code></td><td>Mes con / sin ceros iniciales</td><td><code>10</code> / <code>10</code></td></tr><tr><td><code>M</code> / <code>F</code></td><td>Mes en inglés, abreviado / completo</td><td><code>Oct</code> / <code>October</code></td></tr><tr><td><code>t</code></td><td>Número de días del mes</td><td><code>31</code></td></tr><tr><td><code>L</code></td><td>¿Año bisiesto? (1 o 0)</td><td><code>0</code></td></tr><tr><td><code>Y</code> / <code>y</code></td><td>Año con cuatro / dos dígitos</td><td><code>2026</code> / <code>26</code></td></tr><tr><td><code>H</code> / <code>G</code></td><td>Hora 00-23 con / sin ceros iniciales</td><td><code>21</code> / <code>21</code></td></tr><tr><td><code>h</code> / <code>g</code></td><td>Hora 01-12 con / sin ceros iniciales</td><td><code>09</code> / <code>9</code></td></tr><tr><td><code>A</code> / <code>a</code></td><td>AM o PM / am o pm</td><td><code>PM</code> / <code>pm</code></td></tr><tr><td><code>i</code> / <code>s</code></td><td>Minutos / segundos con ceros iniciales</td><td><code>05</code> / <code>09</code></td></tr><tr><td><code>u</code> / <code>v</code></td><td>Microsegundos / milisegundos (con <code>date()</code> siempre son 0; con objetos <code>DateTime</code> no)</td><td><code>000000</code> / <code>000</code></td></tr><tr><td><code>e</code> / <code>T</code> / <code>P</code></td><td>Zona horaria: identificador / abreviatura / diferencia con UTC</td><td><code>Europe/Madrid</code> / <code>CEST</code> / <code>+02:00</code></td></tr><tr><td><code>U</code></td><td>Marca de tiempo Unix</td><td><code>1792177509</code></td></tr><tr><td><code>c</code></td><td>Fecha ISO 8601 completa (igual que la constante <code>DATE_ATOM</code>)</td><td><code>2026-10-16T21:05:09+02:00</code></td></tr></tbody></table>
+<pre><code>&lt;?php
+echo date('d/m/Y');                       // "16/10/2026"
+echo date('H:i');                         // "21:05"
+echo '© ' . date('Y') . ' Bar Baio';      // "© 2026 Bar Baio"
+echo date('\H\o\y \e\s l');               // "Hoy es Friday" (las letras escapadas no se sustituyen)</code></pre>
+<div class="caja debes"><div class="titulo-caja">Debes conocer</div>
+<p><code>date()</code> escribe los nombres de los días y los meses <strong>siempre en inglés</strong>. Para mostrarlos en español se usa <code>IntlDateFormatter</code> (apartado 8).</p>
+</div>
+<h3>2.2.- <code>mktime()</code>, <code>checkdate()</code> y <code>strtotime()</code></h3>
+<ul><li><code>mktime($hora, $minuto, $segundo, $mes, $dia, $año)</code> devuelve la marca de tiempo de una fecha concreta. ¡Ojo con el orden: <strong>mes antes que día</strong>! Si un valor se sale de rango, PHP lo "desborda": el 30 de febrero se convierte en el 2 de marzo.
+</li><li><code>checkdate($mes, $dia, $año)</code> devuelve <code>true</code> si la fecha existe. Es la forma sencilla de comprobar una fecha formada por tres números.
+</li><li><code>strtotime($texto, $base)</code> convierte un texto en inglés en una marca de tiempo: fechas (<code>"2026-10-16"</code>) o expresiones relativas (<code>"+1 week"</code>, <code>"next monday"</code>, <code>"last day of next month"</code>). Devuelve <code>false</code> si no lo entiende.
+</li></ul>
+<pre><code>&lt;?php
+$ts = mktime(0, 0, 0, 2, 30, 2026);                   // ¡el 30 de febrero no existe!
+echo date('Y-m-d', $ts);                              // "2026-03-02": PHP lo ha desbordado
+var_dump(checkdate(2, 29, 2026));                     // bool(false): 2026 no es bisiesto
+var_dump(checkdate(2, 29, 2028));                     // bool(true)
+echo date('Y-m-d', strtotime('next monday', strtotime('2026-10-16')));   // "2026-10-19"
+var_dump(strtotime('mañana'));                        // bool(false): solo entiende inglés</code></pre>
+<div class="caja saber"><div class="titulo-caja">Para saber más</div>
+<p>Las funciones clásicas trabajan con marcas de tiempo (números enteros), son fáciles de usar para cosas sencillas, pero con ellas las cuentas con meses, intervalos y zonas horarias se complican. Para todo lo demás se usan las <strong>clases</strong> de la extensión <em>Date/Time</em>, disponibles desde PHP 5.2: <code>DateTime</code>, <code>DateTimeImmutable</code>, <code>DateTimeZone</code>, <code>DateInterval</code> y <code>DatePeriod</code>.</p>
+</div>
+<h2>3.- Las clases <code>DateTime</code> y <code>DateTimeImmutable</code></h2>
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>Carlos necesita guardar en una variable la fecha de una reserva y poder preguntarle cosas: qué día de la semana es, cuántos días faltan, si es anterior a otra... María le recomienda usar objetos.</p>
+</div>
+<h3>3.1.- Crear una fecha</h3>
+<p>Un objeto <code>DateTime</code> representa un <strong>instante</strong> (fecha, hora y zona horaria). El constructor recibe un texto con la fecha, en cualquiera de los formatos que entiende <code>strtotime()</code>, y opcionalmente una zona horaria:</p>
+<pre><code>&lt;?php
+$ahora    = new DateTime();                      // fecha y hora actuales (igual que 'now')
+$reserva  = new DateTime('2026-10-16 21:30');    // fecha y hora concretas
+$soloDia  = new DateTime('2026-10-16');          // si no hay hora, las 00:00:00
+$manana   = new DateTime('tomorrow');            // mañana a las 00:00:00
+$enDiez   = new DateTime('+10 days');            // dentro de 10 días, a la hora actual
+$deUnix   = new DateTime('@1792179000');         // a partir de una marca de tiempo (en UTC)
+echo $reserva-&gt;format('d/m/Y H:i');              // "16/10/2026 21:30"</code></pre>
+<p>Si PHP no entiende el texto, el constructor <strong>lanza una excepción</strong> (<code>Exception</code>; en PHP 8.3, <code>DateMalformedStringException</code>), así que cuando la fecha viene de fuera hay que usar <code>try ... catch</code> o, mejor, <code>createFromFormat()</code> (apartado 4).</p>
+<div class="caja debes"><div class="titulo-caja">Debes conocer</div>
+<p>El constructor intenta entender casi cualquier cosa, y a veces entiende algo distinto de lo que queríamos. En el material de referencia aparece <code>new DateTime('2015, May 12')</code>: PHP interpreta <code>2015</code> como <strong>la hora 20:15</strong> y el año que pone es el actual (<code>2026-05-12 20:15:00</code>). Usa siempre el formato <code>AAAA-MM-DD</code> o <code>createFromFormat()</code> con un formato explícito.</p>
+</div>
+<h3>3.2.- <code>format()</code> y marcas de tiempo</h3>
+<ul><li><code>$fecha-&gt;format($formato)</code> usa los mismos caracteres que <code>date()</code> (tabla del apartado 2.1). También hay constantes con los formatos estándar: <code>DATE_ATOM</code> (ISO 8601, <code>2026-10-16T21:30:00+02:00</code>), <code>DATE_RFC2822</code>, <code>DATE_COOKIE</code>...
+</li><li><code>getTimestamp()</code> devuelve la marca de tiempo y <code>setTimestamp($ts)</code> la cambia.
+</li></ul>
+<h3>3.3.- Modificar una fecha</h3>
+<pre><code>&lt;?php
+$fecha = new DateTime('2026-10-16 21:30');
+$fecha-&gt;setDate(2026, 12, 24);          // cambia el día: 2026-12-24 21:30
+$fecha-&gt;setTime(14, 0);                 // cambia la hora: 2026-12-24 14:00
+$fecha-&gt;modify('+1 day');               // expresión relativa: 2026-12-25 14:00
+$fecha-&gt;modify('next monday');          // 2026-12-28 00:00 (¡pone la hora a 00:00!)
+$fecha-&gt;modify('last day of this month');  // 2026-12-31 00:00</code></pre>
+<p>Como en <code>mktime()</code>, los valores fuera de rango se desbordan: <code>setDate(2015, 12, 35)</code> da el 4 de enero de 2016 y <code>setTime(25, 70)</code> pasa al día siguiente a las 02:10.</p>
+<h3>3.4.- <code>DateTime</code> frente a <code>DateTimeImmutable</code></h3>
+<p>Los métodos de <code>DateTime</code> <strong>modifican el propio objeto</strong> (y además lo devuelven). Si dos variables apuntan al mismo objeto, o si se lo pasas a una función, el cambio afecta a todos. Es una fuente de errores muy habitual:</p>
+<pre><code>&lt;?php
+$reserva = new DateTime('2026-10-16');
+$recordatorio = $reserva-&gt;modify('-1 day');   // ¡también ha cambiado $reserva!
+echo $reserva-&gt;format('d');                   // "15"</code></pre>
+<p><code>DateTimeImmutable</code> tiene los mismos métodos, pero <strong>nunca cambia el objeto</strong>: devuelve uno nuevo con el resultado.</p>
+<pre><code>&lt;?php
+$reserva = new DateTimeImmutable('2026-10-16');
+$recordatorio = $reserva-&gt;modify('-1 day');   // un objeto nuevo
+echo $reserva-&gt;format('d');                   // "16": no ha cambiado
+echo $recordatorio-&gt;format('d');              // "15"</code></pre>
+<div class="caja recomendacion"><div class="titulo-caja">Recomendación</div>
+<p>Usa <strong><code>DateTimeImmutable</code></strong> por defecto y recuerda guardar el resultado (<code>$fecha = $fecha-&gt;modify(...)</code>). Si tienes que usar <code>DateTime</code> y no quieres modificar el original, haz una copia con <code>clone</code>. Las dos clases implementan la interfaz <code>DateTimeInterface</code>, que puedes usar como tipo en los parámetros de tus funciones.</p>
+</div>
+<h3>3.5.- Comparar fechas</h3>
+<p>Los objetos de fecha se pueden comparar directamente con <code>&lt;</code>, <code>&gt;</code>, <code>==</code>, <code>&lt;=</code>, <code>&gt;=</code> (se compara el instante, aunque estén en distintas zonas horarias):</p>
+<pre><code>&lt;?php
+$maria  = new DateTimeImmutable('1985-04-05');
+$carlos = new DateTimeImmutable('1982-08-15');
+if ($maria &gt; $carlos) {
+    echo 'María es más joven que Carlos';   // nació después
+}</code></pre>
+<h2>4.- Leer y validar fechas: <code>createFromFormat()</code></h2>
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>En el formulario de reservas, un cliente escribe "30/02/2026" y otro "mañana por la noche". Carlos necesita comprobar que la fecha tiene el formato correcto <strong>y</strong> que existe.</p>
+</div>
+<p><code>DateTimeImmutable::createFromFormat($formato, $texto, $zona)</code> crea una fecha a partir de un texto que debe seguir <strong>exactamente</strong> el formato indicado (con los caracteres de <code>date()</code>). Devuelve <code>false</code> si el texto no encaja.</p>
+<pre><code>&lt;?php
+$fecha = DateTimeImmutable::createFromFormat('d/m/Y', '16/10/2026');
+echo $fecha-&gt;format('Y-m-d H:i:s');   // "2026-10-16 21:05:09": ¡con la hora ACTUAL!
+$fecha = DateTimeImmutable::createFromFormat('!d/m/Y', '16/10/2026');
+echo $fecha-&gt;format('Y-m-d H:i:s');   // "2026-10-16 00:00:00"</code></pre>
+<ul><li>Los campos que no aparecen en el formato se toman del <strong>momento actual</strong>. Para ponerlos a cero, empieza el formato con <code>!</code> (o termínalo con <code>|</code>).
+</li><li>Si la fecha "encaja" en el formato pero no existe (<code>30/02/2026</code>), <strong>no</strong> devuelve <code>false</code>: la desborda (2 de marzo) y anota un aviso que se consulta con <code>DateTimeImmutable::getLastErrors()</code>.
+</li></ul>
+<p>Por eso, una validación completa comprueba las dos cosas:</p>
+<pre><code>&lt;?php
+function validarFecha(string $texto, string $formato = 'd/m/Y'): ?DateTimeImmutable {
+    $fecha = DateTimeImmutable::createFromFormat('!' . $formato, $texto);
+    $errores = DateTimeImmutable::getLastErrors();       // false si no hubo avisos (PHP 8.2)
+    if ($fecha === false || ($errores !== false &amp;&amp; $errores['warning_count'] &gt; 0)) {
+        return null;
+    }
+    return $fecha;
+}</code></pre>
+<p>Una comprobación más corta y también muy usada: volver a formatear la fecha y ver si coincide con el texto original (<code>$fecha-&gt;format($formato) === $texto</code>).</p>
+<div class="caja debes"><div class="titulo-caja">Debes conocer</div>
+<p>Los campos de formulario <code>&lt;input type="date"&gt;</code> y <code>&lt;input type="datetime-local"&gt;</code> envían la fecha <strong>siempre</strong> con el formato ISO (<code>2026-10-16</code> y <code>2026-10-16T21:30</code>), aunque el navegador la muestre como <code>16/10/2026</code>. Se leen con los formatos <code>Y-m-d</code> y <code>Y-m-d\TH:i</code>. Aun así, hay que validarlos: cualquiera puede enviar otra cosa.</p>
+</div>
+<h2>5.- Intervalos: <code>DateInterval</code></h2>
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>El bar regala un postre a los clientes que cumplen años en el día de la reserva, y hace descuento a los menores de 12 años. Carlos necesita calcular edades y diferencias entre fechas.</p>
+</div>
+<h3>5.1.- Diferencia entre dos fechas: <code>diff()</code></h3>
+<p><code>$fecha1-&gt;diff($fecha2)</code> devuelve un objeto <code>DateInterval</code> con la diferencia:</p>
+<ul><li><code>y</code>, <code>m</code>, <code>d</code>, <code>h</code>, <code>i</code>, <code>s</code>: años, meses, días, horas, minutos y segundos (desglosados),
+</li><li><code>days</code>: el número <strong>total</strong> de días,
+</li><li><code>invert</code>: 1 si <code>$fecha2</code> es anterior a <code>$fecha1</code> (diferencia negativa).
+</li></ul>
+<pre><code>&lt;?php
+$nacimiento = new DateTimeImmutable('2008-02-29');
+$hoy        = new DateTimeImmutable('2026-10-16');
+$edad = $nacimiento-&gt;diff($hoy);
+echo $edad-&gt;y;                                           // 18 (años cumplidos)
+echo $edad-&gt;format('%y años, %m meses y %d días');       // "18 años, 7 meses y 17 días"
+echo $edad-&gt;format('%a días en total');                  // "6804 días en total"</code></pre>
+<p>El método <code>format()</code> de <code>DateInterval</code> usa <strong>otros</strong> caracteres, precedidos de <code>%</code>: <code>%y</code> años, <code>%m</code> meses, <code>%d</code> días, <code>%h</code> horas, <code>%i</code> minutos, <code>%s</code> segundos, <code>%a</code> días totales, <code>%R</code> el signo (<code>+</code> o <code>-</code>). En mayúsculas (<code>%Y</code>, <code>%M</code>, <code>%D</code>, <code>%H</code>...) salen con ceros a la izquierda: <code>%Y</code> da <code>02</code> y <code>%y</code> da <code>2</code>.</p>
+<h3>5.2.- Crear intervalos y sumarlos</h3>
+<p>El constructor de <code>DateInterval</code> recibe la duración en formato <strong>ISO 8601</strong>: empieza por <code>P</code> (<em>period</em>), seguido de la cantidad y la unidad: <code>Y</code> años, <code>M</code> meses, <code>W</code> semanas, <code>D</code> días; y, después de una <code>T</code> (<em>time</em>), <code>H</code> horas, <code>M</code> minutos, <code>S</code> segundos.</p>
+<table><thead><tr><th>Intervalo</th><th>Significado</th></tr></thead><tbody><tr><td><code>P1D</code></td><td>1 día</td></tr><tr><td><code>P2W</code></td><td>2 semanas</td></tr><tr><td><code>P1M</code></td><td>1 mes</td></tr><tr><td><code>PT1M</code></td><td>1 minuto (la <code>T</code> cambia el significado de la <code>M</code>)</td></tr><tr><td><code>PT1H30M</code></td><td>1 hora y 30 minutos</td></tr><tr><td><code>P1Y2M10DT2H30M</code></td><td>1 año, 2 meses, 10 días, 2 horas y 30 minutos</td></tr></tbody></table>
+<pre><code>&lt;?php
+$reserva = new DateTimeImmutable('2026-10-16 21:30');
+$finCena = $reserva-&gt;add(new DateInterval('PT2H'));          // 23:30
+$recordatorio = $reserva-&gt;sub(new DateInterval('P1D'));      // 2026-10-15 21:30
+$intervalo = DateInterval::createFromDateString('3 days');   // también con texto en inglés</code></pre>
+<div class="caja debes"><div class="titulo-caja">Debes conocer</div>
+<p><strong>Sumar meses es traicionero</strong>: el 31 de enero + 1 mes = "31 de febrero", que PHP desborda al <strong>3 de marzo</strong>. Si lo que quieres es "el último día del mes siguiente", usa <code>modify('last day of next month')</code>. Lo mismo pasa con el 29 de febrero + 1 año.</p>
+</div>
+<h2>6.- Series de fechas: <code>DatePeriod</code></h2>
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>El bar organiza un curso de cocina todos los martes de noviembre, y Carlos quiere mostrar la lista de fechas. También necesita generar el calendario de un mes para elegir el día de la reserva.</p>
+</div>
+<p><code>new DatePeriod($inicio, $intervalo, $fin)</code> genera todas las fechas desde <code>$inicio</code>, sumando cada vez <code>$intervalo</code>, mientras sean <strong>anteriores</strong> a <code>$fin</code>. Se recorre con <code>foreach</code>, y cada elemento es un objeto fecha (del mismo tipo que <code>$inicio</code>).</p>
+<pre><code>&lt;?php
+$inicio = new DateTimeImmutable('2026-11-03');                   // primer martes de noviembre
+$fin    = new DateTimeImmutable('2026-12-01');
+foreach (new DatePeriod($inicio, new DateInterval('P1W'), $fin) as $martes) {
+    echo $martes-&gt;format('d/m') . ' ';                           // "03/11 10/11 17/11 24/11"
+}</code></pre>
+<ul><li>En lugar de la fecha final se puede indicar el <strong>número de repeticiones</strong>: <code>new DatePeriod($inicio, $intervalo, 3)</code> da la fecha de inicio y 3 más (4 fechas).
+</li><li>La opción <code>DatePeriod::EXCLUDE_START_DATE</code> omite la fecha de inicio, y <code>DatePeriod::INCLUDE_END_DATE</code> (PHP 8.2) incluye la fecha final.
+</li><li><code>iterator_count($periodo)</code> cuenta las fechas sin recorrerlas a mano.
+</li></ul>
+<h2>7.- Zonas horarias: <code>DateTimeZone</code></h2>
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>Un grupo de turistas de Nueva York reserva desde su país para cuando visiten Galicia. Además, el servidor de la web está alojado en Irlanda. Juan le explica a Carlos la diferencia entre el <strong>instante</strong> y cómo se <strong>muestra</strong> en cada lugar.</p>
+</div>
+<p>Un objeto <code>DateTimeZone</code> representa una zona horaria. Se pasa como segundo parámetro al crear una fecha o se cambia con <code>setTimezone()</code>, que <strong>no cambia el instante</strong>, solo cómo se muestra:</p>
+<pre><code>&lt;?php
+$madrid = new DateTimeZone('Europe/Madrid');
+$cena = new DateTimeImmutable('2026-10-16 21:30', $madrid);
+echo $cena-&gt;setTimezone(new DateTimeZone('America/New_York'))-&gt;format('H:i T');   // "15:30 EDT"
+echo $cena-&gt;setTimezone(new DateTimeZone('UTC'))-&gt;format('H:i');                  // "19:30"
+echo $madrid-&gt;getOffset($cena);                                                    // 7200 (segundos: +2 h)</code></pre>
+<ul><li><code>DateTimeZone::listIdentifiers()</code> devuelve todos los identificadores válidos (útil para un <code>&lt;select&gt;</code>).
+</li><li>Una práctica muy extendida es <strong>guardar las fechas en UTC</strong> (en la base de datos o en ficheros) y convertirlas a la zona del usuario solo al mostrarlas.
+</li></ul>
+<div class="caja debes"><div class="titulo-caja">Debes conocer</div>
+<p><strong>El cambio de hora.</strong> En España, el último domingo de octubre a las 03:00 se vuelve a las 02:00: ese día tiene <strong>25 horas</strong>, y el último domingo de marzo tiene 23. Por eso no es lo mismo sumar <code>P1D</code> (un día de calendario: la misma hora del día siguiente) que <code>PT24H</code> (24 horas exactas): alrededor del cambio de hora dan resultados distintos. Para citas y reservas usa días (<code>P1D</code>); para medir duraciones, horas o marcas de tiempo.</p>
+</div>
+<h2>8.- Fechas en español: <code>IntlDateFormatter</code></h2>
+<div class="caja caso"><div class="titulo-caja">Caso práctico</div>
+<p>La web del bar está en español y en gallego. Carlos busca en Internet cómo mostrar "viernes, 16 de octubre de 2026" y encuentra ejemplos con <code>setlocale()</code> y <code>strftime()</code>. María le advierte que esa función ya no se debe usar.</p>
+</div>
+<p>La clase <code>IntlDateFormatter</code> de la extensión <strong>intl</strong> (activada en XAMPP) formatea fechas según el idioma y las costumbres de cada país (<em>locale</em>):</p>
+<pre><code>&lt;?php
+$fecha = new DateTimeImmutable('2026-10-16 21:30');
+$f = new IntlDateFormatter('es_ES', IntlDateFormatter::FULL, IntlDateFormatter::SHORT);
+echo $f-&gt;format($fecha);       // "viernes, 16 de octubre de 2026, 21:30"
+$f = new IntlDateFormatter('gl_ES', IntlDateFormatter::FULL, IntlDateFormatter::NONE);
+echo $f-&gt;format($fecha);       // "venres, 16 de outubro de 2026"</code></pre>
+<ul><li>Los estilos para la fecha y para la hora son <code>FULL</code>, <code>LONG</code>, <code>MEDIUM</code>, <code>SHORT</code> y <code>NONE</code> (no mostrar). Con <code>es_ES</code> y <code>SHORT</code> la fecha sale como <code>16/10/26</code>, y con <code>LONG</code> como <code>16 de octubre de 2026</code>.
+</li><li>Para un formato a medida se indica un <strong>patrón</strong> (sexto parámetro o <code>setPattern()</code>). Los patrones son los de ICU, <strong>distintos</strong> de los de <code>date()</code>: <code>EEEE</code> día de la semana, <code>d</code> día, <code>MMMM</code> nombre del mes, <code>MM</code> mes en número, <code>y</code> año, <code>HH:mm</code> hora y minutos; el texto literal va entre comillas simples.
+</li></ul>
+<pre><code>&lt;?php
+$f = new IntlDateFormatter('es_ES', IntlDateFormatter::NONE, IntlDateFormatter::NONE,
+                           'Europe/Madrid', IntlDateFormatter::GREGORIAN, "EEEE d 'de' MMMM");
+echo $f-&gt;format(new DateTimeImmutable('2026-10-16'));    // "viernes 16 de octubre"
+echo IntlDateFormatter::formatObject(new DateTimeImmutable('2026-10-16'), 'MMMM', 'es_ES');   // "octubre"</code></pre>
+<div class="caja recomendacion"><div class="titulo-caja">Recomendación</div>
+<p>En el material de referencia se usan <code>setlocale(LC_ALL, 'es_ES')</code> y <code>strftime()</code>. <strong><code>strftime()</code> está obsoleta desde PHP 8.1</strong> (y se eliminará). Además, <code>setlocale</code> depende de los idiomas instalados en el servidor (en Windows el nombre es <code>Spanish_Spain</code> y el resultado sale en la codificación Windows-1252, así que "sábado" aparece mal en una página UTF-8). Usa <code>IntlDateFormatter</code>. Si el servidor no tuviera la extensión intl, la alternativa es un array con los nombres de los días y los meses indexado por <code>format('N')</code> y <code>format('n')</code>.</p>
+</div>
+<h2>9.- Fechas en ficheros, bases de datos y JSON</h2>
+<ul><li><strong>Bases de datos</strong> (MySQL / MariaDB): las columnas <code>DATE</code> y <code>DATETIME</code> usan los formatos <code>Y-m-d</code> y <code>Y-m-d H:i:s</code>.
+</li><li><strong>JSON y APIs</strong>: como JSON no tiene tipo fecha, se envían como texto ISO 8601 (<code>$fecha-&gt;format(DATE_ATOM)</code>) o como marca de tiempo. <code>json_encode</code> de un objeto <code>DateTime</code> produce un formato propio de PHP que otros lenguajes no entienden.
+</li><li><strong>Para leerlas</strong>, se usa <code>createFromFormat()</code> con el mismo formato con el que se guardaron.
+</li></ul>
+<h2>10.- Ejercicio resuelto: validar una reserva</h2>
+<div class="caja resuelto"><div class="titulo-caja">Ejercicio resuelto</div>
+<p>El formulario de reservas envía <code>fecha</code> (<code>&lt;input type="date"&gt;</code>) y <code>hora</code> (<code>&lt;input type="time"&gt;</code>). Escribe una función que compruebe que la fecha y la hora son válidas, que la reserva es para dentro de <strong>al menos 2 horas</strong> y <strong>como mucho 60 días</strong>, que <strong>no es lunes</strong> (cerrado) y que la hora está entre las 13:00 y las 15:30 o entre las 20:30 y las 23:00. Si es correcta, devuelve la confirmación en español.</p>
+<pre><code>&lt;?php
+date_default_timezone_set('Europe/Madrid');
+
+function validarReserva(string $fecha, string $hora, DateTimeImmutable $ahora): array {
+    $reserva = DateTimeImmutable::createFromFormat('!Y-m-d H:i', "$fecha $hora");
+    $avisos = DateTimeImmutable::getLastErrors();
+    if ($reserva === false || ($avisos !== false &amp;&amp; $avisos['warning_count'] &gt; 0)) {
+        return ['ok' =&gt; false, 'error' =&gt; 'Fecha u hora no válidas'];
+    }
+    if ($reserva &lt; $ahora-&gt;modify('+2 hours')) {
+        return ['ok' =&gt; false, 'error' =&gt; 'Reserva con al menos 2 horas de antelación'];
+    }
+    if ($reserva &gt; $ahora-&gt;add(new DateInterval('P60D'))) {
+        return ['ok' =&gt; false, 'error' =&gt; 'Como mucho, con 60 días de antelación'];
+    }
+    if ($reserva-&gt;format('N') === '1') {
+        return ['ok' =&gt; false, 'error' =&gt; 'Los lunes está cerrado'];
+    }
+    $hm = $reserva-&gt;format('H:i');          // "HH:MM" se puede comparar como texto
+    if (!(($hm &gt;= '13:00' &amp;&amp; $hm &lt;= '15:30') || ($hm &gt;= '20:30' &amp;&amp; $hm &lt;= '23:00'))) {
+        return ['ok' =&gt; false, 'error' =&gt; 'Fuera del horario de comidas y cenas'];
+    }
+    $f = new IntlDateFormatter('es_ES', IntlDateFormatter::FULL, IntlDateFormatter::SHORT);
+    $dias = $ahora-&gt;setTime(0, 0)-&gt;diff($reserva-&gt;setTime(0, 0))-&gt;days;
+    return ['ok' =&gt; true, 'mensaje' =&gt; 'Reserva para el ' . $f-&gt;format($reserva) . " (dentro de $dias días)"];
+}
+
+$ahora = new DateTimeImmutable('2026-10-16 12:00');
+print_r(validarReserva('2026-10-23', '21:30', $ahora));   // ok: "viernes, 23 de octubre de 2026, 21:30 (dentro de 7 días)"
+print_r(validarReserva('2026-10-19', '21:30', $ahora));   // "Los lunes está cerrado"
+print_r(validarReserva('2026-02-30', '21:30', $ahora));   // "Fecha u hora no válidas"</code></pre>
+<p>Observa: el "ahora" se pasa como parámetro (así la función se puede probar con cualquier fecha), se usa <code>DateTimeImmutable</code> para que <code>modify</code> y <code>add</code> no cambien <code>$ahora</code>, la fecha se valida con <code>!</code> y <code>getLastErrors()</code>, y los días se cuentan entre las medianoches para que no influya la hora.</p>
+</div>
+<h2>11.- Resumen de funciones</h2>
+<table><thead><tr><th>Tarea</th><th>Funciones y clases</th></tr></thead><tbody><tr><td>Instante actual y zona</td><td><code>time()</code>, <code>date_default_timezone_set()</code>, <code>date_default_timezone_get()</code></td></tr><tr><td>Funciones clásicas</td><td><code>date()</code>, <code>mktime()</code>, <code>checkdate()</code>, <code>strtotime()</code></td></tr><tr><td>Crear fechas</td><td><code>new DateTimeImmutable($texto, $zona)</code>, <code>createFromFormat($formato, $texto)</code>, <code>getLastErrors()</code></td></tr><tr><td>Mostrar</td><td><code>format()</code>, <code>DATE_ATOM</code>, <code>IntlDateFormatter</code></td></tr><tr><td>Modificar</td><td><code>modify()</code>, <code>setDate()</code>, <code>setTime()</code>, <code>setTimestamp()</code>, <code>add()</code>, <code>sub()</code></td></tr><tr><td>Comparar y diferencias</td><td><code>&lt;</code>, <code>&gt;</code>, <code>==</code>, <code>diff()</code>, <code>DateInterval::format()</code></td></tr><tr><td>Intervalos y series</td><td><code>new DateInterval('P1D')</code>, <code>DateInterval::createFromDateString()</code>, <code>new DatePeriod()</code>, <code>iterator_count()</code></td></tr><tr><td>Zonas horarias</td><td><code>new DateTimeZone()</code>, <code>setTimezone()</code>, <code>getOffset()</code>, <code>DateTimeZone::listIdentifiers()</code></td></tr></tbody></table>
+<div class="caja autoeval"><div class="titulo-caja">Autoevaluación</div>
+<ul><li>¿Qué devuelve <code>date('Y-m-d', mktime(0, 0, 0, 2, 30, 2026))</code>? <strong>"2026-03-02": la fecha se desborda al 2 de marzo.</strong>
+</li><li>¿Por qué <code>createFromFormat('d/m/Y', ...)</code> da una hora distinta cada vez? <strong>Porque los campos que faltan se toman del momento actual; hay que empezar el formato con <code>!</code>.</strong>
+</li><li>¿Cómo detectas que el usuario ha escrito <code>30/02/2026</code>? <strong>Con <code>getLastErrors()</code> (hay un aviso) o comparando <code>$fecha-&gt;format('d/m/Y')</code> con el texto.</strong>
+</li><li>Después de <code>$b = $a-&gt;modify('+1 day')</code> con un <code>DateTime</code>, ¿cuánto vale <code>$a</code>? <strong>También ha cambiado: <code>$a</code> y <code>$b</code> son el mismo objeto. Con <code>DateTimeImmutable</code>, <code>$a</code> no cambia.</strong>
+</li><li>¿Qué diferencia hay entre <code>P1M</code> y <code>PT1M</code>? <strong><code>P1M</code> es un mes y <code>PT1M</code> un minuto.</strong>
+</li><li>¿Qué día da <code>2026-01-31</code> + <code>P1M</code>? <strong>El 3 de marzo de 2026.</strong>
+</li><li>¿Qué usarías para mostrar "viernes, 16 de octubre de 2026"? <strong><code>IntlDateFormatter</code> con el locale <code>es_ES</code> y el estilo <code>FULL</code> (no <code>strftime</code>, que está obsoleta).</strong>
+</li></ul>
+</div>
+<h2>12.- Ejercicios para practicar</h2>
+<p>En la carpeta <strong>Ejercicios DATETIME</strong> tienes un fichero de ejemplos por cada parte de estos apuntes, pensados para ejecutarlos en <strong>modo depuración paso a paso</strong>, y en <code>problemas/</code> sus problemas con las soluciones:</p>
+<table><thead><tr><th>Fichero</th><th>Contenido</th><th>Apartado</th></tr></thead><tbody><tr><td><code>e01-DATETIME.php</code></td><td>Marca de tiempo, zona horaria y funciones clásicas: <code>time</code>, <code>date</code>, <code>mktime</code>, <code>checkdate</code>, <code>strtotime</code>, <code>hrtime</code></td><td>1 y 2</td></tr><tr><td><code>e02-DATETIME.php</code></td><td><code>DateTime</code> y <code>DateTimeImmutable</code>: crear, <code>format</code>, marcas de tiempo, modificar, comparar, mutable frente a inmutable</td><td>3</td></tr><tr><td><code>e03-DATETIME.php</code></td><td><code>createFromFormat</code>, <code>!</code>, <code>getLastErrors</code> y validación de fechas de formularios</td><td>4</td></tr><tr><td><code>e04-DATETIME.php</code></td><td><code>DateInterval</code>: <code>diff</code>, edades, <code>format</code>, crear intervalos, <code>add</code> / <code>sub</code>, el problema de fin de mes</td><td>5</td></tr><tr><td><code>e05-DATETIME.php</code></td><td><code>DatePeriod</code>: series de fechas, días laborables, calendario de un mes</td><td>6</td></tr><tr><td><code>e06-DATETIME.php</code></td><td><code>DateTimeZone</code>: convertir entre zonas, UTC, cambio de hora</td><td>7</td></tr><tr><td><code>e07-DATETIME.php</code></td><td>Fechas en español con <code>IntlDateFormatter</code>; fechas en bases de datos y JSON</td><td>8 y 9</td></tr></tbody></table>
+<div class="pie">Material elaborado a partir del material base del módulo. Ejemplos probados con PHP 8.2.</div>
+</body></html>
