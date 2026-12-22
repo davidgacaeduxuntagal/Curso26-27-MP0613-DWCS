@@ -1,8 +1,4 @@
 <?php
-/*
- * ===== CORRECCIONES (revisión de las soluciones del tema 2) =====
- * - Se añade el párrafo del cociente (lo pide el enunciado).
- */
         echo <<<MARCA
         <!--  Estado autómata -->
         <input type="hidden" name="estado" value="{$estado}"/>

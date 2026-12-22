@@ -1,13 +1,4 @@
 <?php
-/*
- * ===== CORRECCIONES (revisión de las soluciones del tema 2) =====
- * - Con primeraVez y sin el campo del importe: Warning "Undefined array key".
- * - Se aceptaban importes negativos (salían impuestos negativos): ahora se piden mayores que 0.
- * - HTML: <body"> mal escrito.
- * - XSS: $_SERVER['PHP_SELF'] cambiado por $_SERVER['SCRIPT_NAME'].
- * Nota: en el ejemplo del enunciado las etiquetas están cambiadas: 2095,32 es el impuesto estatal (5 %)
- * y 1676,26 el autonómico (4 %). Esta solución calcula bien, sobre el líquido = total / 1,09.
- */
 define('IMPUESTO_ESTATAL', 0.05);
 define('IMPUESTO_AUTONOMICO', 0.04);
 ?>
@@ -36,7 +27,6 @@ define('IMPUESTO_AUTONOMICO', 0.04);
         $totalMensualVentas = 0.00;
         $primeraVez = true;
     } else {
-        // CORREGIDO: sin el campo daba "Undefined array key" y se aceptaban importes negativos
         $totalMensualVentas = max(0.0, floatval($_GET['totalMensualVentas'] ?? 0));
     }
     
@@ -71,7 +61,6 @@ MARCA;
         </div> 
 <?php
     if (!$primeraVez) {
-        // CORREGIDO: no se vuelve a leer $_GET (ya se ha leído y validado arriba)
         $liquido              = $totalMensualVentas / (1 + IMPUESTO_AUTONOMICO + IMPUESTO_ESTATAL);
         $impuestosAutonomicos =  $liquido * IMPUESTO_AUTONOMICO;
         $impuestosEstatales   =  $liquido * IMPUESTO_ESTATAL;

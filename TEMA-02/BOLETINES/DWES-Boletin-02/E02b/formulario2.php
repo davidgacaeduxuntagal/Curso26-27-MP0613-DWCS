@@ -1,9 +1,4 @@
 <?php
-/*
- * ===== CORRECCIONES (revisión de las soluciones del tema 2) =====
- * - El párrafo del aviso se cerraba con <p> en vez de </p>.
- * - XSS: $_SERVER['PHP_SELF'] cambiado por $_SERVER['SCRIPT_NAME'].
- */
 $chequear = ["cuenta", "cantidad", "duracion", "interes"];
 $aviso = '';
 

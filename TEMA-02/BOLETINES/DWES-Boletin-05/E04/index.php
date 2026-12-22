@@ -1,14 +1,4 @@
 <?php 
-/*
- * ===== CORRECCIONES (revisión de las soluciones del tema 2) =====
- * - El resultado se pintaba con dimensiones (columnas1 x columnas2) en vez de (filas1 x columnas2): con
- *   2x3 por 3x2 salía una fila de más con Warnings y con 3x2 por 2x2 faltaba una fila.
- * - No se validaban los datos: una celda vacía o con texto -> TypeError al multiplicar. Nueva función
- *   esMatrizNumerica() y aviso; las celdas no numéricas se marcan en rojo.
- * - XSS: los valores se escribían sin escapar; matriz1=hola -> TypeError en count().
- * - Sin límite de dimensiones: ahora de 1 a 10 (como dice el enunciado del ejercicio 3).
- * - XSS: $_SERVER['PHP_SELF'] cambiado por $_SERVER['SCRIPT_NAME'].
- */
 function imprimirMatriz(int $filas, int $columnas, int $numeroMatriz): array {
     // Crear tabla básica que permite introducir los datos de la matriz
     echo "<table class='matrix'>";
@@ -29,7 +19,6 @@ function imprimirMatriz(int $filas, int $columnas, int $numeroMatriz): array {
 
         for($columna = 0; $columna < $columnas; $columna++) {
             echo "<td>";
-            // CORREGIDO: el valor se escribía sin escapar (XSS) y una celda que no llega daba "Undefined array key"
             $valor = $activa ? htmlspecialchars($matriz[$fila][$columna] ?? "") : "";
             echo "<input type='number' name=\"matriz{$numeroMatriz}[$fila][$columna]\" value=\"{$valor}\" " . (is_numeric($valor) || $valor === "" ? "" : "style='background: #fcc' ") . "/>";   
             echo "</td>";
@@ -44,8 +33,6 @@ function imprimirMatriz(int $filas, int $columnas, int $numeroMatriz): array {
     return $matriz;
 }
 
-// CORREGIDO: función nueva para validar los datos antes de multiplicar (una celda vacía o con texto
-// lanzaba TypeError: Unsupported operand types)
 function esMatrizNumerica($matriz, int $filas, int $columnas): bool {
     for ($fila = 0; $fila < $filas; $fila++) {
         for ($columna = 0; $columna < $columnas; $columna++) {
@@ -117,7 +104,6 @@ function productoMatricial($m1, $m2): array {
             <button type="reset" ><a href="{$_SERVER['SCRIPT_NAME']}" style="text-decoration: none;">Borrar</a></button>
 
 MARCA;
-    // CORREGIDO: sin límite superior; el enunciado del ejercicio 3 dice 1 <= n, m, t <= 10
     if ( $numeroFilas === ""  || $numeroFilas < 1 || $numeroFilas > 10 || $numeroColumnas1 > 10 || $numeroColumnas2 > 10 || 
          $numeroColumnas1 < 1 || $numeroColumnas1 === "" ||
          $numeroColumnas2 < 1 || $numeroColumnas2 === "" ) {
@@ -142,14 +128,14 @@ SEGUNDAVEZ;
    </div>   
 DATOSOK;     
         // Comprobamos si cambiaron los datos del formulario: si es así, reseteamos matrices:
-        if ( isset($_GET['matriz1']) &&   // CORREGIDO: con matriz1=hola, count() lanzaba TypeError
+        if ( isset($_GET['matriz1']) &&
             (!is_array($_GET['matriz1']) || !is_array($_GET['matriz1'][0] ?? null) ||
              $numeroFilas !== count($_GET['matriz1']) ||
              $numeroColumnas1 !== count($_GET['matriz1'][0])) ) {
             unset($_GET['matriz1']);
         }
 
-        if ( isset($_GET['matriz2']) &&   // CORREGIDO: con matriz2=hola, count() lanzaba TypeError
+        if ( isset($_GET['matriz2']) &&
              (!is_array($_GET['matriz2']) || !is_array($_GET['matriz2'][0] ?? null) ||
               $numeroColumnas1 !== count($_GET['matriz2']) ||
               $numeroColumnas2 !== count($_GET['matriz2'][0])) ) {
@@ -165,8 +151,6 @@ DATOSOK;
             if ( esMatrizNumerica($matriz1, $numeroFilas, $numeroColumnas1) && esMatrizNumerica($matriz2, $numeroColumnas1, $numeroColumnas2) ) {
                 $_GET['matriz3'] = productoMatricial($matriz1, $matriz2);
                 echo "<h2>Producto matricial:</h2>";
-                // CORREGIDO: el producto de (m x n) por (n x t) es m x t: antes se pintaba n x t
-                // (filas de más -> "Undefined array key" o filas de menos)
                 $matriz3 = imprimirMatriz($numeroFilas, $numeroColumnas2, 3);
             } else {
                 echo "<p style='color: red'>Rellene todas las celdas con números (enteros o decimales)</p>";

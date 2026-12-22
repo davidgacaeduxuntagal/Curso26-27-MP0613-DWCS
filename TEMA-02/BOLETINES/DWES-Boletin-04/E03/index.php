@@ -1,16 +1,9 @@
 <?php
-/*
- * ===== CORRECCIONES (revisión de las soluciones del tema 2) =====
- * - empty() trataba el 0 como vacío: x^2 - 4 = 0 (b = 0) pedía los 3 coeficientes.
- * - floatval() convertía "abc" en 0 y con a = 0 (o "0.0") se dividía entre 0: DivisionByZeroError (Fatal).
- * - Sin soluciones reales se devolvía 'ERROR'; el enunciado pide NaN (NAN).
- * - XSS: $_SERVER['PHP_SELF'] cambiado por $_SERVER['SCRIPT_NAME'].
- */
 function resolverEcuacionSegundoGrado($a, $b, $c): array {
     $discriminante = ($b * $b) - (4 * $a * $c);
 
     if (  $discriminante < 0.0 ) {
-        return [NAN, NAN];   // CORREGIDO: el enunciado pide NaN como soluciones
+        return [NAN, NAN];
     } else {
         return [ (-$b + sqrt($discriminante))/(2*$a),(-$b - sqrt($discriminante))/(2*$a) ];
     }
@@ -29,8 +22,6 @@ function resolverEcuacionSegundoGrado($a, $b, $c): array {
 <body >
     <form action="<?php echo $_SERVER['SCRIPT_NAME'] ?>"  method="get">
 <?php 
-    // CORREGIDO: empty() trataba el 0 como vacío (b = 0 o c = 0 pedían los 3 coeficientes) y floatval()
-    // convertía "abc" en 0: con a = 0 se dividía entre 0 (DivisionByZeroError). Ahora is_numeric().
     $coeficienteA = (isset($_GET['coeficienteA']) && is_numeric($_GET['coeficienteA'])) ? floatval($_GET['coeficienteA']) : "";
     $coeficienteB = (isset($_GET['coeficienteB']) && is_numeric($_GET['coeficienteB'])) ? floatval($_GET['coeficienteB']) : "";
     $coeficienteC = (isset($_GET['coeficienteC']) && is_numeric($_GET['coeficienteC'])) ? floatval($_GET['coeficienteC']) : "";
@@ -79,7 +70,6 @@ SEGUNDAVEZ;
    </div>   
 DATOSOK;         
     echo "<pre style='font-family: monospace'>";
-    // CORREGIDO: con a = 0 no es una ecuación de segundo grado y se dividía entre 0
     if ($coeficienteA == 0) {
         echo "Con a = 0 no es una ecuación de segundo grado<br>";
     } else {

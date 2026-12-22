@@ -1,13 +1,3 @@
-<?php
-/*
- * ===== CORRECCIONES (revisión de las soluciones del tema 2) =====
- * - La validación no funcionaba: is_int(floatval(...)) siempre es false, así que "abc" o -5 daban suma 0
- *   sin aviso, 12.5 se aceptaba y 1e10 agotaba el tiempo de ejecución (Fatal error).
- * - El mensaje de error decía "entre 1 y 100" (copiado del ejercicio 7).
- * - Faltaba cerrar el </form>.
- * - XSS: $_SERVER['PHP_SELF'] cambiado por $_SERVER['SCRIPT_NAME'].
- */
-?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -19,8 +9,6 @@
 <body >
     <form action="<?php echo $_SERVER['SCRIPT_NAME'] ?>"  method="get">
 <?php 
-    // CORREGIDO: con floatval() is_int() nunca era cierto y no se validaba nada ("abc" sumaba hasta 0,
-    // 12.5 se aceptaba y 1e10 agotaba el tiempo de ejecución). Entero positivo de 7 cifras como mucho.
     $entero = (isset($_GET['entero']) && preg_match("/^\d{1,7}$/", $_GET['entero']) === 1) ? intval($_GET['entero']) : "";
     $primeraVez   = empty($_GET['primeraVez'])   ? "": $_GET['primeraVez'];
 
@@ -66,6 +54,6 @@ DATOSOK;
     echo "</pre>";
 }
 ?>    
-    </form>   <!-- CORREGIDO: faltaba cerrar el formulario -->
+    </form>
 </body>
 </html>

@@ -1,9 +1,4 @@
 <?php
-/*
- * ===== CORRECCIONES (revisión de las soluciones del tema 2) =====
- * - Errata: name="{numero}" (el campo está disabled y no se envía, pero el nombre era incorrecto).
- * - XSS: $_SERVER['PHP_SELF'] cambiado por $_SERVER['SCRIPT_NAME'].
- */
 
  echo <<<SALIDA
  <div class="entrada">

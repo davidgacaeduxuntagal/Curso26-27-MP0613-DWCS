@@ -1,12 +1,3 @@
-<?php
-/*
- * ===== CORRECCIONES (revisión de las soluciones del tema 2) =====
- * - XSS: el valor introducido se escribía sin escapar en value="..." (y el carácter erróneo en el mensaje).
- * - empty() trataba el binario "0" como campo vacío.
- * - XSS: $_SERVER['PHP_SELF'] cambiado por $_SERVER['SCRIPT_NAME'].
- * Nota: el botón Reset sigue sin implementar a propósito (es el ejercicio que se deja al alumno).
- */
-?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -27,12 +18,12 @@
     if ( !isset($_GET['numeroBinario']) ) {
        echo "<input type='text' id='numeroBinario' name='numeroBinario' />";
        echo "</p></div>";
-    } else if ( $_GET['numeroBinario'] === "" ) {   // CORREGIDO: empty() trataba el binario "0" como vacío
+    } else if ( $_GET['numeroBinario'] === "" ) {
         echo "<input type='text' id='numeroBinario' name='numeroBinario' />";
         echo "<span style='color: red'> <-- introduzca el número binario, por favor</span>";
         echo "</p></div>";
     } else {
-        echo "<input type='text' id='numeroBinario' name='numeroBinario' value=\"" . htmlspecialchars($_GET['numeroBinario']) . "\" />";   // CORREGIDO: XSS
+        echo "<input type='text' id='numeroBinario' name='numeroBinario' value=\"" . htmlspecialchars($_GET['numeroBinario']) . "\" />";
         echo "</p></div>";
         $numeroBinario = $_GET['numeroBinario'];
         $numeroDecimal = 0;

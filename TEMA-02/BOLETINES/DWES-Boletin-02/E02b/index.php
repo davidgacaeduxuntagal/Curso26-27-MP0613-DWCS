@@ -1,12 +1,3 @@
-<?php
-/*
- * ===== CORRECCIONES (revisión de las soluciones del tema 2) =====
- * - La duración solo admitía de 3 a 39 años (/^([123]\d|[3-9])$/): 1 y 2 años daban error. Ahora 1..39.
- * - La cuota se redondeaba con number_format (2211,81) y el enunciado pide redondear por abajo: 2211,80.
- * - formulario2.php: el aviso cerraba con <p> en vez de </p>.
- * - XSS: $_SERVER['PHP_SELF'] cambiado por $_SERVER['SCRIPT_NAME'].
- */
-?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -54,7 +45,7 @@
                 $interesesTotales = floatval($cantidad) * floatval(str_replace(",", ".", $interes))* $duracion;
                 $cuotaMensual     = (floatval($cantidad) + $interesesTotales) / ($duracion * 12);
                 $interesesTotales = number_format($interesesTotales, 2, ",", "");
-                $cuotaMensual     = number_format(floor(round($cuotaMensual * 100, 6)) / 100, 2, ",", "");  // CORREGIDO: redondeo por abajo (2211,80 del enunciado)
+                $cuotaMensual     = number_format(floor(round($cuotaMensual * 100, 6)) / 100, 2, ",", "");
                 include "formulario3.php";                
             }
             break;

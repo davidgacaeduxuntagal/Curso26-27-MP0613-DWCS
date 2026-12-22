@@ -1,9 +1,3 @@
-<?php
-/*
- * ===== CORRECCIONES (revisión de las soluciones del tema 2) =====
- * - XSS: $_SERVER['PHP_SELF'] cambiado por $_SERVER['SCRIPT_NAME'].
- */
-?>
 <!DOCTYPE html>
 <html lang="es">
 <head>

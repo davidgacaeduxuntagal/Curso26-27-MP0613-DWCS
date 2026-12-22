@@ -1,9 +1,4 @@
 <?php
-/*
- * ===== CORRECCIONES (revisión de las soluciones del tema 2) =====
- * - La etiqueta indica el máximo de 12 cifras.
- * - XSS: $_SERVER['PHP_SELF'] cambiado por $_SERVER['SCRIPT_NAME'].
- */
    $numero = "";
    echo <<<SALIDA
    <div class="entrada">

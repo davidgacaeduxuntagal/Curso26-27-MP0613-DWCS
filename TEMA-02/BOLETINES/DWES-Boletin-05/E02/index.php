@@ -1,12 +1,4 @@
 <?php 
-/*
- * ===== CORRECCIONES (revisión de las soluciones del tema 2) =====
- * - No se validaban los datos de la matriz (lo pide el enunciado): ahora se marcan en rojo y se avisa.
- * - XSS: los valores se escribían sin escapar en value="...".
- * - Una celda que no llegaba daba "Undefined array key"; matriz=hola -> TypeError en count().
- * - Sin límite de dimensiones (500 x 500 generaba 250 000 campos): ahora de 1 a 10.
- * - XSS: $_SERVER['PHP_SELF'] cambiado por $_SERVER['SCRIPT_NAME'].
- */
 function imprimirMatriz(int $filas, int $columnas): array {
     // Crear tabla básica que permite introducir los datos de la matriz
     echo "<br><br>";
@@ -34,7 +26,6 @@ function imprimirMatriz(int $filas, int $columnas): array {
 
         for($columna = 0; $columna < $columnas; $columna++) {
             echo "<td>";
-            // CORREGIDO: el valor se escribía sin escapar (XSS) y una celda que no llega daba "Undefined array key"
             $valor = $activa ? htmlspecialchars($matriz[$fila][$columna] ?? "") : "";
             echo "<input type='number' name=\"matriz[$fila][$columna]\" value=\"{$valor}\" " . (is_numeric($valor) || $valor === "" ? "" : "style='background: #fcc' ") . "/>";   
             echo "</td>";
@@ -46,7 +37,6 @@ function imprimirMatriz(int $filas, int $columnas): array {
     echo "</tbody>";
     echo "</table>";
 
-    // CORREGIDO: el enunciado pide validar que solo haya números (enteros o float)
     if ($activa && isset($_GET['matriz'])) {
         foreach ($matriz as $filaMatriz) {
             foreach ($filaMatriz as $valor) {
@@ -96,7 +86,6 @@ function imprimirMatriz(int $filas, int $columnas): array {
             <button type="reset" ><a href="{$_SERVER['SCRIPT_NAME']}" style="text-decoration: none;">Borrar</a></button>
 
 MARCA;
-    // CORREGIDO: sin límite superior (500 x 500 = 250 000 campos); como en el ejercicio 3, de 1 a 10
     if ( $numeroFilas === "" || $numeroColumnas === "" || $numeroFilas < 1 || $numeroColumnas < 1 || $numeroFilas > 10 || $numeroColumnas > 10 ) {
         if ( $primeraVez === "" ) {
             echo <<<PRIMERAVEZ
@@ -119,7 +108,7 @@ SEGUNDAVEZ;
    </div>   
 DATOSOK;     
         // Comprobamos si cambiaron los datos del formulario: si es así, reseteamos matriz:
-        if ( isset($_GET['matriz']) &&   // CORREGIDO: con matriz=hola, count() lanzaba TypeError
+        if ( isset($_GET['matriz']) &&
             (!is_array($_GET['matriz']) || !is_array($_GET['matriz'][0] ?? null) ||
              $numeroFilas !== count($_GET['matriz']) ||
              $numeroColumnas !== count($_GET['matriz'][0]) )) {

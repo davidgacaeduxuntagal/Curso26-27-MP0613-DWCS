@@ -1,9 +1,3 @@
-<?php
-/*
- * ===== CORRECCIONES (revisión de las soluciones del tema 2) =====
- * - El cuadrado de 3 aparecía como 5 (es 9).
- */
-?>
 <!DOCTYPE html>
 <html lang="es">
 <head>

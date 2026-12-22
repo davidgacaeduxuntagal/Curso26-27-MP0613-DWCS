@@ -1,12 +1,5 @@
 <?php
 /*
- * ===== CORRECCIONES (revisión de las soluciones del tema 2) =====
- * - calcularFibonacciIterativa(0) devolvía 1 (la recursiva, 0).
- * - Sin límite superior: la versión recursiva es exponencial y con 40 se agotaba el tiempo de ejecución
- *   (Fatal error). Se limita a 30.
- * - XSS: $_SERVER['PHP_SELF'] cambiado por $_SERVER['SCRIPT_NAME'].
- */
-/*
  *  Iterativa
  *
 */
@@ -22,7 +15,7 @@ function calcularFibonacciIterativa ($termino) {
         $i++;
     }
 
-    return $termino > 1 ? $fib2 : $termino;   // CORREGIDO: fib(0) es 0, no 1
+    return $termino > 1 ? $fib2 : $termino;
 }
 
 /*
@@ -65,7 +58,7 @@ function calcularFibonacciRecursiva ($termino): int {
         <button type="reset" ><a href="{$_SERVER['SCRIPT_NAME']}" style="text-decoration: none;">Borrar</a></button>
 MARCA;
 
-if ( $termino === "" || $termino < 1 || $termino > 30 )  {   // CORREGIDO: la recursiva con 40 agotaba el tiempo
+if ( $termino === "" || $termino < 1 || $termino > 30 )  {
     if ( $primeraVez === "" ) {
         echo <<<PRIMERAVEZ
              <input type="hidden" name="primeraVez" value="false"/>

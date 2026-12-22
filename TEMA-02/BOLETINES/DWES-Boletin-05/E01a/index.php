@@ -1,11 +1,4 @@
 <?php
-/*
- * ===== CORRECCIONES (revisión de las soluciones del tema 2) =====
- * - XSS: mensaje y código se escribían sin escapar en value='...' y en el resultado (el código puede
- *   contener < o comillas). Ahora htmlspecialchars().
- * - El campo oculto primeraVez solo se escribía la primera vez o con error.
- * - XSS: $_SERVER['PHP_SELF'] cambiado por $_SERVER['SCRIPT_NAME'].
- */
     // importante recordar que en codificación de caracteres UTF-8, hay caracteres que ocupan 1 byte, otros
     //  caracteres ocupan 2 bytes, etc: NO podemos recorrer la cadena de texto con indice de string 
     //  $cadena[$i] : hay que utilizar funciones Multibyte (mb) string
@@ -59,7 +52,6 @@
 <?php
     $cadenaReferencia = 'abcdefghijklmnñopqrstuvwxyzABCDEFGHIJKLMNÑOPQRSTUVWXYZ0123456789';
                     
-    // CORREGIDO: el campo oculto solo se escribía la primera vez (o con error): se escribe siempre
     echo '<input type="hidden"  name="primeraVez" value="true" />';
     $segundaVez = isset($_GET['primeraVez']);
 
@@ -79,8 +71,6 @@ MARCA;
     
     $mensaje = empty($_GET['mensaje']) ? '' : $_GET['mensaje'];
 
-    // CORREGIDO: XSS: mensaje y código se escribían sin escapar en value='...' (con comilla simple basta
-    // un apóstrofo para salir del atributo): htmlspecialchars con ENT_QUOTES
     $mensajeHtml = htmlspecialchars($mensaje, ENT_QUOTES);
     $codigoHtml  = htmlspecialchars($codigo, ENT_QUOTES);
 
@@ -108,7 +98,7 @@ MARCA;
         <p class="monoespacio" style="color: red">La cadena código debe tener la misma longitud que la de Refer., por favor</p>
 MARCA;
     } else {
-        echo '<p class="monoespacio" style="color: blue">El mensaje codificado es: ' . htmlspecialchars(codificarMensaje($mensaje, $codigo, $cadenaReferencia)) . "</p>";   // CORREGIDO: XSS
+        echo '<p class="monoespacio" style="color: blue">El mensaje codificado es: ' . htmlspecialchars(codificarMensaje($mensaje, $codigo, $cadenaReferencia)) . "</p>";
     }
 ?>
         <button id="botonEnviar" type="submit">Enviar</button>      

@@ -1,10 +1,3 @@
-<?php
-/*
- * ===== CORRECCIONES (revisión de las soluciones del tema 2) =====
- * - El campo oculto primeraVez solo se escribía la primera vez: en envíos alternos no salía el mensaje de error.
- * - XSS: $_SERVER['PHP_SELF'] cambiado por $_SERVER['SCRIPT_NAME'].
- */
-?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -24,8 +17,6 @@
         <input type="number"  min="1" max="20" step="2"  id="entero" name="entero" value="{$entero}" />
     </p>
 MARCA;
-    // CORREGIDO: el campo oculto solo se escribía la primera vez, así que el tercer envío se tomaba otra vez
-    // como "primera vez" y no salía el mensaje de error: se escribe siempre
     echo '<input type="hidden"  name="primeraVez" value="true" />';
     $segundaVez = isset($_GET['primeraVez']);
 
